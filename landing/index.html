@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>sqlcj</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      body {
+        margin: 0 auto;
+        padding: 3rem 1.5rem;
+        max-width: 44rem;
+        font-family: system-ui, sans-serif;
+        line-height: 1.6;
+      }
+      h1 {
+        margin: 0 0 2rem;
+        font-size: 1.5rem;
+        font-weight: 600;
+        line-height: 1.4;
+      }
+      pre {
+        margin: 0 0 1rem;
+        padding: 1rem;
+        border-radius: 0.25rem;
+        background: rgba(127, 127, 127, 0.14);
+        overflow-x: auto;
+        font-size: 0.85rem;
+        line-height: 1.5;
+      }
+      nav {
+        margin-top: 2rem;
+        display: flex;
+        gap: 1.5rem;
+        align-items: baseline;
+      }
+      nav a {
+        color: inherit;
+      }
+      nav a.start {
+        padding: 0.6rem 1.2rem;
+        border-radius: 0.25rem;
+        background: #4051b5;
+        color: #fff;
+        font-weight: 600;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>sqlcj is a SQL compiler and type-safe Java code generator for PostgreSQL.</h1>
+    <section>
+      <pre><code># sqlcj.yaml
+version: "1"
+sql:
+  - name: Author
+    schema: sql/migrations
+    queries: sql/queries.sql
+java:
+  package: com.example.app.db
+  out: target/generated-sources/sqlcj</code></pre>
+      <pre><code>-- sql/queries.sql
+-- name: CreateAuthor :one
+INSERT INTO authors (name, bio)
+VALUES (:name, :bio)
+RETURNING *;</code></pre>
+      <pre><code>AuthorRepository authors = new AuthorRepository(new JdbcQueryExecutor(dataSource));
+AuthorsRow ada = authors.createAuthor("Ada Lovelace", "First programmer");</code></pre>
+    </section>
+    <nav>
+      <a class="start" href="/docs/latest/">Get started</a>
+      <a href="https://github.com/sqlcj/sqlcj">GitHub</a>
+    </nav>
+  </body>
+</html>
