@@ -1,0 +1,10 @@
+# The sqlcj/sqlcj checkout the build reads its pages from
+/sqlcj/
+
+# The built site
+/site/
+
+# Zensical's build cache
+/.cache/
+
+.idea/

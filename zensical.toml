@@ -1,0 +1,34 @@
+[project]
+site_name = "sqlcj"
+site_url = "https://sqlcj.org/docs/"
+repo_url = "https://github.com/sqlcj/sqlcj"
+
+# The pages come from a sqlcj/sqlcj checkout under `sqlcj/`, never from this
+# repository. A broken internal link or anchor fails the build.
+docs_dir = "sqlcj/docs"
+site_dir = "site"
+strict = true
+
+nav = [
+  { "Getting started" = "index.md" },
+  { "Writing queries" = "writing-queries.md" },
+  { "Spring Boot" = "spring-boot.md" },
+  { "PostgreSQL" = "postgresql.md" },
+]
+
+[project.validation]
+invalid_links = true
+invalid_link_anchors = true
+
+[project.theme]
+custom_dir = "overrides"
+features = [
+  "content.code.copy",
+  "navigation.footer",
+  "navigation.top",
+  "search.highlight",
+]
+
+[project.extra.version]
+provider = "mike"
+default = "latest"

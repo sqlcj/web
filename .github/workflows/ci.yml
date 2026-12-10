@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+    branches:
+      - master
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: The sqlcj/sqlcj ref to build the pages from
+        required: false
+        default: master
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build the site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the site
+        uses: actions/checkout@v7
+
+      - name: Check out the pages
+        uses: actions/checkout@v7
+        with:
+          repository: sqlcj/sqlcj
+          ref: ${{ inputs.ref || 'master' }}
+          path: sqlcj
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Install the build
+        run: pip install -r requirements.txt
+
+      - name: Check the pages
+        run: scripts/check-pages.sh
+
+      - name: Build the site
+        run: zensical build --clean
