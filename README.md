@@ -14,7 +14,9 @@ What is here:
 - `zensical.toml` — the site configuration, including the version selector and
   the navigation, which has three groups:
   - *Get started*: *Overview* and *Quickstart*.
-  - *Guides*: *Writing queries*, *Spring Boot*, and *Application architecture*.
+  - *Guides*: *Writing queries*, *Filters, sorting, and pagination*, *Inserts,
+    updates, and batches*, *Transactions*, *Type overrides*, *Spring Boot*,
+    *Testing*, *Checking in CI*, and *Application architecture*.
   - *Reference*: *Configuration*, *Queries*, *Generated code*, *Supported SQL*,
     *PostgreSQL types*, *Schema input*, *Commands and build plugins*, and
     *Runtime*.
