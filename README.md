@@ -3,7 +3,7 @@
 This repository builds and publishes [sqlcj.org](https://sqlcj.org): the
 versioned documentation under `/docs/` and the landing page at the root.
 
-It holds no documentation text of its own. The four pages come from
+It holds no documentation text of its own. The pages come from
 [sqlcj/sqlcj](https://github.com/sqlcj/sqlcj)'s `docs/` directory, checked out
 into `sqlcj/` and built by [Zensical](https://zensical.org). A deployment
 always reads them from a release tag, such as `v0.1.0`, so the published
@@ -11,8 +11,9 @@ documentation describes a release and never the development branch.
 
 What is here:
 
-- `zensical.toml` — the site configuration, including the navigation of the four
-  pages and the version selector.
+- `zensical.toml` — the site configuration, including the version selector and
+  the navigation: *Getting started*, *Quickstart*, *Writing queries*, *Spring
+  Boot*, *PostgreSQL*, and *Application architecture*.
 - `overrides/main.html` — the banner shown on an older version.
 - `landing/index.html` — the landing page, written to the root of `gh-pages`.
 - `scripts/` — the page check and the deployment.
@@ -31,9 +32,10 @@ git clone --depth 1 https://github.com/sqlcj/sqlcj.git sqlcj
 of `build` to preview the site, and clone a tag with `--branch v0.1.0` to build
 exactly what a deployment would.
 
-`scripts/check-pages.sh` fails unless `sqlcj/docs` holds exactly the four pages
-the navigation names. The build itself fails on a link or an anchor that does
-not resolve, because the configuration sets `strict`.
+`scripts/check-pages.sh` reads the navigation from `zensical.toml` and fails
+unless `sqlcj/docs` holds exactly the pages it names. It needs Python 3.11 or
+later. The build itself fails on a link or an anchor that does not resolve,
+because the configuration sets `strict`.
 
 ## Continuous integration
 

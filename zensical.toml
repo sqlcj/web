@@ -11,9 +11,11 @@ strict = true
 
 nav = [
   { "Getting started" = "index.md" },
+  { "Quickstart" = "quickstart.md" },
   { "Writing queries" = "writing-queries.md" },
   { "Spring Boot" = "spring-boot.md" },
   { "PostgreSQL" = "postgresql.md" },
+  { "Application architecture" = "guides/application-architecture.md" },
 ]
 
 [project.validation]
