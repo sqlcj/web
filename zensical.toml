@@ -10,12 +10,25 @@ site_dir = "site"
 strict = true
 
 nav = [
-  { "Getting started" = "index.md" },
-  { "Quickstart" = "quickstart.md" },
-  { "Writing queries" = "writing-queries.md" },
-  { "Spring Boot" = "spring-boot.md" },
-  { "PostgreSQL" = "postgresql.md" },
-  { "Application architecture" = "guides/application-architecture.md" },
+  { "Get started" = [
+    { "Overview" = "index.md" },
+    { "Quickstart" = "quickstart.md" },
+  ] },
+  { "Guides" = [
+    { "Writing queries" = "writing-queries.md" },
+    { "Spring Boot" = "spring-boot.md" },
+    { "Application architecture" = "guides/application-architecture.md" },
+  ] },
+  { "Reference" = [
+    { "Configuration" = "reference/configuration.md" },
+    { "Queries" = "reference/queries.md" },
+    { "Generated code" = "reference/generated-code.md" },
+    { "Supported SQL" = "reference/supported-sql.md" },
+    { "PostgreSQL types" = "reference/postgresql-types.md" },
+    { "Schema input" = "reference/schema-input.md" },
+    { "Commands and build plugins" = "reference/commands.md" },
+    { "Runtime" = "reference/runtime.md" },
+  ] },
 ]
 
 [project.validation]

@@ -12,8 +12,12 @@ documentation describes a release and never the development branch.
 What is here:
 
 - `zensical.toml` — the site configuration, including the version selector and
-  the navigation: *Getting started*, *Quickstart*, *Writing queries*, *Spring
-  Boot*, *PostgreSQL*, and *Application architecture*.
+  the navigation, which has three groups:
+  - *Get started*: *Overview* and *Quickstart*.
+  - *Guides*: *Writing queries*, *Spring Boot*, and *Application architecture*.
+  - *Reference*: *Configuration*, *Queries*, *Generated code*, *Supported SQL*,
+    *PostgreSQL types*, *Schema input*, *Commands and build plugins*, and
+    *Runtime*.
 - `overrides/main.html` — the banner shown on an older version.
 - `landing/index.html` — the landing page, written to the root of `gh-pages`.
 - `scripts/` — the page check and the deployment.
