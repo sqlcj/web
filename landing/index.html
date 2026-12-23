@@ -55,19 +55,19 @@
       <pre><code># sqlcj.yaml
 version: "1"
 sql:
-  - name: Author
-    schema: sql/migrations
+  - name: User
+    schema: sql/schema.sql
     queries: sql/queries.sql
 java:
   package: com.example.app.db
   out: target/generated-sources/sqlcj</code></pre>
       <pre><code>-- sql/queries.sql
--- name: CreateAuthor :one
-INSERT INTO authors (name, bio)
-VALUES (:name, :bio)
-RETURNING *;</code></pre>
-      <pre><code>AuthorRepository authors = new AuthorRepository(new JdbcQueryExecutor(dataSource));
-AuthorsRow ada = authors.createAuthor("Ada Lovelace", "First programmer");</code></pre>
+-- name: FindUserByEmail :optional
+SELECT *
+FROM users
+WHERE email = :email;</code></pre>
+      <pre><code>UserRepository userRepository = new UserRepository(new JdbcQueryExecutor(dataSource));
+Optional&lt;UsersRow&gt; user = userRepository.findUserByEmail("ada@example.com");</code></pre>
     </section>
     <nav>
       <a class="start" href="/docs/latest/">Get started</a>
