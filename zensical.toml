@@ -15,8 +15,14 @@ nav = [
     { "Quickstart" = "quickstart.md" },
   ] },
   { "Guides" = [
-    { "Writing queries" = "writing-queries.md" },
-    { "Spring Boot" = "spring-boot.md" },
+    { "Writing queries" = "guides/writing-queries.md" },
+    { "Filters, sorting, and pagination" = "guides/filters-sorting-pagination.md" },
+    { "Inserts, updates, and batches" = "guides/inserts-updates-batches.md" },
+    { "Transactions" = "guides/transactions.md" },
+    { "Type overrides" = "guides/type-overrides.md" },
+    { "Spring Boot" = "guides/spring-boot.md" },
+    { "Testing" = "guides/testing.md" },
+    { "Checking in CI" = "guides/checking-in-ci.md" },
     { "Application architecture" = "guides/application-architecture.md" },
   ] },
   { "Reference" = [
