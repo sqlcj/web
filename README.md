@@ -72,7 +72,8 @@ branch. To build exactly what a deployment would, clone that tag with
 - `zensical.toml` — the site configuration, including the version selector and
   the light and dark palettes. It holds the navigation, which lists every page.
 - `overrides/` — the theme, described [below](#theme):
-  - `main.html` — the banner shown on an older version.
+  - `main.html` — the title, the tags for search engines and shared links, and the
+    banner shown on an older version.
   - `partials/logo.html` — the wordmark.
   - `partials/source.html` — the header's links to `pg-parser` and GitHub, which a
     narrow window shows in the drawer.
@@ -81,14 +82,19 @@ branch. To build exactly what a deployment would, clone that tag with
   - `assets/stylesheets/sqlcj.css` — the rules that use them.
   - `assets/javascripts/search.js` — the look of the search dialog, without its
     button for filters.
-  - `assets/images/icon.svg` — the icon.
+  - `assets/images/icon.svg` and `icon.png` — the icon, and a picture of it for
+    search engines, which do not all read an SVG.
   - `assets/fonts/` — the fonts and their licenses.
 - `landing/` — the landing page and `/pg-parser/`, described
   [below](#landing-page) and written to the root of `gh-pages`:
   - `index.html` and `pg-parser/index.html` — the two pages.
   - `css/landing.css` — their style sheet.
   - `landing.js` — the switch of the mode and the lines between connected code.
-  - `css/tokens.css`, `fonts`, and `icon.svg` — links to the theme's files.
+  - `robots.txt`, `sitemap.xml`, and `sitemap-pages.xml` — for
+    [search engines](#search-engines-and-shared-links).
+  - `preview.png` — the picture shown with a shared link.
+  - `css/tokens.css`, `fonts`, `icon.svg`, and `icon.png` — links to the theme's files.
+- `preview/index.html` — the source of `preview.png`. It is not published.
 - `scripts/` — the page check and the deployment.
 - `requirements.txt` — the pinned Zensical and `mike` versions.
 
@@ -109,7 +115,12 @@ and large text and the edges of controls 3:1, in both modes.
 `main.html`, `partials/`, and `search.js` depend on Zensical's templates and markup.
 Look at the search dialog again, in light and dark, whenever Zensical is upgraded,
 because `search.js` reaches into it. Compare `partials/copyright.html` with
-Zensical's own then, too.
+Zensical's own then, too, and check that no built page has a
+`<meta name="generator">` tag. `main.html` removes it by its exact text:
+
+```bash
+grep -rl 'name="generator"' site
+```
 
 ### Fonts
 
@@ -143,8 +154,9 @@ pyftsubset jetbrains.ttf --layout-features='*' \
 are plain HTML, edited by hand, and share one style sheet and one script. Their
 header and footer are the same, so change both pages together.
 
-- **Links to the theme.** `css/tokens.css`, `fonts`, and `icon.svg` are symbolic links
-  to the files under `overrides/assets/`, so the repository holds one copy of each.
+- **Links to the theme.** `css/tokens.css`, `fonts`, `icon.svg`, and `icon.png` are
+  symbolic links to the files under `overrides/assets/`, so the repository holds one
+  copy of each.
   The deployment publishes the files themselves. The pages address their files from
   the root, as in `/css/landing.css`.
 - **Versions.** `@VERSION@` stands for the deployed version of sqlcj, such as `0.1.0`,
@@ -159,6 +171,40 @@ header and footer are the same, so change both pages together.
 - **Print** has light colors and shows all four ways to install.
 - **The text** comes from the READMEs of sqlcj and `pg-parser`, and the code from
   sqlcj's example projects and those READMEs. Change it here when it changes there.
+
+## Search engines and shared links
+
+Every page has its own title and description, one canonical address, and the tags
+that a shared link is shown with. In the documentation, `overrides/main.html` writes
+them, and the description comes from the page's front matter in sqlcj/sqlcj. The
+landing pages hold their own. The landing page also names the site for search engines,
+as JSON-LD.
+
+- **Canonical addresses.** `canonical_version` in `zensical.toml` makes every version
+  name the page under `/docs/latest/`, so that an old version does not compete with the
+  newest. Where `latest` no longer has a page, the deployment makes the old page name
+  its own address, such as `/docs/0.1/<page>/`. If a later version has the page
+  again, the old one names `latest` again. A local build ignores `canonical_version`.
+- **Sitemaps.** `landing/sitemap.xml` names two others: `sitemap-pages.xml`, and the
+  one that Zensical writes for `latest`. Add a new page under `landing/` to
+  `sitemap-pages.xml` by hand. The sitemap of an older version is for the version menu
+  alone. The deployment makes it name that version's own pages.
+- **`/docs/` alone** is a redirect, so no link, canonical address, or sitemap names it.
+
+Make both pictures again when their source, the colors, or the fonts change. Both
+commands run at the root of this repository and need Chrome:
+
+```bash
+google-chrome --headless --hide-scrollbars --window-size=192,192 \
+  --screenshot=overrides/assets/images/icon.png \
+  "file://$PWD/overrides/assets/images/icon.svg"
+google-chrome --headless --hide-scrollbars --window-size=1200,630 \
+  --virtual-time-budget=5000 --screenshot=landing/preview.png \
+  "file://$PWD/preview/index.html"
+```
+
+`preview/index.html` uses the theme's `tokens.css` and the landing pages' style sheet
+and script, so it follows the design.
 
 ## Continuous integration
 
@@ -176,8 +222,11 @@ a release is tagged:
   `/docs/0.1/`, moves the `latest` alias to it, points `/docs/` at `latest`, and
   rewrites the landing pages. A patch release redeploys its minor version's path.
 - With the input left empty, it rebuilds the version `latest` names, from the
-  tag recorded for that version, and the landing pages. Older versions stay as
-  published.
+  tag recorded for that version, and the landing pages.
+
+Older versions stay as published, except for the
+[addresses](#search-engines-and-shared-links) that they give to search engines. Every
+deployment checks those.
 
 The deployment stops before it publishes anything if `pg-parser.version` in the tag's
 `pom.xml` is missing or is not a release, such as `18.1.0` or `18.1.0.1`, because
@@ -185,7 +234,8 @@ The deployment stops before it publishes anything if `pg-parser.version` in the 
 
 The deployment commits to the `gh-pages` branch with the workflow's own token.
 At the root it writes the files of `landing/`, such as `index.html`,
-`pg-parser/index.html`, `css/`, `fonts/`, `landing.js`, and `icon.svg`. It removes
+`pg-parser/index.html`, `css/`, `fonts/`, `landing.js`, `icon.svg`, `icon.png`,
+`preview.png`, `robots.txt`, `sitemap.xml`, and `sitemap-pages.xml`. It removes
 nothing, so a `CNAME` file there survives. A file that leaves `landing/` stays
 published until it is deleted from the root of `gh-pages` by hand. The version
 selector and the banner on an older version are driven by `docs/versions.json`,

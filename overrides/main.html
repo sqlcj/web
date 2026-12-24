@@ -1,5 +1,34 @@
 {% extends "base.html" %}
 
+{#- `page.url` is empty for the overview alone. The page for a missing address has no
+    front matter, so it gets no tags for shared links. -#}
+{% set title = "sqlcj documentation" %}
+{% if page.url and page.title %}
+  {% set title = (page.title | striptags) ~ " - sqlcj documentation" %}
+{% endif %}
+
+{% block site_meta %}
+  {#- Zensical has no setting that leaves out the tag with its own name. -#}
+  {{ super() | replace('<meta name="generator" content="' ~ generator ~ '">', '') }}
+      <link rel="icon" type="image/png" sizes="192x192" href="{{ 'assets/images/icon.png' | url }}">
+  {% if page.meta and page.meta.description %}
+      <meta property="og:type" content="website">
+      <meta property="og:site_name" content="sqlcj">
+      <meta property="og:title" content="{{ title | e }}">
+      <meta property="og:description" content="{{ page.meta.description | e }}">
+      <meta property="og:url" content="{{ page.canonical_url }}">
+      <meta property="og:image" content="https://sqlcj.org/preview.png">
+      <meta property="og:image:width" content="1200">
+      <meta property="og:image:height" content="630">
+      <meta property="og:image:alt" content="A PostgreSQL query beside the Java code that calls it, with lines between the parts that belong together">
+      <meta name="twitter:card" content="summary_large_image">
+  {% endif %}
+{% endblock %}
+
+{% block htmltitle %}
+      <title>{{ title | e }}</title>
+{% endblock %}
+
 {% block outdated %}
   You are reading the documentation of an older version of sqlcj.
   <a href="{{ '../' ~ base_url ~ '/latest/' }}">

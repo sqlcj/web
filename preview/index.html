@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <!-- The source of landing/preview.png, the picture for shared links. The README has
+       the command that makes the picture. This page is not published. -->
+  <head>
+    <meta charset="utf-8">
+    <title>The picture for shared links</title>
+    <link rel="stylesheet" href="../overrides/assets/stylesheets/tokens.css">
+    <link rel="stylesheet" href="../landing/css/landing.css">
+    <script src="../landing/landing.js" defer></script>
+    <style>
+      /* The picture is often shown at half its size, so the text is large. */
+      body {
+        --code: 22px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 1200px;
+        height: 630px;
+        padding: 40px;
+      }
+
+      .name {
+        font-size: 104px;
+        font-weight: var(--head-weight);
+        line-height: 1;
+        letter-spacing: -0.03em;
+      }
+
+      .line {
+        margin-top: 16px;
+        font-size: 44px;
+        line-height: 1.2;
+        color: var(--ink-2);
+      }
+
+      .pair {
+        grid-template-columns: auto 1fr auto;
+      }
+
+      .side {
+        padding: 32px 26px 36px;
+      }
+    </style>
+  </head>
+  <body data-md-color-scheme="slate">
+    <!-- landing.js draws the lines, and expects the switch. -->
+    <button class="mode" type="button"></button>
+    <div>
+      <p class="name">sqlcj</p>
+      <p class="line">Type-safe Java code from your PostgreSQL queries</p>
+    </div>
+    <div class="pair">
+      <div class="side from">
+        <pre class="highlight"><code><span class="c1">-- name: </span><mark class="m1" data-n="1"><span class="c1">FindUserByEmail</span></mark> <mark class="m2" data-n="2"><span class="c1">:optional</span></mark>
+<span class="k">SELECT</span> <span class="o">*</span>
+<span class="k">FROM</span> <mark class="m3" data-n="3"><span class="n">users</span></mark>
+<span class="k">WHERE</span> <span class="n">email</span> <span class="o">=</span> <mark class="m4" data-n="4"><span class="p">:</span><span class="n">email</span></mark><span class="p">;</span></code></pre>
+      </div>
+      <svg class="wires" aria-hidden="true"></svg>
+      <div class="side to">
+        <pre class="highlight"><code><mark class="m2" data-n="2"><span class="n">Optional</span></mark><span class="o">&lt;</span><mark class="m3" data-n="3"><span class="n">UsersRow</span></mark><span class="o">&gt;</span> <span class="n">user</span> <span class="o">=</span>
+  <span class="n">userRepository</span><span class="p">.</span><mark class="m1" data-n="1"><span class="na">findUserByEmail</span></mark><span class="p">(</span>
+    <mark class="m4" data-n="4"><span class="s">"ada@example.com"</span></mark><span class="p">);</span></code></pre>
+      </div>
+    </div>
+  </body>
+</html>
