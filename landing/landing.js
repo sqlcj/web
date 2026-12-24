@@ -117,3 +117,42 @@ for (const pair of document.querySelectorAll(".pair")) {
   new ResizeObserver(draw).observe(pair);
   document.fonts.ready.then(draw);
 }
+
+// A copy button on every code block under Install, as in the documentation.
+// site.js shows the copy at the button, and the status tells it to screen readers.
+const status = document.createElement("p");
+status.className = "vh";
+status.setAttribute("role", "status");
+document.body.append(status);
+
+// Some browsers refuse the clipboard's own interface, such as one inside another
+// application. The older command copies what is selected.
+const copy = async (pre) => {
+  try {
+    await navigator.clipboard.writeText(pre.textContent);
+    return true;
+  } catch {
+    const selection = getSelection();
+    selection.selectAllChildren(pre);
+    const copied = document.execCommand("copy");
+    selection.removeAllRanges();
+    return copied;
+  }
+};
+
+for (const pre of document.querySelectorAll(".panel pre")) {
+  const box = document.createElement("div");
+  const button = document.createElement("button");
+  box.className = "copybox";
+  button.type = "button";
+  button.className = "copy";
+  button.setAttribute("aria-label", "Copy to clipboard");
+  pre.before(box);
+  box.append(pre, button);
+  button.addEventListener("click", async () => {
+    if (!(await copy(pre))) return; // The button does not claim a copy that failed.
+    showCopied(button);
+    status.textContent = "";
+    status.textContent = "Copied to clipboard";
+  });
+}

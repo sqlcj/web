@@ -8,9 +8,13 @@ repo_url = "https://github.com/sqlcj/sqlcj"
 docs_dir = "sqlcj/docs"
 site_dir = "site"
 strict = true
-copyright = "© 2026 Ömer Said Çengel"
+copyright = '© 2026 <a href="https://github.com/sqlcj">sqlcj</a>'
 extra_css = ["assets/stylesheets/tokens.css", "assets/stylesheets/sqlcj.css"]
-extra_javascript = ["assets/javascripts/search.js"]
+extra_javascript = [
+  "assets/javascripts/search.js",
+  "assets/javascripts/copy.js",
+  "assets/javascripts/site.js",
+]
 
 nav = [
   { "Get started" = [
@@ -39,7 +43,7 @@ nav = [
     { "Supported SQL" = "reference/supported-sql.md" },
     { "PostgreSQL types" = "reference/postgresql-types.md" },
     { "Schema input" = "reference/schema-input.md" },
-    { "Commands and build plugins" = "reference/commands.md" },
+    { "Commands" = "reference/commands.md" },
     { "Runtime" = "reference/runtime.md" },
   ] },
 ]

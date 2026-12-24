@@ -128,8 +128,11 @@ pre {
 }
 
 p code {
-  font-size: 0.88em;
-  color: var(--code-name);
+  padding: 0.08em 0.32em;
+  border-radius: var(--r-mark);
+  background-color: var(--raised);
+  font-size: 0.86em;
+  color: var(--code-keyword);
 }
 
 pre {
@@ -220,11 +223,24 @@ nav a:hover {
   text-decoration: underline;
 }
 
-nav a[aria-current] {
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.35em;
+/* The number of stars beside GitHub. The icon waits until site.js fills it in. */
+.star {
+  width: 0.8em;
+  margin: 0 0.2em 0 0.4em;
+  vertical-align: -0.05em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.stars {
+  font-size: 0.88em;
+  color: var(--ink-2);
+}
+
+.star:has(+ .stars:empty) {
+  display: none;
 }
 
 .top nav {
@@ -298,6 +314,12 @@ nav a[aria-current] {
   color: var(--action-ink);
 }
 
+.button:active,
+.mode:active,
+.copy:active {
+  transform: translateY(1px);
+}
+
 .button:hover {
   border-color: var(--action-hover);
   background-color: var(--action-hover);
@@ -360,9 +382,7 @@ nav a[aria-current] {
 }
 
 .side pre + pre {
-  margin-top: 1.1rem;
-  padding-top: 1.1rem;
-  border-top: 1px solid var(--line);
+  margin-top: 1.6rem;
 }
 
 .side pre + p {
@@ -414,6 +434,25 @@ mark::after {
   content: attr(data-n) / "";
 }
 
+/* Both sides of the call share their rows, so the text on the left starts beside the
+   record on the right. */
+@media screen and (min-width: 48em) {
+  .call > * {
+    grid-row: 1 / span 3;
+  }
+
+  .call .side {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* As far down as the record. The 2px are the difference between the two fonts. */
+  .call .side pre + p {
+    margin-top: calc(1.6rem - 2px);
+  }
+}
+
 .wires {
   width: 100%;
   height: 100%;
@@ -462,7 +501,7 @@ mark::after {
 }
 
 .lead p {
-  max-width: 26em;
+  max-width: 28em;
   color: var(--ink-2);
 }
 
@@ -567,7 +606,72 @@ mark::after {
   font-size: 0.63rem;
 }
 
-.panel pre + p,
+.copybox {
+  position: relative;
+}
+
+/* The icons are drawn as masks, so that they take the text's color. */
+.copy {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.35rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-control);
+  background-color: var(--surface);
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.copy::after {
+  display: block;
+  width: 0.85rem;
+  height: 0.85rem;
+  margin: auto;
+  background-color: currentcolor;
+  mask: var(--icon-copy) center / contain no-repeat;
+  content: "";
+}
+
+.copy:hover {
+  background-color: var(--raised);
+  color: var(--ink);
+}
+
+.copy.copied {
+  color: var(--tip);
+}
+
+.copy.copied::after {
+  mask-image: var(--icon-check);
+}
+
+.copy.copied::before {
+  position: absolute;
+  top: 0;
+  right: 100%;
+  padding: 0 0.1rem 0 0.4rem;
+  background-color: inherit;
+  font: 600 var(--doc-small)/1.5rem var(--font), sans-serif;
+  content: "Copied";
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .copy.copied::before {
+    animation: copied 0.18s ease-out;
+  }
+}
+
+@keyframes copied {
+  from {
+    opacity: 0;
+    transform: translateX(0.4rem);
+  }
+}
+
+.panel :is(pre, .copybox) + p,
 .panel + p {
   margin-top: 0.8rem;
 }
@@ -686,6 +790,15 @@ mark::after {
   color: var(--ink-2);
 }
 
+.foot p a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.foot p a:hover {
+  text-decoration: underline;
+}
+
 /* A narrow window, and a printed page: one column, without the lines */
 @media (max-width: 47.9em) {
   html {
@@ -695,7 +808,7 @@ mark::after {
   .top .wrap {
     flex-wrap: wrap;
     row-gap: 0.1rem;
-    padding-top: 0.5rem;
+    padding-top: 0.35rem;
     padding-bottom: 0.4rem;
   }
 
@@ -788,6 +901,7 @@ mark::after {
 
   .skip,
   .scripted .mode,
+  .copy,
   .cta,
   .tabs,
   .wires {
