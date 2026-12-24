@@ -15,8 +15,30 @@
   src: url("../fonts/JetBrainsMono.woff2") format("woff2");
 }
 
+/* Until Schibsted Grotesk is loaded, a common font stands in at its size, so that the
+   page does not move when the font arrives. */
+@font-face {
+  font-family: "Schibsted Grotesk Stand-in";
+  font-weight: 400;
+  src: local("Arial"), local("Liberation Sans"), local("Roboto");
+  size-adjust: 103.6%;
+  ascent-override: 94.6%;
+  descent-override: 25.1%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Schibsted Grotesk Stand-in";
+  font-weight: 700;
+  src: local("Arial Bold"), local("Liberation Sans Bold"), local("Roboto Bold");
+  size-adjust: 101.3%;
+  ascent-override: 96.7%;
+  descent-override: 25.7%;
+  line-gap-override: 0%;
+}
+
 :root {
-  --font: "Schibsted Grotesk";
+  --font: "Schibsted Grotesk", "Schibsted Grotesk Stand-in";
   --mono: "JetBrains Mono";
   --head-weight: 700;
   --head-track: -0.022em;

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 #
-# Deploy the documentation of one sqlcj/sqlcj release tag to gh-pages, and
-# rewrite the pages of landing/ at the root of that branch.
+# Deploy the documentation of one sqlcj/sqlcj release tag to gh-pages, rewrite the
+# files of landing/ at the root of that branch, and correct the addresses that the
+# pages of older versions give to search engines.
 #
 # Usage: scripts/deploy.sh [TAG]
 #
@@ -9,8 +10,8 @@
 #         and every deployment moves the `latest` alias to it.
 #
 # Dispatched with no TAG, the deployment redeploys the version `latest` names,
-# from the tag recorded for it, and the pages of landing/; older versions stay as
-# published.
+# from the tag recorded for it, and the files of landing/; older versions stay as
+# published, except for those addresses.
 #
 # SQLCJ_REPOSITORY overrides the repository the pages are cloned from.
 
@@ -117,41 +118,82 @@ mike set-default \
   --push \
   latest
 
-# Write the files of landing/ to the root of the published branch, touching no other
-# path there, so that a CNAME and the deployed versions survive. The pages name the
-# deployed release and its pg-parser, and the links to the theme's files become
-# files of their own.
+# Write the files of landing/ to the root of the published branch, and the older
+# versions' pages whose addresses change. No other path there is touched, so that a
+# CNAME and the deployed versions survive. The landing pages name the deployed release
+# and its pg-parser, and the links to the theme's files become files of their own.
 branch_tree="$(git rev-parse "${branch}^{tree}")"
 
 work_dir="$(mktemp -d)"
 trap 'rm -rf "${work_dir}"' EXIT
 index_file="${work_dir}/index"
-landing_dir="${work_dir}/landing"
+root_dir="${work_dir}/root"
 
-cp -RL landing "${landing_dir}"
-find "${landing_dir}" -type f -name '*.html' -exec sed -i \
+cp -RL landing "${root_dir}"
+find "${root_dir}" -type f -name '*.html' -exec sed -i \
   -e "s/@VERSION@/${tag#v}/g" \
   -e "s/@PG_PARSER_VERSION@/${pg_parser_version}/g" {} +
+
+# A page of an older version names the same page of `latest` as its canonical address,
+# or itself where `latest` has no such page. An older version's sitemap, which only
+# the version menu reads, names that version's own pages: the menu needs one common
+# address in it to stay on the same page.
+python3 - "${branch}" "${deploy_prefix}" "${version}" "${root_dir}" <<'PYTHON'
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+branch, prefix, latest, root_dir = sys.argv[1:]
+ADDRESS = re.compile(
+    rb'(<link rel="canonical" href="|<meta property="og:url" content="|<loc>)'
+    rb'(https://[^/"<]+/' + re.escape(prefix).encode() + rb'/)[^/"<]+/'
+)
+
+
+def git(*arguments):
+    return subprocess.run(["git", *arguments], check=True, stdout=subprocess.PIPE).stdout
+
+
+files = set(git("ls-tree", "-r", "-z", "--name-only", f"{branch}:{prefix}").decode().split("\0"))
+versions = [entry["version"] for entry in json.loads(git("show", f"{branch}:{prefix}/versions.json"))]
+
+for file in sorted(files):
+    version, _, page = file.partition("/")
+    if version == latest or version not in versions:
+        continue
+    if page != "sitemap.xml" and not page.endswith(".html"):
+        continue
+    in_latest = page.endswith(".html") and f"{latest}/{page}" in files
+    named = "latest" if in_latest else version
+    before = git("show", f"{branch}:{prefix}/{file}")
+    after = ADDRESS.sub(rb"\g<1>\g<2>" + named.encode() + b"/", before)
+    if after != before:
+        target = Path(root_dir, prefix, file)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(after)
+PYTHON
 
 GIT_INDEX_FILE="${index_file}" git read-tree "${branch}"
 while IFS= read -r -d '' file; do
   blob="$(git hash-object -w "${file}")"
   GIT_INDEX_FILE="${index_file}" git update-index \
-    --add --cacheinfo "100644,${blob},${file#"${landing_dir}/"}"
-done < <(find "${landing_dir}" -type f -print0)
-landing_tree="$(GIT_INDEX_FILE="${index_file}" git write-tree)"
+    --add --cacheinfo "100644,${blob},${file#"${root_dir}/"}"
+done < <(find "${root_dir}" -type f -print0)
+root_tree="$(GIT_INDEX_FILE="${index_file}" git write-tree)"
 
-if [[ "${landing_tree}" == "${branch_tree}" ]]; then
-  echo "deploy: the landing pages are unchanged"
+if [[ "${root_tree}" == "${branch_tree}" ]]; then
+  echo "deploy: the landing pages and the older versions are unchanged"
 else
-  landing_commit="$(
-    git commit-tree "${landing_tree}" \
+  root_commit="$(
+    git commit-tree "${root_tree}" \
       -p "$(git rev-parse "${branch}")" \
-      -m "Deployed the landing pages"
+      -m "Deployed the landing pages and the addresses of older versions"
   )"
-  git update-ref "refs/heads/${branch}" "${landing_commit}"
+  git update-ref "refs/heads/${branch}" "${root_commit}"
   git push origin "${branch}"
-  echo "deploy: wrote the landing pages to the root of ${branch}"
+  echo "deploy: wrote the landing pages and the addresses of older versions to ${branch}"
 fi
 
 echo "deploy: ${version} (${tag}) is deployed under ${deploy_prefix}/ and aliased latest"

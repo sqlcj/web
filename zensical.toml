@@ -48,6 +48,11 @@ nav = [
 invalid_links = true
 invalid_link_anchors = true
 
+# Every version names the `latest` page as its canonical address, so that an old
+# version does not compete with it in search results. Only a deployment reads this.
+[project.plugins.mike]
+canonical_version = "latest"
+
 [project.theme]
 custom_dir = "overrides"
 font = false
