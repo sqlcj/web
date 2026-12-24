@@ -82,6 +82,9 @@ branch. To build exactly what a deployment would, clone that tag with
   - `assets/stylesheets/sqlcj.css` — the rules that use them.
   - `assets/javascripts/search.js` — the look of the search dialog, without its
     button for filters.
+  - `assets/javascripts/copy.js` — the check mark and "Copied" beside a copy button.
+  - `assets/javascripts/site.js` — new tabs for links to other hosts, and the number
+    of GitHub stars. The landing pages use it too.
   - `assets/images/icon.svg` and `icon.png` — the icon, and a picture of it for
     search engines, which do not all read an SVG.
   - `assets/fonts/` — the fonts and their licenses.
@@ -89,7 +92,9 @@ branch. To build exactly what a deployment would, clone that tag with
   [below](#landing-page) and written to the root of `gh-pages`:
   - `index.html` and `pg-parser/index.html` — the two pages.
   - `css/landing.css` — their style sheet.
-  - `landing.js` — the switch of the mode and the lines between connected code.
+  - `landing.js` — the switch of the mode, the copy buttons, and the lines between
+    connected code.
+  - `site.js` — a link to the documentation's file of that name.
   - `robots.txt`, `sitemap.xml`, and `sitemap-pages.xml` — for
     [search engines](#search-engines-and-shared-links).
   - `preview.png` — the picture shown with a shared link.
@@ -124,11 +129,12 @@ grep -rl 'name="generator"' site
 
 ### Fonts
 
-The site serves its own fonts, so a page asks no other host for anything. Schibsted
-Grotesk and JetBrains Mono are the variable fonts in `ofl/schibstedgrotesk` and
-`ofl/jetbrainsmono` of [google/fonts](https://github.com/google/fonts), under the
-SIL Open Font License 1.1. Each license is published beside its font, as
-`*-OFL.txt`.
+The site serves its own fonts. A page asks one other host for one thing: `site.js`
+gets the number of stars from `api.github.com`, at most once an hour in a browser.
+
+Schibsted Grotesk and JetBrains Mono are the variable fonts in `ofl/schibstedgrotesk`
+and `ofl/jetbrainsmono` of [google/fonts](https://github.com/google/fonts), under the
+SIL Open Font License 1.1. Each license is published beside its font, as `*-OFL.txt`.
 
 Until Schibsted Grotesk is loaded, a common font stands in for it. `tokens.css` gives
 that font the width and the height of Schibsted Grotesk, so that the page does not

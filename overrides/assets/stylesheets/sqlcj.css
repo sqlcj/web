@@ -111,8 +111,25 @@
   opacity: 1;
 }
 
-.md-version__list {
+/* The list opens below the button, as a menu does. The space between the two belongs
+   to the list's parent, so the pointer can cross it. */
+.md-version {
+  position: relative;
+}
+
+[dir] .md-version__list {
+  top: 1.95rem;
+  left: 1.4rem;
+  min-width: 6.5rem;
+  margin: 0;
+  border: 1px solid var(--edge);
+  border-radius: var(--r-control);
   background-color: var(--raised);
+  font-weight: 400;
+}
+
+.md-version__item {
+  line-height: 1.5rem;
 }
 
 .md-search__button {
@@ -130,6 +147,78 @@
 .md-header__source {
   width: auto;
   max-width: none;
+}
+
+/* The switch of the mode stands last at every width, and looks as on the landing
+   page, so that it does not move between the two. That page has a wider gutter, which
+   the header adds in a window that is too narrow to center it. */
+:root {
+  --header-inset: max(
+    0px,
+    var(--gutter) - 0.4rem - max(0px, (100vw - 61rem) / 2)
+  );
+}
+
+.md-header__option {
+  order: 1;
+  margin-right: var(--header-inset);
+  margin-left: 0.7rem;
+}
+
+.md-header__option > .md-header__button:not([hidden]) {
+  width: 1.7rem;
+  height: 1.7rem;
+  margin: 0;
+  padding: calc((1.7rem - 2px - 0.9rem) / 2);
+  border: 1px solid var(--edge);
+  border-radius: var(--r-control);
+}
+
+.md-header__option > .md-header__button:hover {
+  background-color: var(--raised);
+  opacity: 1;
+}
+
+/* The padding centers the icon. Zensical sets the button's display on a click, so a
+   grid or a flex box would not last. */
+.md-header__option > .md-header__button svg {
+  display: block;
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+/* The search ends where the text ends: the links and the switch are together as wide as
+   the column of the page's contents. The links stand beside the switch, as on the
+   landing page. */
+@media screen and (min-width: 60em) {
+  .md-header__source {
+    width: calc(9.1rem - var(--header-inset));
+    margin-left: 1.4rem;
+  }
+
+  .md-header__source .site-links {
+    justify-content: flex-end;
+  }
+}
+
+.star {
+  width: 0.8em;
+  height: 0.8em;
+  margin: 0 0.2em 0 0.4em;
+  vertical-align: -0.05em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.stars {
+  font-size: 0.88em;
+  color: var(--ink-2);
+}
+
+.star:has(+ .stars:empty) {
+  display: none;
 }
 
 .site-links {
@@ -237,6 +326,12 @@
   font-size: var(--doc-table);
 }
 
+/* A name in code stays whole. */
+.md-typeset td code {
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
 .md-typeset table:not([class]) th {
   font-weight: 600;
   color: var(--ink-2);
@@ -253,9 +348,22 @@
 .md-typeset :not(pre) > code {
   padding: 0.08em 0.32em;
   border-radius: var(--r-mark);
-  background-color: var(--surface);
+  background-color: var(--raised);
   font-size: var(--doc-inline-code);
-  color: var(--code-name);
+  color: var(--code-keyword);
+}
+
+.md-typeset a > code {
+  color: inherit;
+}
+
+/* A long message or command breaks instead of scrolling. In a narrow window it does not, because
+   a tree of directories would lose its shape. */
+@media screen and (min-width: 45em) {
+  :is(.language-text, .language-bash, .language-properties) pre > code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
 }
 
 /* Keywords are bold, so that color is not the only difference. */
@@ -284,6 +392,55 @@
 .md-code__button {
   height: 1rem;
   color: var(--ink-2);
+}
+
+/* copy.js sets the class after a copy. */
+.md-typeset .md-code__button.copied {
+  color: var(--tip);
+}
+
+.md-code__button.copied::after {
+  -webkit-mask-image: var(--icon-check);
+  mask-image: var(--icon-check);
+}
+
+.md-code__button.copied::before {
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  padding: 0 0.3rem;
+  background-color: var(--surface);
+  font: 600 var(--doc-small)/1.5 var(--font), sans-serif;
+  transform: translateY(-50%);
+  content: "Copied";
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .md-code__button.copied::before {
+    animation: copied 0.18s ease-out;
+  }
+}
+
+@keyframes copied {
+  from {
+    opacity: 0;
+    transform: translate(0.4rem, -50%);
+  }
+}
+
+/* Zensical's own message is large and far from the button, so it is left to screen
+   readers. */
+.md-dialog {
+  width: 1px;
+  min-width: 0;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.md-code__button:active,
+.md-header__option > .md-header__button:active {
+  transform: translateY(1px);
 }
 
 /* Callouts: a fill, an icon, and the word in the title. The attribute gives the rule
@@ -399,13 +556,58 @@
   font-size: 0;
 }
 
+/* "Back to top" stands below the page's contents, where it covers no text, and ends
+   where the switch ends. A narrow window keeps it in the center, because the button for
+   the page's contents is on the right there. */
+@media screen and (min-width: 60em) {
+  [dir="ltr"] .md-top {
+    right: calc(max(0px, (100vw - 61rem) / 2) + 0.4rem + var(--header-inset));
+    left: auto;
+    margin: 0;
+    translate: 50%; /* Takes back the shift with which Zensical centers it. */
+  }
+}
+
 /* Footer: the previous and next page, then a band with the site's links. */
 .md-footer {
   border-top: 1px solid var(--line);
 }
 
+.md-footer__link {
+  align-items: center;
+  margin: 0.5rem 0;
+}
+
+.md-footer__title {
+  max-width: none;
+  margin: 0;
+  padding: 0 0.3rem;
+  font-size: var(--doc-nav);
+  line-height: 1.35;
+}
+
+.md-footer__direction {
+  font-size: 0.62rem;
+  color: var(--ink-2);
+  opacity: 1;
+}
+
+.md-footer__button {
+  margin: 0;
+  padding: 0.2rem;
+}
+
+.md-footer__button svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
 .md-footer__link:is(:focus, :hover) {
   opacity: 1;
+}
+
+.md-footer__link:hover .md-ellipsis {
+  text-decoration: underline;
 }
 
 .md-footer-meta {
@@ -413,21 +615,49 @@
   background-color: var(--ground);
 }
 
+/* The same band as the landing page's .foot */
 .md-footer-meta__inner {
-  gap: 0.4rem var(--doc-links-gap);
-  padding: 0.8rem 0.55rem;
-  font-size: var(--doc-small);
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.6rem 2rem;
+  padding: 1.6rem 0.4rem;
 }
 
 .md-footer-meta .site-links {
   flex-wrap: wrap;
-  font-size: inherit;
+  gap: 0.2rem var(--doc-links-gap);
+}
+
+html .md-footer-meta.md-typeset a {
+  text-decoration: none;
+  color: var(--ink);
+}
+
+html .md-footer-meta.md-typeset a:hover {
+  text-decoration: underline;
 }
 
 .md-copyright {
-  margin: 0;
+  width: auto;
+  margin: 0 0 0 auto;
   padding: 0;
-  font-size: inherit;
+  font-size: 0.75rem;
+  color: var(--ink-2);
+}
+
+@media screen and (max-width: 47.9em) {
+  .md-footer-meta__inner {
+    padding-inline: var(--gutter);
+  }
+
+  .md-copyright {
+    width: 100%;
+    margin: 0;
+  }
+}
+
+html .md-footer-meta.md-typeset .md-copyright a {
+  color: inherit;
 }
 
 /* Focus */
@@ -444,11 +674,6 @@ body .md-typeset__scrollwrap:focus-visible,
 body .md-nav__link:focus-visible,
 body .md-version__link:focus-visible {
   outline-offset: -2px !important;
-}
-
-/* The list of versions opens over the focused button, so the list has the ring. */
-.md-version:has(.md-version__current:focus-visible) .md-version__list {
-  outline: 2px solid var(--focus);
 }
 
 /* The skip link is filled with the text color and lies over the banner, so its

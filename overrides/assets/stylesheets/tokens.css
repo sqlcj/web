@@ -49,7 +49,9 @@
   --h3: 0.98rem;
   --text: 0.88rem;
   --code: 0.68rem;
-  --page: 61rem;
+  /* With its gutters. The text is as wide as the documentation's header, so that the
+     wordmark and the switch stand at the same place on both. */
+  --page: 63.2rem;
   --gutter: 1.5rem;
   --section: 5.5rem;
 
@@ -62,7 +64,7 @@
   --doc-text: 0.84rem;
   --doc-callout: 0.8rem;
   --doc-table: 0.78rem;
-  --doc-code: 0.66rem;
+  --doc-code: 0.655rem;
   --doc-inline-code: 0.86em;
   --doc-bar: 0.8rem;
   --doc-part: 0.8rem;
@@ -83,6 +85,10 @@
   --doc-part-after: 1.3rem;
   --doc-links-gap: 1.2rem;
   --doc-step: 1.5rem;
+
+  /* Icons, as masks. The color here is not seen. */
+  --icon-copy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='8' y='8' width='13' height='13' rx='2'/%3E%3Cpath d='M5 16H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v1'/%3E%3C/svg%3E");
+  --icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 12.5 5.5 5.5L20 6.5'/%3E%3C/svg%3E");
 
   /* Corners */
   --r-mark: 0.22rem;

@@ -1,7 +1,6 @@
 {#- The links of the header, and of the drawer in a narrow window. They stand in
-    the place of Zensical's repository link, which would make the page ask
-    api.github.com for stars and forks. -#}
+    the place of Zensical's repository link. site.js fills in the number of stars. -#}
 <nav class="site-links" aria-label="Site">
-  <a href="/pg-parser/">pg-parser</a>
-  <a href="{{ config.repo_url }}">GitHub</a>
+  <a href="/pg-parser/">Parser</a>
+  <a class="github" href="{{ config.repo_url }}">GitHub<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8z"/></svg><span class="stars"></span></a>
 </nav>
