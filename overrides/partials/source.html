@@ -1,11 +1,7 @@
-{#- The theme's own link without data-md-component="source", which would make
-    the page ask api.github.com for stars and forks. -#}
-<a href="{{ config.repo_url }}" title="{{ lang.t('source') }}" class="md-source">
-  <div class="md-source__icon md-icon">
-    {% set icon = config.theme.icon.repo or "fontawesome/brands/git-alt" %}
-    {% include ".icons/" ~ icon ~ ".svg" %}
-  </div>
-  <div class="md-source__repository">
-    {{ config.repo_name }}
-  </div>
-</a>
+{#- The links of the header, and of the drawer in a narrow window. They stand in
+    the place of Zensical's repository link, which would make the page ask
+    api.github.com for stars and forks. -#}
+<nav class="site-links" aria-label="Site">
+  <a href="/pg-parser/">pg-parser</a>
+  <a href="{{ config.repo_url }}">GitHub</a>
+</nav>

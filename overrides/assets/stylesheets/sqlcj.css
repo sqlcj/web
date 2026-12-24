@@ -1,119 +1,64 @@
-/* The site's colors and type. Blue only ever means SQL and red only ever means
-   Java, so links, focus, and the current page have the text color. */
-@font-face { font-family: "Hanken Grotesk"; font-weight: 400 800; font-display: swap; src: url("../fonts/HankenGrotesk.woff2") format("woff2"); }
-@font-face { font-family: "JetBrains Mono"; font-weight: 400 700; font-display: swap; src: url("../fonts/JetBrainsMono.woff2") format("woff2"); }
-
+/* The documentation's theme. It joins Zensical's custom properties and classes to
+   the values in tokens.css and names no color of its own. */
 :root,
-[data-md-color-scheme="default"] {
-  --bg: #FFFFFF;
-  --plain: #F1F1F5;
-  --fg: #1A1A20;
-  --muted: #5C5C69;
-  --rule: #D6D6DE;
-  --edge: #83838F;
-  --sql: #1B3FA6;
-  --sql-tint: #E9EEFC;
-  --java: #AB2A0F;
-  --java-tint: #FDEBE5;
-  --sql-hl-keyword: #1B3FA6;
-  --sql-hl-string: #1B3FA6;
-  --sql-hl-number: #1B3FA6;
-  --sql-hl-constant: #1B3FA6;
-  --sql-hl-function: #0F2563;
-  --sql-hl-name: #0F2563;
-  --sql-hl-special: #1B3FA6;
-  --sql-hl-variable: #0F2563;
-  --sql-hl-operator: #465998;
-  --sql-hl-punctuation: #465998;
-  --sql-hl-comment: #465998;
-  --sql-hl-generic: #465998;
-  --java-hl-keyword: #AB2A0F;
-  --java-hl-string: #AB2A0F;
-  --java-hl-number: #AB2A0F;
-  --java-hl-constant: #AB2A0F;
-  --java-hl-function: #5E1A0B;
-  --java-hl-name: #5E1A0B;
-  --java-hl-special: #AB2A0F;
-  --java-hl-variable: #5E1A0B;
-  --java-hl-operator: #8C4A3A;
-  --java-hl-punctuation: #8C4A3A;
-  --java-hl-comment: #8C4A3A;
-  --java-hl-generic: #8C4A3A;
-  --plain-hl-keyword: #1A1A20;
-  --plain-hl-string: #4A4A56;
-  --plain-hl-number: #4A4A56;
-  --plain-hl-constant: #1A1A20;
-  --plain-hl-function: #1A1A20;
-  --plain-hl-name: #33333C;
-  --plain-hl-special: #4A4A56;
-  --plain-hl-variable: #33333C;
-  --plain-hl-operator: #5C5C69;
-  --plain-hl-punctuation: #5C5C69;
-  --plain-hl-comment: #5C5C69;
-  --plain-hl-generic: #5C5C69;
-}
-
+[data-md-color-scheme="default"],
 [data-md-color-scheme="slate"] {
-  --bg: #131318;
-  --plain: #202028;
-  --fg: #EDEDF2;
-  --muted: #A7A7B5;
-  --rule: #393944;
-  --edge: #777786;
-  --sql: #93B2FF;
-  --sql-tint: #18203C;
-  --java: #FF9E86;
-  --java-tint: #361A14;
-  --sql-hl-keyword: #93B2FF;
-  --sql-hl-string: #93B2FF;
-  --sql-hl-number: #93B2FF;
-  --sql-hl-constant: #93B2FF;
-  --sql-hl-function: #D9E3FF;
-  --sql-hl-name: #D9E3FF;
-  --sql-hl-special: #93B2FF;
-  --sql-hl-variable: #D9E3FF;
-  --sql-hl-operator: #9FAEDB;
-  --sql-hl-punctuation: #9FAEDB;
-  --sql-hl-comment: #9FAEDB;
-  --sql-hl-generic: #9FAEDB;
-  --java-hl-keyword: #FF9E86;
-  --java-hl-string: #FF9E86;
-  --java-hl-number: #FF9E86;
-  --java-hl-constant: #FF9E86;
-  --java-hl-function: #FFE0D8;
-  --java-hl-name: #FFE0D8;
-  --java-hl-special: #FF9E86;
-  --java-hl-variable: #FFE0D8;
-  --java-hl-operator: #DBA496;
-  --java-hl-punctuation: #DBA496;
-  --java-hl-comment: #DBA496;
-  --java-hl-generic: #DBA496;
-  --plain-hl-keyword: #FFFFFF;
-  --plain-hl-string: #C4C4D0;
-  --plain-hl-number: #C4C4D0;
-  --plain-hl-constant: #EDEDF2;
-  --plain-hl-function: #EDEDF2;
-  --plain-hl-name: #D8D8E0;
-  --plain-hl-special: #C4C4D0;
-  --plain-hl-variable: #D8D8E0;
-  --plain-hl-operator: #A7A7B5;
-  --plain-hl-punctuation: #A7A7B5;
-  --plain-hl-comment: #A7A7B5;
-  --plain-hl-generic: #A7A7B5;
+  --md-text-font: var(--font);
+  --md-code-font: var(--mono);
+  --md-default-bg-color: var(--ground);
+  --md-default-bg-color--light: var(--ground);
+  --md-default-fg-color: var(--ink);
+  --md-default-fg-color--light: var(--ink-2);
+  --md-default-fg-color--lighter: var(--edge);
+  --md-default-fg-color--lightest: var(--line);
+  --md-primary-fg-color: var(--bar);
+  --md-primary-fg-color--dark: var(--bar);
+  --md-primary-bg-color: var(--ink);
+  --md-primary-bg-color--light: var(--ink-2);
+  --md-accent-fg-color: var(--link);
+  --md-accent-fg-color--transparent: var(--raised);
+  --md-accent-bg-color: var(--ground);
+  --md-typeset-color: var(--ink);
+  --md-typeset-a-color: var(--link);
+  --md-typeset-mark-color: var(--raised);
+  --md-typeset-table-color: var(--line);
+  --md-typeset-table-color--light: var(--surface);
+  --md-warning-fg-color: var(--ink);
+  --md-warning-bg-color: var(--warn-bg);
+  --md-footer-bg-color: var(--ground);
+  --md-footer-bg-color--dark: var(--ground);
+  --md-footer-fg-color: var(--ink);
+  --md-footer-fg-color--light: var(--ink-2);
+  --md-footer-fg-color--lighter: var(--ink-2);
+  --md-code-bg-color: var(--surface);
+  --md-code-fg-color: var(--code-name);
+  --md-code-hl-color: var(--link);
+  --md-code-hl-color--light: var(--raised);
+  --md-code-hl-keyword-color: var(--code-keyword);
+  --md-code-hl-string-color: var(--code-string);
+  --md-code-hl-number-color: var(--code-string);
+  --md-code-hl-constant-color: var(--code-keyword);
+  --md-code-hl-function-color: var(--code-type);
+  --md-code-hl-name-color: var(--code-name);
+  --md-code-hl-special-color: var(--code-string);
+  --md-code-hl-variable-color: var(--code-name);
+  --md-code-hl-operator-color: var(--code-punct);
+  --md-code-hl-punctuation-color: var(--code-punct);
+  --md-code-hl-comment-color: var(--code-comment);
+  --md-code-hl-generic-color: var(--code-comment);
 }
 
-/* The wordmark stands in the header at every width, and the header shows the
-   page's title beside it after scrolling. */
+/* Header. The wordmark stands in it at every width. */
 .md-header {
-  background-color: var(--bg);
+  background-color: var(--bar);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  box-shadow: 0 1px 0 var(--rule);
+  box-shadow: 0 1px 0 var(--line);
 }
 
 .md-header__button.md-logo {
   display: block;
-  margin: 0.2rem 0.4rem 0.2rem 0;
+  margin: 0.2rem 0.3rem 0.2rem 0;
   padding: 0.3rem 0;
 }
 
@@ -121,79 +66,126 @@
   order: -1;
 }
 
-/* The wordmark already says the site's name. Only the name is hidden, because the
-   version selector stands beside it. */
-.md-header__topic:first-child > .md-ellipsis {
-  display: none;
+.wordmark {
+  display: block;
+  font-size: var(--doc-wordmark);
+  font-weight: var(--head-weight);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
 }
 
 .md-header__title {
   margin-left: 0;
 }
 
-.sqlcj-wordmark {
-  display: block;
-  font-size: 1.4rem;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.055em;
+/* The wordmark already says the site's name. Only the name is hidden, because the
+   version menu stands beside it. */
+.md-header__topic:first-child > .md-ellipsis {
+  display: none;
+}
+
+/* After scrolling, Zensical puts the page's title in the place of the version
+   menu. The menu stays instead. */
+.md-header__title--active .md-header__topic:first-child {
+  z-index: 0;
+  pointer-events: auto;
+  opacity: 1;
+  transform: none;
+}
+
+.md-header__title .md-header__topic + .md-header__topic {
+  display: none;
+}
+
+.md-version__current {
+  top: 0;
+  margin: 0;
+  padding: 0.05rem 0.4rem;
+  border: 1px solid var(--edge);
+  border-radius: var(--r-control);
+  font-size: var(--doc-small);
+  color: var(--ink-2);
+}
+
+.md-version__alias {
+  opacity: 1;
+}
+
+.md-version__list {
+  background-color: var(--raised);
+}
+
+.md-search__button {
+  border: 1px solid var(--edge);
+  border-radius: var(--r-control);
+  background-color: var(--surface);
+  color: var(--ink-2);
+}
+
+.md-search__button:is(:focus, :hover) {
+  background-color: var(--raised);
+  color: var(--ink);
+}
+
+.md-header__source {
+  width: auto;
+  max-width: none;
+}
+
+.site-links {
+  display: flex;
+  gap: var(--doc-links-gap);
+  font-size: var(--doc-bar);
   white-space: nowrap;
 }
 
-.sqlcj-wordmark span:first-child {
-  color: var(--sql);
+.site-links a:hover {
+  text-decoration: underline;
 }
 
-/* With the letter spacing, the margin makes the l and the c touch without
-   overlapping. */
-.sqlcj-wordmark span:last-child {
-  margin-left: -0.03em;
-  color: var(--java);
+/* The same links in the drawer, where the header has no room for them */
+.md-nav__source .site-links {
+  padding: 0.4rem 0.6rem;
 }
 
-/* The drawer's own title repeats the site name beside the wordmark. */
-.md-sidebar--primary .md-nav--primary > .md-nav__title[for="__drawer"] {
-  font-size: 0;
-}
-
-.md-source {
-  color: inherit;
-}
-
+/* Text */
 .md-typeset {
-  font-size: 0.85rem;
-  line-height: 1.65;
+  font-size: var(--doc-text);
+  line-height: var(--doc-leading);
 }
 
-.md-typeset h1,
-.md-typeset h2,
-.md-typeset h3 {
-  color: var(--fg);
+.md-typeset :is(h1, h2, h3) {
+  font-weight: var(--head-weight);
+  line-height: var(--doc-head-leading);
+  letter-spacing: var(--head-track);
+  color: var(--ink);
 }
 
 .md-typeset h1 {
-  margin-bottom: 1.2rem;
-  font-size: 2.4rem;
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.04em;
+  margin: 0 0 var(--doc-h1-after);
+  font-size: var(--doc-h1);
 }
 
 .md-typeset h2 {
-  margin-top: 2.6rem;
-  font-size: 1.45rem;
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  margin: var(--doc-h2-before) 0 var(--doc-h2-after);
+  font-size: var(--doc-h2);
 }
 
 .md-typeset h3 {
-  font-size: 1.05rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  margin-top: var(--doc-h3-before);
+  font-size: var(--doc-h3);
+  letter-spacing: 0;
+}
+
+/* The first paragraph says what the page is for. */
+.md-typeset h1 + p {
+  margin-top: 0;
+  font-size: var(--doc-lead);
+  line-height: var(--doc-lead-leading);
+  color: var(--ink-2);
 }
 
 .md-typeset a:not(.headerlink) {
-  font-weight: 600;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
@@ -203,27 +195,245 @@
   text-decoration-thickness: 2px;
 }
 
-.md-typeset pre > code {
-  font-size: 0.65rem;
-  line-height: 1.55;
+/* An ordered list is a series of steps, so each number stands in a mark. The
+   built-in counter keeps a list's own first number. A list inside a step keeps
+   its plain letters or numbers. */
+[dir] .md-typeset ol:not(li > ol) {
+  margin-left: 0;
+  list-style: none;
 }
 
-/* Code keywords are bold, so that color is not the only difference. */
-.highlight .k,
-.highlight .kd,
-.highlight .kn,
-.highlight .kt,
-.highlight .nt {
+[dir] .md-typeset ol:not(li > ol) > li {
+  position: relative;
+  margin-left: 0;
+  padding-left: calc(var(--doc-step) + 0.6rem);
+}
+
+.md-typeset ol:not(li > ol) > li + li {
+  margin-top: 0.8rem;
+}
+
+.md-typeset ol:not(li > ol) > li::before {
+  position: absolute;
+  top: -0.05rem;
+  left: 0;
+  width: var(--doc-step);
+  border-radius: 50%;
+  background-color: var(--raised);
+  font-size: var(--doc-small);
+  font-weight: var(--head-weight);
+  line-height: var(--doc-step);
+  text-align: center;
+  color: var(--ink);
+  content: counter(list-item);
+}
+
+.md-typeset table:not([class]) {
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+  font-size: var(--doc-table);
+}
+
+.md-typeset table:not([class]) th {
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+/* Code */
+.md-typeset pre > code {
+  padding: var(--doc-code-inside);
+  border-radius: var(--r-panel);
+  font-size: var(--doc-code);
+  line-height: var(--doc-leading);
+}
+
+.md-typeset :not(pre) > code {
+  padding: 0.08em 0.32em;
+  border-radius: var(--r-mark);
+  background-color: var(--surface);
+  font-size: var(--doc-inline-code);
+  color: var(--code-name);
+}
+
+/* Keywords are bold, so that color is not the only difference. */
+.highlight :is(.k, .kd, .kn, .kt, .nt) {
   font-weight: 600;
 }
 
-body :is(a, button, input, label, code, [tabindex]):focus-visible,
+/* Pygments takes the second name in `:page.size` and `:page.offset` for a keyword.
+   Here it follows a colon, a name, and a dot without a space, which has an element
+   of its own. */
+.language-sql .p + .n + .p + .k {
+  font-weight: inherit;
+  color: var(--md-code-hl-name-color);
+}
+
+/* Every code line starts with an empty link, which the Tab key would stop at with
+   nothing to see. Hidden this way it stays a target for a line's address. */
+.highlight a[id^="__codelineno"] {
+  visibility: hidden;
+}
+
+.md-code__nav {
+  background-color: var(--surface);
+}
+
+.md-code__button {
+  height: 1rem;
+  color: var(--ink-2);
+}
+
+/* Callouts: a fill, an icon, and the word in the title. The attribute gives the rule
+   the weight of Zensical's own rule for each kind, which sets another fill. */
+.md-typeset .admonition[class] {
+  --tone: var(--note);
+  --fill: var(--note-bg);
+  margin: var(--doc-callout-around) 0;
+  padding: var(--doc-callout-inside);
+  border: 0;
+  border-radius: var(--r-panel);
+  background-color: var(--fill);
+  box-shadow: none;
+  font-size: var(--doc-callout);
+}
+
+.md-typeset .admonition.tip {
+  --tone: var(--tip);
+  --fill: var(--tip-bg);
+}
+
+.md-typeset .admonition.warning {
+  --tone: var(--warn);
+  --fill: var(--warn-bg);
+}
+
+.md-typeset .admonition > :not(.highlight) {
+  margin-left: 1.35rem;
+}
+
+.md-typeset .admonition > .admonition-title {
+  position: relative;
+  margin: 0 0 0.1rem;
+  padding: 0 0 0 1.35rem;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  color: var(--tone);
+}
+
+.md-typeset .admonition > .admonition-title::before {
+  top: 0.12rem;
+  left: 0;
+  width: 0.95rem;
+  height: 0.95rem;
+  background-color: var(--tone);
+}
+
+.md-typeset .admonition > .admonition-title + p {
+  margin-top: 0;
+}
+
+/* The fill of inline code would hide the callout's own. */
+.md-typeset .admonition :not(pre) > code {
+  padding: 0;
+  background: none;
+}
+
+/* Navigation. The current page has weight and a fill. */
+.md-nav {
+  font-size: var(--doc-nav);
+}
+
+.md-nav__link {
+  color: var(--ink-2);
+}
+
+.md-nav__link:hover {
+  color: var(--ink);
+}
+
+.md-nav__link--active:not([for]) {
+  font-weight: 600;
+  color: var(--ink) !important;
+}
+
+.md-nav--secondary .md-nav__title {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--primary .md-nav__item--section {
+    margin: 0 0 var(--doc-part-after);
+  }
+
+  .md-sidebar--primary .md-nav__item--section > .md-nav__link {
+    font-size: var(--doc-part);
+    font-weight: var(--head-weight);
+    color: var(--ink) !important;
+  }
+
+  .md-sidebar--primary .md-nav__item--section .md-nav__link {
+    margin: 0.05rem 0;
+    padding: 0.18rem 0.55rem;
+    border-radius: var(--r-control);
+  }
+
+  .md-sidebar--primary .md-nav__item--section .md-nav__link--active:not([for]) {
+    background-color: var(--raised);
+  }
+}
+
+/* The drawer's own title repeats the site name beside the wordmark. */
+.md-sidebar--primary .md-nav--primary > .md-nav__title[for="__drawer"] {
+  font-size: 0;
+}
+
+/* Footer: the previous and next page, then a band with the site's links. */
+.md-footer {
+  border-top: 1px solid var(--line);
+}
+
+.md-footer__link:is(:focus, :hover) {
+  opacity: 1;
+}
+
+.md-footer-meta {
+  border-top: 1px solid var(--line);
+  background-color: var(--ground);
+}
+
+.md-footer-meta__inner {
+  gap: 0.4rem var(--doc-links-gap);
+  padding: 0.8rem 0.55rem;
+  font-size: var(--doc-small);
+}
+
+.md-footer-meta .site-links {
+  flex-wrap: wrap;
+  font-size: inherit;
+}
+
+.md-copyright {
+  margin: 0;
+  padding: 0;
+  font-size: inherit;
+}
+
+/* Focus */
+body :is(a, button, input, label, code, [tabindex], .md-typeset__scrollwrap):focus-visible,
 .md-header__option:has(:focus-visible) > .md-header__button {
   outline: 2px solid var(--focus) !important;
   outline-offset: 2px !important;
 }
 
+/* A ring outside these would be cut off. A table that is wider than the page scrolls
+   in a box, which the Tab key stops at. */
 .md-typeset pre > code:focus-visible,
+body .md-typeset__scrollwrap:focus-visible,
 body .md-nav__link:focus-visible,
 body .md-version__link:focus-visible {
   outline-offset: -2px !important;
@@ -237,17 +447,8 @@ body .md-version__link:focus-visible {
 /* The skip link is filled with the text color and lies over the banner, so its
    ring is inside it, in the page's color. */
 body .md-skip:focus-visible {
-  outline-color: var(--bg) !important;
+  outline-color: var(--ground) !important;
   outline-offset: -4px !important;
-}
-
-/* The theme's hover and focus styles leave this text too little contrast. */
-.md-search > button:is(:focus, :hover) {
-  background-color: var(--plain);
-}
-
-.md-footer__link:is(:focus, :hover) {
-  opacity: 1;
 }
 
 /* In a narrow window the navigation and the page's contents are closed panels,
@@ -268,177 +469,18 @@ body .md-skip:focus-visible {
   }
 }
 
-.md-code__nav {
-  top: 0.5rem;
-  right: 0.2rem;
-  padding: 0 0.3rem;
-  background-color: var(--md-code-bg-color);
-}
-
-.md-code__button {
-  height: 1rem;
-  color: var(--muted);
-}
-
-/* Every code line starts with an empty link, which the Tab key would stop at
-   with nothing to see. Hidden this way it stays a target for a line's address. */
-.highlight a[id^="__codelineno"] {
-  visibility: hidden;
-}
-
-/* SQL blocks print in blue, Java blocks in red, and other code is neutral. */
-:root,
-[data-md-color-scheme="default"],
-[data-md-color-scheme="slate"] {
-  --focus: var(--fg);
-  --md-default-bg-color: var(--bg);
-  --md-default-bg-color--light: var(--bg);
-  --md-default-fg-color: var(--fg);
-  --md-default-fg-color--light: var(--muted);
-  --md-default-fg-color--lighter: var(--edge);
-  --md-default-fg-color--lightest: var(--plain);
-  --md-primary-fg-color: var(--bg);
-  --md-primary-fg-color--dark: var(--bg);
-  --md-primary-bg-color: var(--fg);
-  --md-primary-bg-color--light: var(--muted);
-  --md-warning-fg-color: var(--fg);
-  --md-warning-bg-color: var(--plain);
-  --md-accent-fg-color: var(--fg);
-  --md-accent-fg-color--transparent: var(--plain);
-  --md-accent-bg-color: var(--bg);
-  --md-typeset-color: var(--fg);
-  --md-typeset-a-color: var(--fg);
-  --md-typeset-mark-color: var(--rule);
-  --md-typeset-table-color: var(--rule);
-  --md-typeset-table-color--light: var(--plain);
-  --md-footer-bg-color: var(--bg);
-  --md-footer-bg-color--dark: var(--bg);
-  --md-footer-fg-color: var(--fg);
-  --md-footer-fg-color--light: var(--muted);
-  --md-footer-fg-color--lighter: var(--muted);
-  --md-code-bg-color: var(--plain);
-  --md-code-fg-color: var(--plain-hl-name);
-  --md-code-hl-keyword-color: var(--plain-hl-keyword);
-  --md-code-hl-string-color: var(--plain-hl-string);
-  --md-code-hl-number-color: var(--plain-hl-number);
-  --md-code-hl-constant-color: var(--plain-hl-constant);
-  --md-code-hl-function-color: var(--plain-hl-function);
-  --md-code-hl-name-color: var(--plain-hl-name);
-  --md-code-hl-special-color: var(--plain-hl-special);
-  --md-code-hl-variable-color: var(--plain-hl-variable);
-  --md-code-hl-operator-color: var(--plain-hl-operator);
-  --md-code-hl-punctuation-color: var(--plain-hl-punctuation);
-  --md-code-hl-comment-color: var(--plain-hl-comment);
-  --md-code-hl-generic-color: var(--plain-hl-generic);
-}
-
-:root {
-  --md-text-font: "Hanken Grotesk";
-  --md-code-font: "JetBrains Mono";
-}
-
-.language-sql {
-  --md-code-bg-color: var(--sql-tint);
-  --md-code-fg-color: var(--sql-hl-name);
-  --md-code-hl-keyword-color: var(--sql-hl-keyword);
-  --md-code-hl-string-color: var(--sql-hl-string);
-  --md-code-hl-number-color: var(--sql-hl-number);
-  --md-code-hl-constant-color: var(--sql-hl-constant);
-  --md-code-hl-function-color: var(--sql-hl-function);
-  --md-code-hl-name-color: var(--sql-hl-name);
-  --md-code-hl-special-color: var(--sql-hl-special);
-  --md-code-hl-variable-color: var(--sql-hl-variable);
-  --md-code-hl-operator-color: var(--sql-hl-operator);
-  --md-code-hl-punctuation-color: var(--sql-hl-punctuation);
-  --md-code-hl-comment-color: var(--sql-hl-comment);
-  --md-code-hl-generic-color: var(--sql-hl-generic);
-}
-
-.language-java {
-  --md-code-bg-color: var(--java-tint);
-  --md-code-fg-color: var(--java-hl-name);
-  --md-code-hl-keyword-color: var(--java-hl-keyword);
-  --md-code-hl-string-color: var(--java-hl-string);
-  --md-code-hl-number-color: var(--java-hl-number);
-  --md-code-hl-constant-color: var(--java-hl-constant);
-  --md-code-hl-function-color: var(--java-hl-function);
-  --md-code-hl-name-color: var(--java-hl-name);
-  --md-code-hl-special-color: var(--java-hl-special);
-  --md-code-hl-variable-color: var(--java-hl-variable);
-  --md-code-hl-operator-color: var(--java-hl-operator);
-  --md-code-hl-punctuation-color: var(--java-hl-punctuation);
-  --md-code-hl-comment-color: var(--java-hl-comment);
-  --md-code-hl-generic-color: var(--java-hl-generic);
-}
-
-/* The current page: weight and a bar, because it has no color of its own. */
-.md-nav__link--active {
-  box-shadow: inset 3px 0 var(--fg);
-  font-weight: 700 !important;
-  border-radius: 0;
-}
-
-/* The name of the language says in words what the ink says in color. */
-.language-sql.highlight,
-.language-java.highlight {
-  position: relative;
-}
-
-.language-sql.highlight > pre > code {
-  border-top: 3px dotted var(--sql);
-  border-radius: 0;
-}
-
-.language-java.highlight > pre > code {
-  border-top: 3px solid var(--java);
-  border-radius: 0;
-}
-
-.language-sql.highlight > pre,
-.language-java.highlight > pre {
-  margin-top: 0;
-}
-
-.language-sql .md-code__nav,
-.language-java .md-code__nav {
-  top: 0.65rem;
-}
-
-.language-sql.highlight::before,
-.language-java.highlight::before {
-  display: block;
-  font-size: 0.8rem;
-  font-weight: 800;
-  line-height: 1.6;
-  letter-spacing: -0.01em;
-}
-
-.language-sql.highlight::before {
-  color: var(--sql);
-  content: "SQL";
-}
-
-.language-java.highlight::before {
-  color: var(--java);
-  content: "Java";
-}
-
 @media screen and (max-width: 44.984375em) {
-  .language-sql.highlight::before,
-  .language-java.highlight::before {
-    padding-left: 0.8rem;
+  /* A code block goes from edge to edge, and the copy button would cover it. */
+  .md-typeset > .highlight > pre > code {
+    border-radius: 0;
   }
 
-  .md-typeset h1 {
-    font-size: 2rem;
+  .md-code__nav {
+    display: none;
   }
 
   /* The hidden link after a long title would take a line of its own. */
   .md-typeset h1 .headerlink {
     display: none;
-  }
-
-  .md-typeset h2 {
-    font-size: 1.3rem;
   }
 }

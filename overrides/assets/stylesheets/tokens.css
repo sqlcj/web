@@ -1,0 +1,163 @@
+/* The site's design values: every color, font, size, space, and corner. Changing
+   this file alone changes the look. No other style sheet of the theme names a
+   color. */
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/SchibstedGrotesk.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/JetBrainsMono.woff2") format("woff2");
+}
+
+:root {
+  --font: "Schibsted Grotesk";
+  --mono: "JetBrains Mono";
+  --head-weight: 700;
+  --head-track: -0.022em;
+
+  /* The pages with a layout of their own */
+  --h1: 2.7rem;
+  --h2: 1.8rem;
+  --h3: 0.98rem;
+  --text: 0.88rem;
+  --code: 0.68rem;
+  --page: 61rem;
+  --gutter: 1.5rem;
+  --section: 5.5rem;
+
+  /* The documentation's type */
+  --doc-wordmark: 1.1rem;
+  --doc-h1: 2.1rem;
+  --doc-h2: 1.35rem;
+  --doc-h3: 1rem;
+  --doc-lead: 1rem;
+  --doc-text: 0.84rem;
+  --doc-callout: 0.8rem;
+  --doc-table: 0.78rem;
+  --doc-code: 0.66rem;
+  --doc-inline-code: 0.86em;
+  --doc-bar: 0.8rem;
+  --doc-part: 0.8rem;
+  --doc-nav: 0.75rem;
+  --doc-small: 0.7rem;
+  --doc-leading: 1.65;
+  --doc-lead-leading: 1.55;
+  --doc-head-leading: 1.18;
+
+  /* The documentation's spaces */
+  --doc-h1-after: 1rem;
+  --doc-h2-before: 2.8rem;
+  --doc-h2-after: 0.7rem;
+  --doc-h3-before: 1.8rem;
+  --doc-callout-around: 1.4rem;
+  --doc-callout-inside: 0.7rem 1rem 0.75rem;
+  --doc-code-inside: 0.8rem 1rem;
+  --doc-part-after: 1.3rem;
+  --doc-links-gap: 1.2rem;
+  --doc-step: 1.5rem;
+
+  /* Corners */
+  --r-mark: 0.22rem;
+  --r-control: 0.3rem;
+  --r-panel: 0.5rem;
+}
+
+@media screen and (max-width: 44.984375em) {
+  :root {
+    --doc-h1: 1.65rem;
+    --doc-h2: 1.2rem;
+    --doc-code: 0.62rem;
+  }
+}
+
+/* Light, which is also what every page prints with. A browser leaves out the page's
+   ground when it prints, so light text would land on white paper. */
+:root,
+[data-md-color-scheme="default"] {
+  --ground: #FFFFFF;
+  --bar: #FFFFFF;
+  --surface: #F1F5FA;
+  --raised: #E3EAF3;
+  --line: #D3DDE9;
+  --edge: #6C7F9A;
+  --ink: #132033;
+  --ink-2: #4B5C74;
+  --link: #0B5CAD;
+  --focus: #132033;
+  --action: #0B5CAD;
+  --action-hover: #084681;
+  --action-ink: #FFFFFF;
+  --pair-1: #7A4B00;
+  --pair-1-bg: #FCE9C2;
+  --pair-2: #0A5C40;
+  --pair-2-bg: #CDF0DF;
+  --pair-3: #0B4F94;
+  --pair-3-bg: #D5E7FB;
+  --pair-4: #96204F;
+  --pair-4-bg: #FBDDE8;
+  --code-keyword: #5A3FB5;
+  --code-string: #8A4A12;
+  --code-name: #1F2E44;
+  --code-type: #0B5CAD;
+  --code-comment: #55677F;
+  --code-punct: #55677F;
+  --note: #0B5CAD;
+  --note-bg: #E8F1FC;
+  --tip: #0A5C40;
+  --tip-bg: #E3F6EC;
+  --warn: #7A4B00;
+  --warn-bg: #FDF2DB;
+  --error: #A32018;
+  --error-bg: #FCEBE9;
+}
+
+/* Dark, on a screen alone, where it is also what a page without a chosen mode has.
+   Zensical puts the banner of an older version into an element that always has the
+   light scheme, so that element is named too. */
+@media screen {
+  :root,
+  [data-md-color-scheme="slate"],
+  [data-md-color-scheme="slate"] [data-md-component="outdated"] {
+    --ground: #131C2B;
+    --bar: #131C2B;
+    --surface: #1B2739;
+    --raised: #253349;
+    --line: #2C3B53;
+    --edge: #6F83A3;
+    --ink: #EEF3FB;
+    --ink-2: #AEBCD2;
+    --link: #8CC4FF;
+    --focus: #FFFFFF;
+    --action: #8CC4FF;
+    --action-hover: #B5D9FF;
+    --action-ink: #0C1624;
+    --pair-1: #FFD27A;
+    --pair-1-bg: #3B3526;
+    --pair-2: #7FE0B5;
+    --pair-2-bg: #1D3D3B;
+    --pair-3: #9CCBFF;
+    --pair-3-bg: #213A5A;
+    --pair-4: #FFA9C6;
+    --pair-4-bg: #402C3F;
+    --code-keyword: #C3B8FF;
+    --code-string: #F0C9A0;
+    --code-name: #DCE5F3;
+    --code-type: #A5D6FF;
+    --code-comment: #9AABC4;
+    --code-punct: #9FB0C9;
+    --note: #8CC4FF;
+    --note-bg: #1A2D47;
+    --tip: #7FE0B5;
+    --tip-bg: #17332F;
+    --warn: #FFD27A;
+    --warn-bg: #35301F;
+    --error: #FF9D94;
+    --error-bg: #3A2329;
+  }
+}

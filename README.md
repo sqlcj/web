@@ -41,6 +41,26 @@ python3 -m http.server --directory landing
 
 Both commands serve at `http://localhost:8000`, so run one at a time.
 
+A local build has no version menu, because only a deployment writes the list of
+versions. To preview the menu and the banner of an older version, build the pages
+twice and write the list by hand:
+
+```bash
+preview="$(mktemp -d)"
+mkdir "$preview/docs"
+for version in 0.1 0.2; do
+  MIKE_DOCS_VERSION="$version" .venv/bin/zensical build
+  cp -R site "$preview/docs/$version"
+done
+ln -s 0.2 "$preview/docs/latest"
+echo '[{"version": "0.2", "title": "0.2", "aliases": ["latest"]},
+  {"version": "0.1", "title": "0.1", "aliases": []}]' > "$preview/docs/versions.json"
+python3 -m http.server --directory "$preview"
+```
+
+Open `http://localhost:8000/docs/latest/`. The links to the landing page and to
+`pg-parser` lead nowhere in this preview.
+
 ## What is here
 
 [Zensical](https://zensical.org) builds the documentation from the pages checked out
@@ -54,13 +74,15 @@ branch. To build exactly what a deployment would, clone that tag with
 - `overrides/` — the theme, described [below](#theme):
   - `main.html` — the banner shown on an older version.
   - `partials/logo.html` — the wordmark.
-  - `partials/source.html` — the repository link, without the theme's request to
-    `api.github.com`.
-  - `assets/stylesheets/sqlcj.css` — the colors and type.
-  - `assets/javascripts/search.js` — the colors, focus ring, and code font of the
-    search dialog.
+  - `partials/source.html` — the header's links to `pg-parser` and GitHub, which a
+    narrow window shows in the drawer.
+  - `partials/copyright.html` — the footer's links and copyright line.
+  - `assets/stylesheets/tokens.css` — the design's values.
+  - `assets/stylesheets/sqlcj.css` — the rules that use them.
+  - `assets/javascripts/search.js` — the look of the search dialog, without its
+    button for filters.
   - `assets/images/icon.svg` — the icon.
-  - `assets/fonts/` — the two fonts and their licenses.
+  - `assets/fonts/` — the fonts and their licenses.
 - `landing/` — the landing page, described [below](#landing-page) and written to
   the root of `gh-pages`.
 - `scripts/` — the page check and the deployment.
@@ -68,31 +90,44 @@ branch. To build exactly what a deployment would, clone that tag with
 
 ## Theme
 
-SQL is always blue and Java always red, in light and dark, and neither color
-means anything else.
+The documentation is dark for every new visitor, whatever the system is set to, and
+also without a script. The switch in the header changes the mode. The browser stores
+the choice under the key `/.__palette`, which `scope = "/"` in `zensical.toml` makes
+one for the whole host, so it holds across pages and versions. A published version
+keeps the theme it was built with.
 
-The site serves its own fonts, so a page asks no other host for anything. Hanken
-Grotesk and JetBrains Mono are the variable fonts in `ofl/hankengrotesk` and
+`tokens.css` is the one file with the design's values: the colors of both modes, the
+fonts, the type sizes, the main spaces, and the corners. No other file of the theme
+names a color, except the icon. Change a value there to change the look, and check
+that text keeps a contrast of 4.5:1 with its ground, and large text and the edges of
+controls 3:1, in both modes.
+
+`main.html`, `partials/`, and `search.js` depend on Zensical's templates and markup.
+Look at the search dialog again, in light and dark, whenever Zensical is upgraded,
+because `search.js` reaches into it. Compare `partials/copyright.html` with
+Zensical's own then, too.
+
+### Fonts
+
+The site serves its own fonts, so a page asks no other host for anything. Schibsted
+Grotesk and JetBrains Mono are the variable fonts in `ofl/schibstedgrotesk` and
 `ofl/jetbrainsmono` of [google/fonts](https://github.com/google/fonts), under the
 SIL Open Font License 1.1. Each license is published beside its font, as
 `*-OFL.txt`. The files were cut with [fonttools](https://github.com/fonttools/fonttools)
-to weights 400 to 800 and 400 to 700, and to Latin, arrows, and common symbols:
+to weights 400 to 700, and to Latin, arrows, and common symbols:
 
 ```bash
-fonttools varLib.instancer HankenGrotesk.ttf wght=400:800 -o hanken.ttf
+fonttools varLib.instancer SchibstedGrotesk.ttf wght=400:700 -o schibsted.ttf
 fonttools varLib.instancer JetBrainsMono.ttf wght=400:700 -o jetbrains.ttf
-characters='U+0020-007E,U+00A0-017F,U+2010-2015,U+2018-201E,U+2020-2022,U+2026,U+2030,U+2032,U+2033,U+2039,U+203A,U+20AC,U+2122,U+2190-2193,U+2212,U+2260,U+2264,U+2265'
-pyftsubset hanken.ttf --unicodes="$characters" --layout-features='*' \
-  --flavor=woff2 --output-file=HankenGrotesk.woff2
-pyftsubset jetbrains.ttf --unicodes="$characters" --layout-features='*' \
+pyftsubset schibsted.ttf --layout-features=kern,liga,locl,tnum \
+  --unicodes='U+0020-007E,U+00A0-00FF,U+0131,U+0152,U+0153,U+2013,U+2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+20AC,U+2190-2193,U+2212' \
+  --flavor=woff2 --output-file=SchibstedGrotesk.woff2
+pyftsubset jetbrains.ttf --layout-features='*' \
+  --unicodes='U+0020-007E,U+00A0-017F,U+2010-2015,U+2018-201E,U+2020-2022,U+2026,U+2030,U+2032,U+2033,U+2039,U+203A,U+20AC,U+2122,U+2190-2193,U+2212,U+2260,U+2264,U+2265' \
   --flavor=woff2 --output-file=JetBrainsMono.woff2
 ```
 
-The overrides use only template blocks, class names, icons, and `--md-*`
-properties that [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/)
-has too, so the site can move to it by configuration. The exception is
-`search.js`, which reaches into Zensical's own search dialog: look at the dialog
-again, in light and dark, whenever Zensical is upgraded.
+Hanken Grotesk, in the same directory, is the landing page's font.
 
 ## Landing page
 
