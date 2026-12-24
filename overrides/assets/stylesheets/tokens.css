@@ -56,7 +56,7 @@
   --section: 5.5rem;
 
   /* The documentation's type */
-  --doc-wordmark: 1.1rem;
+  --doc-wordmark: 1.4rem;
   --doc-h1: 2.1rem;
   --doc-h2: 1.35rem;
   --doc-h3: 1rem;
@@ -128,8 +128,8 @@
   --ink-2: #4B5C74;
   --link: #0B5CAD;
   --focus: #132033;
-  --action: #0B5CAD;
-  --action-hover: #084681;
+  --action: #5A3FB5;
+  --action-hover: #452D93;
   --action-ink: #FFFFFF;
   --pair-1: #7A4B00;
   --pair-1-bg: #FCE9C2;
@@ -139,6 +139,7 @@
   --pair-3-bg: #D5E7FB;
   --pair-4: #96204F;
   --pair-4-bg: #FBDDE8;
+  --logo: #5A3FB5; /* Also the ground of the icon, icon.svg. */
   --code-keyword: #5A3FB5;
   --code-string: #8A4A12;
   --code-name: #1F2E44;
@@ -172,8 +173,8 @@
     --ink-2: #AEBCD2;
     --link: #8CC4FF;
     --focus: #FFFFFF;
-    --action: #8CC4FF;
-    --action-hover: #B5D9FF;
+    --action: #C3B8FF;
+    --action-hover: #DCD5FF;
     --action-ink: #0C1624;
     --pair-1: #FFD27A;
     --pair-1-bg: #3B3526;
@@ -183,6 +184,7 @@
     --pair-3-bg: #213A5A;
     --pair-4: #FFA9C6;
     --pair-4-bg: #402C3F;
+    --logo: #C3B8FF;
     --code-keyword: #C3B8FF;
     --code-string: #F0C9A0;
     --code-name: #DCE5F3;

@@ -202,6 +202,7 @@ commands run at the root of this repository and need Chrome:
 
 ```bash
 google-chrome --headless --hide-scrollbars --window-size=192,192 \
+  --default-background-color=00000000 \
   --screenshot=overrides/assets/images/icon.png \
   "file://$PWD/overrides/assets/images/icon.svg"
 google-chrome --headless --hide-scrollbars --window-size=1200,630 \
