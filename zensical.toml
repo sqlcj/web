@@ -8,7 +8,8 @@ repo_url = "https://github.com/sqlcj/sqlcj"
 docs_dir = "sqlcj/docs"
 site_dir = "site"
 strict = true
-extra_css = ["assets/stylesheets/sqlcj.css"]
+copyright = "© 2026 Ömer Said Çengel"
+extra_css = ["assets/stylesheets/tokens.css", "assets/stylesheets/sqlcj.css"]
 extra_javascript = ["assets/javascripts/search.js"]
 
 nav = [
@@ -51,7 +52,9 @@ invalid_link_anchors = true
 custom_dir = "overrides"
 font = false
 favicon = "assets/images/icon.svg"
-icon.repo = "fontawesome/brands/github"
+icon.admonition.note = "lucide/info"
+icon.admonition.tip = "lucide/lightbulb"
+icon.admonition.warning = "lucide/triangle-alert"
 features = [
   "content.code.copy",
   "navigation.footer",
@@ -60,22 +63,49 @@ features = [
   "search.highlight",
 ]
 
+# Dark comes first and neither entry has a `media` query, so every new visitor gets
+# dark, whatever the system is set to.
 [[project.theme.palette]]
-media = "(prefers-color-scheme: light)"
-scheme = "default"
-primary = "custom"
-accent = "custom"
-toggle.icon = "material/weather-sunny"
-toggle.name = "Switch to dark mode"
-
-[[project.theme.palette]]
-media = "(prefers-color-scheme: dark)"
 scheme = "slate"
 primary = "custom"
 accent = "custom"
-toggle.icon = "material/weather-night"
+toggle.icon = "lucide/sun"
 toggle.name = "Switch to light mode"
+
+[[project.theme.palette]]
+scheme = "default"
+primary = "custom"
+accent = "custom"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to dark mode"
+
+# The wordmark leads to the landing page. The scope stores the chosen mode under one
+# key for the whole host, so that every version shares it.
+[project.extra]
+homepage = "/"
+scope = "/"
+generator = false
 
 [project.extra.version]
 provider = "mike"
 default = "latest"
+alias = true
+
+# Naming one extension removes all of Zensical's default ones, so this lists every
+# extension the pages use. The code colors depend on `pygments_lang_class`.
+[project.markdown_extensions]
+admonition = {}
+attr_list = {}
+md_in_html = {}
+pymdownx.superfences = {}
+tables = {}
+toc = { permalink = true }
+
+[project.markdown_extensions.pymdownx.highlight]
+anchor_linenums = true
+line_spans = "__span"
+pygments_lang_class = true
+
+# Turns GitHub's `> [!NOTE]` into a callout.
+[project.markdown_extensions.pymdownx.quotes]
+callouts = true
