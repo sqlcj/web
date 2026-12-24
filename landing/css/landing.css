@@ -193,6 +193,10 @@ pre {
   color: var(--ink);
 }
 
+.wordmark span {
+  color: var(--logo);
+}
+
 .version {
   padding: 0.08rem 0.4rem;
   border: 1px solid var(--edge);
@@ -713,7 +717,7 @@ mark::after {
 
 .tabs input:checked + label {
   padding-bottom: 0.45rem;
-  border-bottom: 3px solid var(--link);
+  border-bottom: 3px solid var(--action);
   color: var(--ink);
 }
 
