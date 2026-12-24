@@ -1,0 +1,444 @@
+/* The site's colors and type. Blue only ever means SQL and red only ever means
+   Java, so links, focus, and the current page have the text color. */
+@font-face { font-family: "Hanken Grotesk"; font-weight: 400 800; font-display: swap; src: url("../fonts/HankenGrotesk.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 400 700; font-display: swap; src: url("../fonts/JetBrainsMono.woff2") format("woff2"); }
+
+:root,
+[data-md-color-scheme="default"] {
+  --bg: #FFFFFF;
+  --plain: #F1F1F5;
+  --fg: #1A1A20;
+  --muted: #5C5C69;
+  --rule: #D6D6DE;
+  --edge: #83838F;
+  --sql: #1B3FA6;
+  --sql-tint: #E9EEFC;
+  --java: #AB2A0F;
+  --java-tint: #FDEBE5;
+  --sql-hl-keyword: #1B3FA6;
+  --sql-hl-string: #1B3FA6;
+  --sql-hl-number: #1B3FA6;
+  --sql-hl-constant: #1B3FA6;
+  --sql-hl-function: #0F2563;
+  --sql-hl-name: #0F2563;
+  --sql-hl-special: #1B3FA6;
+  --sql-hl-variable: #0F2563;
+  --sql-hl-operator: #465998;
+  --sql-hl-punctuation: #465998;
+  --sql-hl-comment: #465998;
+  --sql-hl-generic: #465998;
+  --java-hl-keyword: #AB2A0F;
+  --java-hl-string: #AB2A0F;
+  --java-hl-number: #AB2A0F;
+  --java-hl-constant: #AB2A0F;
+  --java-hl-function: #5E1A0B;
+  --java-hl-name: #5E1A0B;
+  --java-hl-special: #AB2A0F;
+  --java-hl-variable: #5E1A0B;
+  --java-hl-operator: #8C4A3A;
+  --java-hl-punctuation: #8C4A3A;
+  --java-hl-comment: #8C4A3A;
+  --java-hl-generic: #8C4A3A;
+  --plain-hl-keyword: #1A1A20;
+  --plain-hl-string: #4A4A56;
+  --plain-hl-number: #4A4A56;
+  --plain-hl-constant: #1A1A20;
+  --plain-hl-function: #1A1A20;
+  --plain-hl-name: #33333C;
+  --plain-hl-special: #4A4A56;
+  --plain-hl-variable: #33333C;
+  --plain-hl-operator: #5C5C69;
+  --plain-hl-punctuation: #5C5C69;
+  --plain-hl-comment: #5C5C69;
+  --plain-hl-generic: #5C5C69;
+}
+
+[data-md-color-scheme="slate"] {
+  --bg: #131318;
+  --plain: #202028;
+  --fg: #EDEDF2;
+  --muted: #A7A7B5;
+  --rule: #393944;
+  --edge: #777786;
+  --sql: #93B2FF;
+  --sql-tint: #18203C;
+  --java: #FF9E86;
+  --java-tint: #361A14;
+  --sql-hl-keyword: #93B2FF;
+  --sql-hl-string: #93B2FF;
+  --sql-hl-number: #93B2FF;
+  --sql-hl-constant: #93B2FF;
+  --sql-hl-function: #D9E3FF;
+  --sql-hl-name: #D9E3FF;
+  --sql-hl-special: #93B2FF;
+  --sql-hl-variable: #D9E3FF;
+  --sql-hl-operator: #9FAEDB;
+  --sql-hl-punctuation: #9FAEDB;
+  --sql-hl-comment: #9FAEDB;
+  --sql-hl-generic: #9FAEDB;
+  --java-hl-keyword: #FF9E86;
+  --java-hl-string: #FF9E86;
+  --java-hl-number: #FF9E86;
+  --java-hl-constant: #FF9E86;
+  --java-hl-function: #FFE0D8;
+  --java-hl-name: #FFE0D8;
+  --java-hl-special: #FF9E86;
+  --java-hl-variable: #FFE0D8;
+  --java-hl-operator: #DBA496;
+  --java-hl-punctuation: #DBA496;
+  --java-hl-comment: #DBA496;
+  --java-hl-generic: #DBA496;
+  --plain-hl-keyword: #FFFFFF;
+  --plain-hl-string: #C4C4D0;
+  --plain-hl-number: #C4C4D0;
+  --plain-hl-constant: #EDEDF2;
+  --plain-hl-function: #EDEDF2;
+  --plain-hl-name: #D8D8E0;
+  --plain-hl-special: #C4C4D0;
+  --plain-hl-variable: #D8D8E0;
+  --plain-hl-operator: #A7A7B5;
+  --plain-hl-punctuation: #A7A7B5;
+  --plain-hl-comment: #A7A7B5;
+  --plain-hl-generic: #A7A7B5;
+}
+
+/* The wordmark stands in the header at every width, and the header shows the
+   page's title beside it after scrolling. */
+.md-header {
+  background-color: var(--bg);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 1px 0 var(--rule);
+}
+
+.md-header__button.md-logo {
+  display: block;
+  margin: 0.2rem 0.4rem 0.2rem 0;
+  padding: 0.3rem 0;
+}
+
+.md-header__button[for="__drawer"] {
+  order: -1;
+}
+
+/* The wordmark already says the site's name. Only the name is hidden, because the
+   version selector stands beside it. */
+.md-header__topic:first-child > .md-ellipsis {
+  display: none;
+}
+
+.md-header__title {
+  margin-left: 0;
+}
+
+.sqlcj-wordmark {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+}
+
+.sqlcj-wordmark span:first-child {
+  color: var(--sql);
+}
+
+/* With the letter spacing, the margin makes the l and the c touch without
+   overlapping. */
+.sqlcj-wordmark span:last-child {
+  margin-left: -0.03em;
+  color: var(--java);
+}
+
+/* The drawer's own title repeats the site name beside the wordmark. */
+.md-sidebar--primary .md-nav--primary > .md-nav__title[for="__drawer"] {
+  font-size: 0;
+}
+
+.md-source {
+  color: inherit;
+}
+
+.md-typeset {
+  font-size: 0.85rem;
+  line-height: 1.65;
+}
+
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3 {
+  color: var(--fg);
+}
+
+.md-typeset h1 {
+  margin-bottom: 1.2rem;
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.md-typeset h2 {
+  margin-top: 2.6rem;
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.md-typeset h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.md-typeset a:not(.headerlink) {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.md-typeset a:not(.headerlink):hover {
+  text-decoration-thickness: 2px;
+}
+
+.md-typeset pre > code {
+  font-size: 0.65rem;
+  line-height: 1.55;
+}
+
+/* Code keywords are bold, so that color is not the only difference. */
+.highlight .k,
+.highlight .kd,
+.highlight .kn,
+.highlight .kt,
+.highlight .nt {
+  font-weight: 600;
+}
+
+body :is(a, button, input, label, code, [tabindex]):focus-visible,
+.md-header__option:has(:focus-visible) > .md-header__button {
+  outline: 2px solid var(--focus) !important;
+  outline-offset: 2px !important;
+}
+
+.md-typeset pre > code:focus-visible,
+body .md-nav__link:focus-visible,
+body .md-version__link:focus-visible {
+  outline-offset: -2px !important;
+}
+
+/* The list of versions opens over the focused button, so the list has the ring. */
+.md-version:has(.md-version__current:focus-visible) .md-version__list {
+  outline: 2px solid var(--focus);
+}
+
+/* The skip link is filled with the text color and lies over the banner, so its
+   ring is inside it, in the page's color. */
+body .md-skip:focus-visible {
+  outline-color: var(--bg) !important;
+  outline-offset: -4px !important;
+}
+
+/* The theme's hover and focus styles leave this text too little contrast. */
+.md-search > button:is(:focus, :hover) {
+  background-color: var(--plain);
+}
+
+.md-footer__link:is(:focus, :hover) {
+  opacity: 1;
+}
+
+/* In a narrow window the navigation and the page's contents are closed panels,
+   whose links the Tab key still reaches. They open while such a link has focus,
+   so that its ring is seen. */
+@media screen and (max-width: 76.234375em) {
+  .md-sidebar--primary:has(:focus-visible) {
+    box-shadow: var(--md-shadow-z3);
+    transform: translateX(12.1rem);
+  }
+}
+
+@media screen and (max-width: 59.984375em) {
+  .md-sidebar--secondary .md-sidebar__inner:has(:focus-visible) {
+    pointer-events: auto;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.md-code__nav {
+  top: 0.5rem;
+  right: 0.2rem;
+  padding: 0 0.3rem;
+  background-color: var(--md-code-bg-color);
+}
+
+.md-code__button {
+  height: 1rem;
+  color: var(--muted);
+}
+
+/* Every code line starts with an empty link, which the Tab key would stop at
+   with nothing to see. Hidden this way it stays a target for a line's address. */
+.highlight a[id^="__codelineno"] {
+  visibility: hidden;
+}
+
+/* SQL blocks print in blue, Java blocks in red, and other code is neutral. */
+:root,
+[data-md-color-scheme="default"],
+[data-md-color-scheme="slate"] {
+  --focus: var(--fg);
+  --md-default-bg-color: var(--bg);
+  --md-default-bg-color--light: var(--bg);
+  --md-default-fg-color: var(--fg);
+  --md-default-fg-color--light: var(--muted);
+  --md-default-fg-color--lighter: var(--edge);
+  --md-default-fg-color--lightest: var(--plain);
+  --md-primary-fg-color: var(--bg);
+  --md-primary-fg-color--dark: var(--bg);
+  --md-primary-bg-color: var(--fg);
+  --md-primary-bg-color--light: var(--muted);
+  --md-warning-fg-color: var(--fg);
+  --md-warning-bg-color: var(--plain);
+  --md-accent-fg-color: var(--fg);
+  --md-accent-fg-color--transparent: var(--plain);
+  --md-accent-bg-color: var(--bg);
+  --md-typeset-color: var(--fg);
+  --md-typeset-a-color: var(--fg);
+  --md-typeset-mark-color: var(--rule);
+  --md-typeset-table-color: var(--rule);
+  --md-typeset-table-color--light: var(--plain);
+  --md-footer-bg-color: var(--bg);
+  --md-footer-bg-color--dark: var(--bg);
+  --md-footer-fg-color: var(--fg);
+  --md-footer-fg-color--light: var(--muted);
+  --md-footer-fg-color--lighter: var(--muted);
+  --md-code-bg-color: var(--plain);
+  --md-code-fg-color: var(--plain-hl-name);
+  --md-code-hl-keyword-color: var(--plain-hl-keyword);
+  --md-code-hl-string-color: var(--plain-hl-string);
+  --md-code-hl-number-color: var(--plain-hl-number);
+  --md-code-hl-constant-color: var(--plain-hl-constant);
+  --md-code-hl-function-color: var(--plain-hl-function);
+  --md-code-hl-name-color: var(--plain-hl-name);
+  --md-code-hl-special-color: var(--plain-hl-special);
+  --md-code-hl-variable-color: var(--plain-hl-variable);
+  --md-code-hl-operator-color: var(--plain-hl-operator);
+  --md-code-hl-punctuation-color: var(--plain-hl-punctuation);
+  --md-code-hl-comment-color: var(--plain-hl-comment);
+  --md-code-hl-generic-color: var(--plain-hl-generic);
+}
+
+:root {
+  --md-text-font: "Hanken Grotesk";
+  --md-code-font: "JetBrains Mono";
+}
+
+.language-sql {
+  --md-code-bg-color: var(--sql-tint);
+  --md-code-fg-color: var(--sql-hl-name);
+  --md-code-hl-keyword-color: var(--sql-hl-keyword);
+  --md-code-hl-string-color: var(--sql-hl-string);
+  --md-code-hl-number-color: var(--sql-hl-number);
+  --md-code-hl-constant-color: var(--sql-hl-constant);
+  --md-code-hl-function-color: var(--sql-hl-function);
+  --md-code-hl-name-color: var(--sql-hl-name);
+  --md-code-hl-special-color: var(--sql-hl-special);
+  --md-code-hl-variable-color: var(--sql-hl-variable);
+  --md-code-hl-operator-color: var(--sql-hl-operator);
+  --md-code-hl-punctuation-color: var(--sql-hl-punctuation);
+  --md-code-hl-comment-color: var(--sql-hl-comment);
+  --md-code-hl-generic-color: var(--sql-hl-generic);
+}
+
+.language-java {
+  --md-code-bg-color: var(--java-tint);
+  --md-code-fg-color: var(--java-hl-name);
+  --md-code-hl-keyword-color: var(--java-hl-keyword);
+  --md-code-hl-string-color: var(--java-hl-string);
+  --md-code-hl-number-color: var(--java-hl-number);
+  --md-code-hl-constant-color: var(--java-hl-constant);
+  --md-code-hl-function-color: var(--java-hl-function);
+  --md-code-hl-name-color: var(--java-hl-name);
+  --md-code-hl-special-color: var(--java-hl-special);
+  --md-code-hl-variable-color: var(--java-hl-variable);
+  --md-code-hl-operator-color: var(--java-hl-operator);
+  --md-code-hl-punctuation-color: var(--java-hl-punctuation);
+  --md-code-hl-comment-color: var(--java-hl-comment);
+  --md-code-hl-generic-color: var(--java-hl-generic);
+}
+
+/* The current page: weight and a bar, because it has no color of its own. */
+.md-nav__link--active {
+  box-shadow: inset 3px 0 var(--fg);
+  font-weight: 700 !important;
+  border-radius: 0;
+}
+
+/* The name of the language says in words what the ink says in color. */
+.language-sql.highlight,
+.language-java.highlight {
+  position: relative;
+}
+
+.language-sql.highlight > pre > code {
+  border-top: 3px dotted var(--sql);
+  border-radius: 0;
+}
+
+.language-java.highlight > pre > code {
+  border-top: 3px solid var(--java);
+  border-radius: 0;
+}
+
+.language-sql.highlight > pre,
+.language-java.highlight > pre {
+  margin-top: 0;
+}
+
+.language-sql .md-code__nav,
+.language-java .md-code__nav {
+  top: 0.65rem;
+}
+
+.language-sql.highlight::before,
+.language-java.highlight::before {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+}
+
+.language-sql.highlight::before {
+  color: var(--sql);
+  content: "SQL";
+}
+
+.language-java.highlight::before {
+  color: var(--java);
+  content: "Java";
+}
+
+@media screen and (max-width: 44.984375em) {
+  .language-sql.highlight::before,
+  .language-java.highlight::before {
+    padding-left: 0.8rem;
+  }
+
+  .md-typeset h1 {
+    font-size: 2rem;
+  }
+
+  /* The hidden link after a long title would take a line of its own. */
+  .md-typeset h1 .headerlink {
+    display: none;
+  }
+
+  .md-typeset h2 {
+    font-size: 1.3rem;
+  }
+}
