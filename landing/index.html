@@ -4,74 +4,92 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>sqlcj</title>
-    <style>
-      :root {
-        color-scheme: light dark;
-      }
-      body {
-        margin: 0 auto;
-        padding: 3rem 1.5rem;
-        max-width: 44rem;
-        font-family: system-ui, sans-serif;
-        line-height: 1.6;
-      }
-      h1 {
-        margin: 0 0 2rem;
-        font-size: 1.5rem;
-        font-weight: 600;
-        line-height: 1.4;
-      }
-      pre {
-        margin: 0 0 1rem;
-        padding: 1rem;
-        border-radius: 0.25rem;
-        background: rgba(127, 127, 127, 0.14);
-        overflow-x: auto;
-        font-size: 0.85rem;
-        line-height: 1.5;
-      }
-      nav {
-        margin-top: 2rem;
-        display: flex;
-        gap: 1.5rem;
-        align-items: baseline;
-      }
-      nav a {
-        color: inherit;
-      }
-      nav a.start {
-        padding: 0.6rem 1.2rem;
-        border-radius: 0.25rem;
-        background: #4051b5;
-        color: #fff;
-        font-weight: 600;
-        text-decoration: none;
-      }
-    </style>
+    <link rel="icon" href="icon.svg">
+    <link rel="stylesheet" href="style.css">
   </head>
   <body>
-    <h1>sqlcj is a SQL compiler and type-safe Java code generator for PostgreSQL.</h1>
-    <section>
-      <pre><code># sqlcj.yaml
-version: "1"
-sql:
-  - name: User
-    schema: sql/schema.sql
-    queries: sql/queries.sql
-java:
-  package: com.example.app.db
-  out: target/generated-sources/sqlcj</code></pre>
-      <pre><code>-- sql/queries.sql
--- name: FindUserByEmail :optional
-SELECT *
-FROM users
-WHERE email = :email;</code></pre>
-      <pre><code>UserRepository userRepository = new UserRepository(new JdbcQueryExecutor(dataSource));
-Optional&lt;UsersRow&gt; user = userRepository.findUserByEmail("ada@example.com");</code></pre>
-    </section>
-    <nav>
-      <a class="start" href="/docs/latest/">Get started</a>
-      <a href="https://github.com/sqlcj/sqlcj">GitHub</a>
-    </nav>
+    <main>
+      <section class="intro">
+        <p class="wordmark"><span class="sql">sql</span><span class="java">cj</span></p>
+        <div>
+          <h1>sqlcj generates <span class="whole">type-safe</span> <span class="java">Java code</span> from your <span class="sql">PostgreSQL queries</span>.</h1>
+          <p class="links">
+            <a class="button" href="/docs/latest/">Get started</a>
+            <a href="https://github.com/sqlcj/sqlcj">GitHub</a>
+          </p>
+        </div>
+      </section>
+      <section class="example">
+        <div class="field sql-field">
+          <h2>SQL</h2>
+          <p>You write a query and give it a name:</p>
+          <pre class="language-sql highlight" tabindex="0"><code><span class="c1">-- name: <mark data-mark="1">FindUserByEmail</mark> <mark data-mark="2">:optional</mark></span>
+<span class="k">SELECT</span> <span class="o">*</span>
+<span class="k">FROM</span> <mark data-mark="3"><span class="n">users</span></mark>
+<span class="k">WHERE</span> <span class="n">email</span> <span class="o">=</span> <mark data-mark="4"><span class="p">:</span><span class="n">email</span></mark><span class="p">;</span></code></pre>
+          <p>sqlcj generates <code class="java">UserRepository</code> from your queries and the record <code class="java">UsersRow</code> from your <code class="sql">users</code> table.</p>
+        </div>
+        <div class="field java-field">
+          <h2>Java</h2>
+          <p>You call it as a Java method:</p>
+          <pre class="language-java highlight" tabindex="0"><code><mark data-mark="2"><span class="n">Optional</span></mark><span class="o">&lt;</span><mark data-mark="3"><span class="n">UsersRow</span></mark><span class="o">&gt;</span> <span class="n">user</span> <span class="o">=</span>
+    <span class="n">userRepository</span><span class="p">.</span><mark data-mark="1"><span class="na">findUserByEmail</span></mark><span class="p">(</span><mark data-mark="4"><span class="s">"ada@example.com"</span></mark><span class="p">);</span></code></pre>
+          <pre class="language-java highlight" tabindex="0"><code><span class="kd">public</span> <span class="kd">record</span> <mark data-mark="3"><span class="nc">UsersRow</span></mark><span class="p">(</span>
+    <span class="n">Long</span> <span class="n">id</span><span class="p">,</span>
+    <span class="n">String</span> <span class="n">name</span><span class="p">,</span>
+    <span class="n">String</span> <span class="n">email</span><span class="p">,</span>
+    <span class="n">OffsetDateTime</span> <span class="n">createdAt</span>
+<span class="p">)</span> <span class="p">{</span>
+<span class="p">}</span></code></pre>
+        </div>
+      </section>
+      <section class="why">
+        <h2>Why sqlcj</h2>
+        <ul>
+          <li><h3>Your <span class="sql">SQL</span> stays <span class="sql">SQL</span>.</h3><p>There is no ORM and no query builder to learn.</p></li>
+          <li><h3>Many mistakes fail the build.</h3><p><code class="sql">SELECT nmae FROM users</code> stops the build, before your application runs.</p></li>
+          <li><h3>Types come from your <span class="sql">schema</span>.</h3><p>Parameters and results have the <span class="java">Java types</span> and the nullability of your columns.</p></li>
+          <li><h3>The <span class="java">code</span> is yours to read.</h3><p>You get plain <span class="java">Java classes and records</span>, which run on JDBC.</p></li>
+        </ul>
+      </section>
+      <section class="install">
+        <h2>Install</h2>
+        <div>
+          <h3>Maven</h3>
+          <pre class="language-xml highlight" tabindex="0"><code><span class="nt">&lt;dependency&gt;</span>
+    <span class="nt">&lt;groupId&gt;</span>org.sqlcj<span class="nt">&lt;/groupId&gt;</span>
+    <span class="nt">&lt;artifactId&gt;</span>sqlcj-runtime<span class="nt">&lt;/artifactId&gt;</span>
+    <span class="nt">&lt;version&gt;</span>@VERSION@<span class="nt">&lt;/version&gt;</span>
+<span class="nt">&lt;/dependency&gt;</span>
+
+<span class="nt">&lt;plugin&gt;</span>
+    <span class="nt">&lt;groupId&gt;</span>org.sqlcj<span class="nt">&lt;/groupId&gt;</span>
+    <span class="nt">&lt;artifactId&gt;</span>sqlcj-maven-plugin<span class="nt">&lt;/artifactId&gt;</span>
+    <span class="nt">&lt;version&gt;</span>@VERSION@<span class="nt">&lt;/version&gt;</span>
+    <span class="nt">&lt;executions&gt;</span>
+        <span class="nt">&lt;execution&gt;</span>
+            <span class="nt">&lt;goals&gt;</span>
+                <span class="nt">&lt;goal&gt;</span>generate<span class="nt">&lt;/goal&gt;</span>
+            <span class="nt">&lt;/goals&gt;</span>
+        <span class="nt">&lt;/execution&gt;</span>
+    <span class="nt">&lt;/executions&gt;</span>
+<span class="nt">&lt;/plugin&gt;</span></code></pre>
+        </div>
+        <div>
+          <h3>Gradle</h3>
+          <pre class="language-kotlin highlight" tabindex="0"><code><span class="n">plugins</span> <span class="p">{</span>
+    <span class="n">id</span><span class="p">(</span><span class="s">"org.sqlcj"</span><span class="p">)</span> <span class="n">version</span> <span class="s">"@VERSION@"</span>
+<span class="p">}</span>
+
+<span class="n">dependencies</span> <span class="p">{</span>
+    <span class="n">implementation</span><span class="p">(</span><span class="s">"org.sqlcj:sqlcj-runtime:@VERSION@"</span><span class="p">)</span>
+<span class="p">}</span></code></pre>
+          <p class="links">
+            <a class="button" href="/docs/latest/">Get started</a>
+            <a href="https://github.com/sqlcj/sqlcj">GitHub</a>
+          </p>
+        </div>
+      </section>
+    </main>
   </body>
 </html>

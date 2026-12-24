@@ -98,18 +98,26 @@ mike set-default \
   --push \
   latest
 
-# Write the landing page to the root of the published branch, touching no other
-# path there, so that a CNAME and the deployed versions survive.
-landing_blob="$(git hash-object -w landing/index.html)"
+# Write the landing page and its files to the root of the published branch,
+# touching no other path there, so that a CNAME and the deployed versions survive.
+# The page names the deployed release in its install snippets, and its fonts and
+# icon are links to the theme's.
 branch_tree="$(git rev-parse "${branch}^{tree}")"
 
-index_file="$(mktemp)"
-rm -f "${index_file}"
-trap 'rm -f "${index_file}"' EXIT
+work_dir="$(mktemp -d)"
+trap 'rm -rf "${work_dir}"' EXIT
+index_file="${work_dir}/index"
+landing_dir="${work_dir}/landing"
+
+cp -RL landing "${landing_dir}"
+sed -i "s/@VERSION@/${tag#v}/g" "${landing_dir}/index.html"
 
 GIT_INDEX_FILE="${index_file}" git read-tree "${branch}"
-GIT_INDEX_FILE="${index_file}" git update-index \
-  --add --cacheinfo "100644,${landing_blob},index.html"
+while IFS= read -r -d '' file; do
+  blob="$(git hash-object -w "${file}")"
+  GIT_INDEX_FILE="${index_file}" git update-index \
+    --add --cacheinfo "100644,${blob},${file#"${landing_dir}/"}"
+done < <(find "${landing_dir}" -type f -print0)
 landing_tree="$(GIT_INDEX_FILE="${index_file}" git write-tree)"
 
 if [[ "${landing_tree}" == "${branch_tree}" ]]; then

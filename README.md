@@ -30,7 +30,8 @@ What is here:
     search dialog.
   - `assets/images/icon.svg` — the icon.
   - `assets/fonts/` — the two fonts and their licenses.
-- `landing/index.html` — the landing page, written to the root of `gh-pages`.
+- `landing/` — the landing page, described [below](#landing-page) and written to
+  the root of `gh-pages`.
 - `scripts/` — the page check and the deployment.
 - `requirements.txt` — the pinned Zensical and `mike` versions.
 
@@ -80,6 +81,26 @@ has too, so the site can move to it by configuration. The exception is
 `search.js`, which reaches into Zensical's own search dialog: look at the dialog
 again, in light and dark, whenever Zensical is upgraded.
 
+## Landing page
+
+`landing/` holds the page at the root of the site: `index.html`, `style.css`, the
+fonts, and the icon. It has no script and follows the system's light or dark
+setting. Its colors have the names and values of the theme's, so change both
+together.
+
+- `landing/fonts` and `landing/icon.svg` are symbolic links to the theme's files
+  under `overrides/assets/`, so the repository holds one copy of each. The
+  deployment publishes the files themselves.
+- `@VERSION@` in `index.html` stands for the version in the install snippets. The
+  deployment replaces it with the deployed tag's version, such as `0.1.0`.
+
+Preview the page at <http://localhost:8000>, where the marker stays as it is and
+*Get started* leads nowhere:
+
+```bash
+python3 -m http.server --directory landing
+```
+
 ## Continuous integration
 
 `.github/workflows/ci.yml` runs on every push and pull request against
@@ -99,10 +120,12 @@ a release is tagged:
   tag recorded for that version, and the landing page. Older versions stay as
   published.
 
-The deployment commits to the `gh-pages` branch with the workflow's own token
-and keeps nothing else in that branch, so a `CNAME` file there survives. The
-version selector and the banner on an older version are driven by
-`docs/versions.json`, which the deployment maintains.
+The deployment commits to the `gh-pages` branch with the workflow's own token.
+At the root it writes the files of `landing/` and removes nothing, so a `CNAME`
+file there survives. A file that leaves `landing/` stays published until it is
+deleted from the root of `gh-pages` by hand. The version selector and the banner
+on an older version are driven by `docs/versions.json`, which the deployment
+maintains.
 
 Serving `gh-pages` is a repository setting: GitHub Pages and the custom domain
 are enabled for this repository in its settings, not by anything in this
