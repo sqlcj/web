@@ -11,8 +11,8 @@ documentation describes a release and never the development branch.
 
 What is here:
 
-- `zensical.toml` — the site configuration, including the version selector and
-  the navigation, which has three groups:
+- `zensical.toml` — the site configuration, including the version selector, the
+  light and dark palettes, and the navigation, which has three groups:
   - *Get started*: *Overview* and *Quickstart*.
   - *Guides*: *Writing queries*, *Filters, sorting, and pagination*, *Inserts,
     updates, and batches*, *Transactions*, *Type overrides*, *Spring Boot*,
@@ -20,7 +20,16 @@ What is here:
   - *Reference*: *Configuration*, *Queries*, *Generated code*, *Supported SQL*,
     *PostgreSQL types*, *Schema input*, *Commands and build plugins*, and
     *Runtime*.
-- `overrides/main.html` — the banner shown on an older version.
+- `overrides/` — the theme, described [below](#theme):
+  - `main.html` — the banner shown on an older version.
+  - `partials/logo.html` — the wordmark.
+  - `partials/source.html` — the repository link, without the theme's request to
+    `api.github.com`.
+  - `assets/stylesheets/sqlcj.css` — the colors and type.
+  - `assets/javascripts/search.js` — the colors, focus ring, and code font of the
+    search dialog.
+  - `assets/images/icon.svg` — the icon.
+  - `assets/fonts/` — the two fonts and their licenses.
 - `landing/index.html` — the landing page, written to the root of `gh-pages`.
 - `scripts/` — the page check and the deployment.
 - `requirements.txt` — the pinned Zensical and `mike` versions.
@@ -42,6 +51,34 @@ exactly what a deployment would.
 unless `sqlcj/docs` holds exactly the pages it names. It needs Python 3.11 or
 later. The build itself fails on a link or an anchor that does not resolve,
 because the configuration sets `strict`.
+
+## Theme
+
+SQL is always blue and Java always red, in light and dark, and neither color
+means anything else.
+
+The site serves its own fonts, so a page asks no other host for anything. Hanken
+Grotesk and JetBrains Mono are the variable fonts in `ofl/hankengrotesk` and
+`ofl/jetbrainsmono` of [google/fonts](https://github.com/google/fonts), under the
+SIL Open Font License 1.1. Each license is published beside its font, as
+`*-OFL.txt`. The files were cut with [fonttools](https://github.com/fonttools/fonttools)
+to weights 400 to 800 and 400 to 700, and to Latin, arrows, and common symbols:
+
+```bash
+fonttools varLib.instancer HankenGrotesk.ttf wght=400:800 -o hanken.ttf
+fonttools varLib.instancer JetBrainsMono.ttf wght=400:700 -o jetbrains.ttf
+characters='U+0020-007E,U+00A0-017F,U+2010-2015,U+2018-201E,U+2020-2022,U+2026,U+2030,U+2032,U+2033,U+2039,U+203A,U+20AC,U+2122,U+2190-2193,U+2212,U+2260,U+2264,U+2265'
+pyftsubset hanken.ttf --unicodes="$characters" --layout-features='*' \
+  --flavor=woff2 --output-file=HankenGrotesk.woff2
+pyftsubset jetbrains.ttf --unicodes="$characters" --layout-features='*' \
+  --flavor=woff2 --output-file=JetBrainsMono.woff2
+```
+
+The overrides use only template blocks, class names, icons, and `--md-*`
+properties that [Material for MkDocs](https://squidfunk.github.io/mkdocs-material/)
+has too, so the site can move to it by configuration. The exception is
+`search.js`, which reaches into Zensical's own search dialog: look at the dialog
+again, in light and dark, whenever Zensical is upgraded.
 
 ## Continuous integration
 
@@ -75,4 +112,5 @@ nothing.
 ## License
 
 This repository is licensed under the Apache License, Version 2.0. See
-[LICENSE](LICENSE).
+[LICENSE](LICENSE). The fonts under `overrides/assets/fonts/` are licensed under
+the SIL Open Font License 1.1.
