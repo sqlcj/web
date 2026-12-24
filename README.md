@@ -1,25 +1,56 @@
 # sqlcj website
 
-This repository builds and publishes [sqlcj.org](https://sqlcj.org): the
-versioned documentation under `/docs/` and the landing page at the root.
+This repository is the source of `sqlcj.org`: the versioned documentation of sqlcj
+under `/docs/`, and the landing page at the root. The site is published with sqlcj
+0.1.0.
 
-It holds no documentation text of its own. The pages come from
-[sqlcj/sqlcj](https://github.com/sqlcj/sqlcj)'s `docs/` directory, checked out
-into `sqlcj/` and built by [Zensical](https://zensical.org). A deployment
-always reads them from a release tag, such as `v0.1.0`, so the published
-documentation describes a release and never the development branch.
+The text of the documentation is not here. It comes from the `docs/` directory of
+[sqlcj/sqlcj](https://github.com/sqlcj/sqlcj).
 
-What is here:
+## Build and preview
 
-- `zensical.toml` — the site configuration, including the version selector, the
-  light and dark palettes, and the navigation, which has three groups:
-  - *Get started*: *Overview* and *Quickstart*.
-  - *Guides*: *Writing queries*, *Filters, sorting, and pagination*, *Inserts,
-    updates, and batches*, *Transactions*, *Type overrides*, *Spring Boot*,
-    *Testing*, *Checking in CI*, and *Application architecture*.
-  - *Reference*: *Configuration*, *Queries*, *Generated code*, *Supported SQL*,
-    *PostgreSQL types*, *Schema input*, *Commands and build plugins*, and
-    *Runtime*.
+You need Python 3.11 or later. Build the documentation in a clone of this
+repository:
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+git clone --depth 1 https://github.com/sqlcj/sqlcj.git sqlcj
+scripts/check-pages.sh
+.venv/bin/zensical build --clean
+```
+
+The site is now in `site/`. Git ignores `sqlcj/` and `site/`.
+
+`scripts/check-pages.sh` reads the navigation from `zensical.toml` and fails
+unless `sqlcj/docs` holds exactly the pages it names. The build itself fails on a
+link or an anchor that does not resolve, because the configuration sets `strict`.
+
+Preview the documentation:
+
+```bash
+.venv/bin/zensical serve
+```
+
+Preview the landing page, where the version stays a marker and *Get started* leads
+nowhere:
+
+```bash
+python3 -m http.server --directory landing
+```
+
+Both commands serve at `http://localhost:8000`, so run one at a time.
+
+## What is here
+
+[Zensical](https://zensical.org) builds the documentation from the pages checked out
+into `sqlcj/`. A deployment always reads them from a release tag, such as `v0.1.0`,
+so the published documentation describes a release and never the development
+branch. To build exactly what a deployment would, clone that tag with
+`--branch v0.1.0` once it exists.
+
+- `zensical.toml` — the site configuration, including the version selector and
+  the light and dark palettes. It holds the navigation, which lists every page.
 - `overrides/` — the theme, described [below](#theme):
   - `main.html` — the banner shown on an older version.
   - `partials/logo.html` — the wordmark.
@@ -34,24 +65,6 @@ What is here:
   the root of `gh-pages`.
 - `scripts/` — the page check and the deployment.
 - `requirements.txt` — the pinned Zensical and `mike` versions.
-
-## Building locally
-
-```bash
-python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-git clone --depth 1 https://github.com/sqlcj/sqlcj.git sqlcj
-.venv/bin/zensical build --clean
-```
-
-`sqlcj/` and the built `site/` are ignored by Git. Use `zensical serve` instead
-of `build` to preview the site, and clone a tag with `--branch v0.1.0` to build
-exactly what a deployment would.
-
-`scripts/check-pages.sh` reads the navigation from `zensical.toml` and fails
-unless `sqlcj/docs` holds exactly the pages it names. It needs Python 3.11 or
-later. The build itself fails on a link or an anchor that does not resolve,
-because the configuration sets `strict`.
 
 ## Theme
 
@@ -93,13 +106,6 @@ together.
   deployment publishes the files themselves.
 - `@VERSION@` in `index.html` stands for the version in the install snippets. The
   deployment replaces it with the deployed tag's version, such as `0.1.0`.
-
-Preview the page at <http://localhost:8000>, where the marker stays as it is and
-*Get started* leads nowhere:
-
-```bash
-python3 -m http.server --directory landing
-```
 
 ## Continuous integration
 
