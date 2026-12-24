@@ -1,6 +1,6 @@
-/* The site's design values: every color, font, size, space, and corner. Changing
-   this file alone changes the look. No other style sheet of the theme names a
-   color. */
+/* The site's design values: every color, font, size, space, and corner, for the
+   documentation and for the pages in landing/. Changing this file alone changes the
+   look. No other style sheet names a color. */
 @font-face {
   font-family: "Schibsted Grotesk";
   font-weight: 400 700;
@@ -21,7 +21,7 @@
   --head-weight: 700;
   --head-track: -0.022em;
 
-  /* The pages with a layout of their own */
+  /* The landing page and /pg-parser/ */
   --h1: 2.7rem;
   --h2: 1.8rem;
   --h3: 0.98rem;
@@ -73,6 +73,16 @@
     --doc-h1: 1.65rem;
     --doc-h2: 1.2rem;
     --doc-code: 0.62rem;
+  }
+}
+
+@media screen and (max-width: 47.9em) {
+  :root {
+    --h1: 1.65rem;
+    --h2: 1.35rem;
+    --code: 0.6rem;
+    --gutter: 0.8rem;
+    --section: 3.4rem;
   }
 }
 

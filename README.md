@@ -1,8 +1,8 @@
 # sqlcj website
 
 This repository is the source of `sqlcj.org`: the versioned documentation of sqlcj
-under `/docs/`, and the landing page at the root. The site is published with sqlcj
-0.1.0.
+under `/docs/`, the landing page at the root, and a page about `pg-parser`. The site
+is published with sqlcj 0.1.0.
 
 The text of the documentation is not here. It comes from the `docs/` directory of
 [sqlcj/sqlcj](https://github.com/sqlcj/sqlcj).
@@ -32,8 +32,8 @@ Preview the documentation:
 .venv/bin/zensical serve
 ```
 
-Preview the landing page, where the version stays a marker and *Get started* leads
-nowhere:
+Preview the landing page and `/pg-parser/`, where the versions stay markers and the
+links to the documentation lead nowhere:
 
 ```bash
 python3 -m http.server --directory landing
@@ -83,8 +83,12 @@ branch. To build exactly what a deployment would, clone that tag with
     button for filters.
   - `assets/images/icon.svg` — the icon.
   - `assets/fonts/` — the fonts and their licenses.
-- `landing/` — the landing page, described [below](#landing-page) and written to
-  the root of `gh-pages`.
+- `landing/` — the landing page and `/pg-parser/`, described
+  [below](#landing-page) and written to the root of `gh-pages`:
+  - `index.html` and `pg-parser/index.html` — the two pages.
+  - `css/landing.css` — their style sheet.
+  - `landing.js` — the switch of the mode and the lines between connected code.
+  - `css/tokens.css`, `fonts`, and `icon.svg` — links to the theme's files.
 - `scripts/` — the page check and the deployment.
 - `requirements.txt` — the pinned Zensical and `mike` versions.
 
@@ -96,11 +100,11 @@ the choice under the key `/.__palette`, which `scope = "/"` in `zensical.toml` m
 one for the whole host, so it holds across pages and versions. A published version
 keeps the theme it was built with.
 
-`tokens.css` is the one file with the design's values: the colors of both modes, the
-fonts, the type sizes, the main spaces, and the corners. No other file of the theme
-names a color, except the icon. Change a value there to change the look, and check
-that text keeps a contrast of 4.5:1 with its ground, and large text and the edges of
-controls 3:1, in both modes.
+`tokens.css` is the one file with the design's values, for the documentation and the
+landing pages: the colors of both modes, the fonts, the type sizes, the main spaces,
+and the corners. No other file names a color, except the icon. Change a value there
+to change the look, and check that text keeps a contrast of 4.5:1 with its ground,
+and large text and the edges of controls 3:1, in both modes.
 
 `main.html`, `partials/`, and `search.js` depend on Zensical's templates and markup.
 Look at the search dialog again, in light and dark, whenever Zensical is upgraded,
@@ -127,20 +131,28 @@ pyftsubset jetbrains.ttf --layout-features='*' \
   --flavor=woff2 --output-file=JetBrainsMono.woff2
 ```
 
-Hanken Grotesk, in the same directory, is the landing page's font.
-
 ## Landing page
 
-`landing/` holds the page at the root of the site: `index.html`, `style.css`, the
-fonts, and the icon. It has no script and follows the system's light or dark
-setting. Its colors have the names and values of the theme's, so change both
-together.
+`landing/` holds the page at the root of the site and the page at `/pg-parser/`. They
+are plain HTML, edited by hand, and share one style sheet and one script. Their
+header and footer are the same, so change both pages together.
 
-- `landing/fonts` and `landing/icon.svg` are symbolic links to the theme's files
-  under `overrides/assets/`, so the repository holds one copy of each. The
-  deployment publishes the files themselves.
-- `@VERSION@` in `index.html` stands for the version in the install snippets. The
-  deployment replaces it with the deployed tag's version, such as `0.1.0`.
+- **Links to the theme.** `css/tokens.css`, `fonts`, and `icon.svg` are symbolic links
+  to the files under `overrides/assets/`, so the repository holds one copy of each.
+  The deployment publishes the files themselves. The pages address their files from
+  the root, as in `/css/landing.css`.
+- **Versions.** `@VERSION@` stands for the deployed version of sqlcj, such as `0.1.0`,
+  and `@PG_PARSER_VERSION@` for the `pg-parser` version in that release's `pom.xml`.
+  The deployment replaces both in every HTML file.
+- **Light and dark.** The pages are dark for every new visitor. They read and write the
+  documentation's own setting, `/.__palette`, in Zensical's format, so a choice made
+  on one side holds on the other. Compare the format in `landing.js` with Zensical's
+  whenever Zensical is upgraded.
+- **Without a script** everything can be read, and the choices under *Install* work.
+  Only the switch and the lines between connected code are missing.
+- **Print** has light colors and shows all four ways to install.
+- **The text** comes from the READMEs of sqlcj and `pg-parser`, and the code from
+  sqlcj's example projects and those READMEs. Change it here when it changes there.
 
 ## Continuous integration
 
@@ -156,17 +168,22 @@ a release is tagged:
 
 - With a `tag` input such as `v0.1.0`, it deploys that tag's pages to
   `/docs/0.1/`, moves the `latest` alias to it, points `/docs/` at `latest`, and
-  rewrites the landing page. A patch release redeploys its minor version's path.
+  rewrites the landing pages. A patch release redeploys its minor version's path.
 - With the input left empty, it rebuilds the version `latest` names, from the
-  tag recorded for that version, and the landing page. Older versions stay as
+  tag recorded for that version, and the landing pages. Older versions stay as
   published.
 
+The deployment stops before it publishes anything if `pg-parser.version` in the tag's
+`pom.xml` is missing or is not a release, such as `18.1.0` or `18.1.0.1`, because
+`/pg-parser/` tells the reader to install that version.
+
 The deployment commits to the `gh-pages` branch with the workflow's own token.
-At the root it writes the files of `landing/` and removes nothing, so a `CNAME`
-file there survives. A file that leaves `landing/` stays published until it is
-deleted from the root of `gh-pages` by hand. The version selector and the banner
-on an older version are driven by `docs/versions.json`, which the deployment
-maintains.
+At the root it writes the files of `landing/`, such as `index.html`,
+`pg-parser/index.html`, `css/`, `fonts/`, `landing.js`, and `icon.svg`. It removes
+nothing, so a `CNAME` file there survives. A file that leaves `landing/` stays
+published until it is deleted from the root of `gh-pages` by hand. The version
+selector and the banner on an older version are driven by `docs/versions.json`,
+which the deployment maintains.
 
 Serving `gh-pages` is a repository setting: GitHub Pages and the custom domain
 are enabled for this repository in its settings, not by anything in this

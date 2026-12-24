@@ -336,6 +336,13 @@
   margin-top: 0;
 }
 
+/* The callout's own padding is the space below its last part. The attribute gives
+   this more weight than Zensical's rule, which adds a margin. */
+.md-typeset .admonition[class] > :last-child,
+.md-typeset .admonition[class] > .highlight:last-child > pre {
+  margin-bottom: 0;
+}
+
 /* The fill of inline code would hide the callout's own. */
 .md-typeset .admonition :not(pre) > code {
   padding: 0;
