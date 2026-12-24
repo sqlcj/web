@@ -117,7 +117,13 @@ The site serves its own fonts, so a page asks no other host for anything. Schibs
 Grotesk and JetBrains Mono are the variable fonts in `ofl/schibstedgrotesk` and
 `ofl/jetbrainsmono` of [google/fonts](https://github.com/google/fonts), under the
 SIL Open Font License 1.1. Each license is published beside its font, as
-`*-OFL.txt`. The files were cut with [fonttools](https://github.com/fonttools/fonttools)
+`*-OFL.txt`.
+
+Until Schibsted Grotesk is loaded, a common font stands in for it. `tokens.css` gives
+that font the width and the height of Schibsted Grotesk, so that the page does not
+move. Measure them again if the text font changes.
+
+The files were cut with [fonttools](https://github.com/fonttools/fonttools)
 to weights 400 to 700, and to Latin, arrows, and common symbols:
 
 ```bash
