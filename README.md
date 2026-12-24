@@ -99,10 +99,12 @@ a release is tagged:
   tag recorded for that version, and the landing page. Older versions stay as
   published.
 
-The deployment commits to the `gh-pages` branch with the workflow's own token
-and keeps nothing else in that branch, so a `CNAME` file there survives. The
-version selector and the banner on an older version are driven by
-`docs/versions.json`, which the deployment maintains.
+The deployment commits to the `gh-pages` branch with the workflow's own token.
+At the root it writes the files of `landing/` and removes nothing, so a `CNAME`
+file there survives. A file that leaves `landing/` stays published until it is
+deleted from the root of `gh-pages` by hand. The version selector and the banner
+on an older version are driven by `docs/versions.json`, which the deployment
+maintains.
 
 Serving `gh-pages` is a repository setting: GitHub Pages and the custom domain
 are enabled for this repository in its settings, not by anything in this
