@@ -190,10 +190,6 @@ pre {
   font-weight: var(--head-weight);
   letter-spacing: -0.02em;
   text-decoration: none;
-  color: var(--ink);
-}
-
-.wordmark span {
   color: var(--logo);
 }
 

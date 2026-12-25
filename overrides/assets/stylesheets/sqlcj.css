@@ -72,9 +72,6 @@
   font-weight: var(--head-weight);
   line-height: 1;
   letter-spacing: -0.02em;
-}
-
-.wordmark span {
   color: var(--logo);
 }
 
