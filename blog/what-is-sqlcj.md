@@ -2,6 +2,7 @@
 title: What Is sqlcj?
 description: sqlcj is a SQL compiler for Java. It reads PostgreSQL queries and generates type-safe Java code from them.
 tags: [java, sql, postgres, opensource]
+date: 2026-12-27
 ---
 sqlcj is a SQL compiler for Java. It reads the SQL queries of a project, checks them against the database schema, and generates the Java code that runs them. The queries are written in plain PostgreSQL, and the application calls them as normal Java methods. sqlcj is open source and free to use.
 
