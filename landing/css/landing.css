@@ -6,6 +6,8 @@
 
 /* 1rem is 20 px, and more in a very wide window, as in the documentation. */
 html {
+  /* A page without a scrollbar keeps its room, so that nothing moves between pages. */
+  scrollbar-gutter: stable;
   font-size: 125%;
   scroll-padding: 4rem 0 1rem;
   -webkit-text-size-adjust: none;
@@ -37,6 +39,20 @@ body {
   font: 400 var(--text)/1.6 var(--font), sans-serif;
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
+}
+
+/* On a short page, the footer still stands at the bottom of the window. */
+@media screen {
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  main {
+    flex: 1 0 auto;
+    width: 100%;
+  }
 }
 
 .wrap {

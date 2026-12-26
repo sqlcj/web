@@ -48,6 +48,11 @@
   --md-code-hl-generic-color: var(--code-comment);
 }
 
+html {
+  /* A page without a scrollbar keeps its room, so that nothing moves between pages. */
+  scrollbar-gutter: stable;
+}
+
 /* Header. The wordmark stands in it at every width. */
 .md-header {
   background-color: var(--bar);
@@ -189,11 +194,13 @@
 }
 
 /* The search ends where the text ends: the links and the switch are together as wide as
-   the column of the page's contents. The links stand beside the switch, as on the
-   landing page. */
+   the column of the page's contents, or wider if the links need it. The links stand
+   beside the switch, as on the landing page. */
 @media screen and (min-width: 60em) {
   .md-header__source {
+    flex-shrink: 0;
     width: calc(9.1rem - var(--header-inset));
+    min-width: max-content;
     margin-left: 1.4rem;
   }
 
@@ -616,12 +623,26 @@
   background-color: var(--ground);
 }
 
-/* The same band as the landing page's .foot */
+/* The same band as the landing page's .foot, so change both together. */
 .md-footer-meta__inner {
   align-items: center;
   justify-content: flex-start;
   gap: 0.6rem 2rem;
-  padding: 1.6rem 0.4rem;
+  max-width: var(--page);
+  padding: 1.6rem var(--gutter);
+  font-size: var(--text);
+  font-feature-settings: normal;
+  letter-spacing: normal;
+  line-height: 1.6;
+}
+
+html .md-footer-meta.md-typeset a.wordmark {
+  line-height: inherit;
+  color: var(--logo);
+}
+
+.md-footer-meta .site-links a {
+  padding: 0.2rem 0;
 }
 
 .md-footer-meta .site-links {
@@ -634,7 +655,7 @@ html .md-footer-meta.md-typeset a {
   color: var(--ink);
 }
 
-html .md-footer-meta.md-typeset a:hover {
+html .md-footer-meta.md-typeset a:not(.wordmark):hover {
   text-decoration: underline;
 }
 
@@ -647,10 +668,6 @@ html .md-footer-meta.md-typeset a:hover {
 }
 
 @media screen and (max-width: 47.9em) {
-  .md-footer-meta__inner {
-    padding-inline: var(--gutter);
-  }
-
   .md-copyright {
     width: 100%;
     margin: 0;
@@ -666,6 +683,11 @@ body :is(a, button, input, label, code, [tabindex], .md-typeset__scrollwrap):foc
 .md-header__option:has(:focus-visible) > .md-header__button {
   outline: 2px solid var(--focus) !important;
   outline-offset: 2px !important;
+}
+
+/* See search.js. */
+body .md-search__button.no-ring:focus-visible {
+  outline: none !important;
 }
 
 /* A ring outside these would be cut off. A table that is wider than the page scrolls

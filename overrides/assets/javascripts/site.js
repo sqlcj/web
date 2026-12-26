@@ -1,8 +1,11 @@
 // For every page of the site. landing/site.js is a link to this file.
 
-// A link to another host opens in a new tab.
-for (const link of document.querySelectorAll('a[href^="http"]')) {
-  if (link.host !== location.host) {
+// A link to another host opens in a new tab. So do the blog's feed, and a link from an
+// article to the documentation, so that the article stays open.
+for (const link of document.querySelectorAll(
+  'a[href^="http"], a[href$=".xml"], .article .text a[href^="/docs/"]'
+)) {
+  if (link.host !== location.host || !link.matches('[href^="http"]')) {
     link.target = "_blank";
     link.rel = "noopener";
   }
