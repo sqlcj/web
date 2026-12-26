@@ -254,9 +254,9 @@
         <div class="panel plain-java" id="p-java">
           <h3>Plain Java</h3>
           <div>
-            <p>You need no build tool to generate the code. Run this in the directory that holds your <code>sqlcj.yaml</code>:</p>
+            <p>You need no build tool to generate the code. Download <a href="https://repo1.maven.org/maven2/org/sqlcj/sqlcj-compiler/@VERSION@/sqlcj-compiler-@VERSION@.jar">sqlcj-compiler-@VERSION@.jar</a> into the directory that holds your <code>sqlcj.yaml</code>, and run this there:</p>
             <pre class="language-bash highlight" tabindex="0" role="region" aria-label="The command that generates the code"><code>java -jar sqlcj-compiler-@VERSION@.jar generate</code></pre>
-            <p>Your application needs <code>sqlcj-runtime</code>, <code>org.jspecify:jspecify</code>, and the PostgreSQL driver on its class path.</p>
+            <p>Your application needs <code>org.sqlcj:sqlcj-runtime</code>, <code>org.jspecify:jspecify</code>, and the PostgreSQL driver from Maven Central on its class path.</p>
           </div>
           <div>
             <p>Then create a repository from your <code>DataSource</code>:</p>
