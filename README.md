@@ -1,8 +1,8 @@
 # sqlcj website
 
 This repository is the source of `sqlcj.org`: the versioned documentation of sqlcj
-under `/docs/`, the landing page at the root, and a page about `pg-parser`. The site
-is published with sqlcj 0.1.0.
+under `/docs/`, the landing page at the root, a page about `pg-parser`, and a blog. The
+site is published with sqlcj 0.1.0.
 
 The text of the documentation is not here. It comes from the `docs/` directory of
 [sqlcj/sqlcj](https://github.com/sqlcj/sqlcj).
@@ -83,8 +83,8 @@ branch. To build exactly what a deployment would, clone that tag with
   - `assets/javascripts/search.js` — the look of the search dialog, without its
     button for filters.
   - `assets/javascripts/copy.js` — the check mark and "Copied" beside a copy button.
-  - `assets/javascripts/site.js` — new tabs for links to other hosts, and the number
-    of GitHub stars. The landing pages use it too.
+  - `assets/javascripts/site.js` — new tabs for links to other hosts, the feed, and
+    the documentation from an article, and the number of GitHub stars. The landing pages use it too.
   - `assets/images/icon.svg` and `icon.png` — the icon, and a picture of it for
     search engines, which do not all read an SVG.
   - `assets/fonts/` — the fonts and their licenses.
@@ -99,8 +99,9 @@ branch. To build exactly what a deployment would, clone that tag with
     [search engines](#search-engines-and-shared-links).
   - `preview.png` — the picture shown with a shared link.
   - `css/tokens.css`, `fonts`, `icon.svg`, and `icon.png` — links to the theme's files.
+- `blog/` — the articles, described [below](#blog).
 - `preview/index.html` — the source of `preview.png`. It is not published.
-- `scripts/` — the page check and the deployment.
+- `scripts/` — the page check, the blog, and the deployment.
 - `requirements.txt` — the pinned Zensical and `mike` versions.
 
 ## Theme
@@ -158,7 +159,8 @@ pyftsubset jetbrains.ttf --layout-features='*' \
 
 `landing/` holds the page at the root of the site and the page at `/pg-parser/`. They
 are plain HTML, edited by hand, and share one style sheet and one script. Their
-header and footer are the same, so change both pages together.
+header and footer are the same, so change both pages together. The blog takes them from
+`index.html`.
 
 - **Links to the theme.** `css/tokens.css`, `fonts`, `icon.svg`, and `icon.png` are
   symbolic links to the files under `overrides/assets/`, so the repository holds one
@@ -177,6 +179,49 @@ header and footer are the same, so change both pages together.
 - **Print** has light colors and shows all four ways to install.
 - **The text** comes from the READMEs of sqlcj and `pg-parser`, and the code from
   sqlcj's example projects and those READMEs. Change it here when it changes there.
+
+## Blog
+
+Each article is one Markdown file, `blog/<name>.md`, and its address is
+`/blog/<name>/`. It starts with these fields:
+
+```yaml
+---
+title: What Is sqlcj?
+description: One sentence for the list, search engines, and shared links.
+tags: [java, sql, postgres]
+date: 2027-01-31
+---
+```
+
+- **Publish an article** by giving it a `date` and running the deployment with an empty
+  `tag`. Without a date, or with one in the future, an article is a draft and is left
+  out. It still stands in this repository for everyone to read.
+- **Remove a published article** by removing its file or its `date`, and running the
+  deployment. It leaves the list, the feed, and the sitemap, but its page stays
+  published until it is deleted from `gh-pages` by hand.
+- `author` is optional and shows a name above the text.
+- The title is a field, so the text begins without a heading. Its headings start with
+  `##`.
+- A link to another article is written `[text](other-name.md)`. The build fails if that
+  article is not published.
+- An address stays the same if the file keeps its name. Do not rename a published one.
+
+`scripts/build-blog.py` writes the pages, the list, and the feed `/blog/feed.xml` into a
+copy of `landing/`, and adds the pages to its sitemap. It takes the header and the
+footer from `landing/index.html`. The style is `landing/css/blog.css`. A mistake in an
+article stops the deployment before it publishes anything.
+
+Preview the blog with its drafts, together with the landing pages:
+
+```bash
+root="$(mktemp -d)/root"
+cp -RL landing "$root"
+.venv/bin/python scripts/build-blog.py --drafts "$root"
+python3 -m http.server --directory "$root"
+```
+
+Open `http://localhost:8000/blog/`.
 
 ## Search engines and shared links
 
@@ -218,7 +263,8 @@ and script, so it follows the design.
 `.github/workflows/ci.yml` runs on every push and pull request against
 `master`: it checks out `sqlcj/sqlcj`, checks the pages, and builds the site. It
 publishes nothing. Run it from the Actions tab with a `ref` input to build the
-pages of another branch, tag, or commit of `sqlcj/sqlcj`.
+pages of another branch, tag, or commit of `sqlcj/sqlcj`. It also builds the blog with its
+drafts.
 
 ## Deploying
 
@@ -227,9 +273,10 @@ a release is tagged:
 
 - With a `tag` input such as `v0.1.0`, it deploys that tag's pages to
   `/docs/0.1/`, moves the `latest` alias to it, points `/docs/` at `latest`, and
-  rewrites the landing pages. A patch release redeploys its minor version's path.
+  rewrites the landing pages and the blog. A patch release redeploys its minor
+  version's path.
 - With the input left empty, it rebuilds the version `latest` names, from the
-  tag recorded for that version, and the landing pages.
+  tag recorded for that version, the landing pages, and the blog.
 
 Older versions stay as published, except for the
 [addresses](#search-engines-and-shared-links) that they give to search engines. Every

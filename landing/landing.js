@@ -118,7 +118,8 @@ for (const pair of document.querySelectorAll(".pair")) {
   document.fonts.ready.then(draw);
 }
 
-// A copy button on every code block under Install, as in the documentation.
+// A copy button on every code block under Install and in an article, as in the
+// documentation.
 // site.js shows the copy at the button, and the status tells it to screen readers.
 const status = document.createElement("p");
 status.className = "vh";
@@ -140,7 +141,7 @@ const copy = async (pre) => {
   }
 };
 
-for (const pre of document.querySelectorAll(".panel pre")) {
+for (const pre of document.querySelectorAll(".panel pre, .text pre")) {
   const box = document.createElement("div");
   const button = document.createElement("button");
   box.className = "copybox";

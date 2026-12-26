@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 #
 # Deploy the documentation of one sqlcj/sqlcj release tag to gh-pages, rewrite the
-# files of landing/ at the root of that branch, and correct the addresses that the
-# pages of older versions give to search engines.
+# files of landing/ and the blog at the root of that branch, and correct the
+# addresses that the pages of older versions give to search engines.
 #
 # Usage: scripts/deploy.sh [TAG]
 #
@@ -106,6 +106,16 @@ print(version)
 PYTHON
 )"
 
+# Build the files of the root before anything is published, because a mistake in an
+# article stops the deployment.
+work_dir="$(mktemp -d)"
+trap 'rm -rf "${work_dir}"' EXIT
+index_file="${work_dir}/index"
+root_dir="${work_dir}/root"
+
+cp -RL landing "${root_dir}"
+scripts/build-blog.py "${root_dir}"
+
 mike deploy \
   --deploy-prefix "${deploy_prefix}" \
   --update-aliases \
@@ -124,12 +134,6 @@ mike set-default \
 # and its pg-parser, and the links to the theme's files become files of their own.
 branch_tree="$(git rev-parse "${branch}^{tree}")"
 
-work_dir="$(mktemp -d)"
-trap 'rm -rf "${work_dir}"' EXIT
-index_file="${work_dir}/index"
-root_dir="${work_dir}/root"
-
-cp -RL landing "${root_dir}"
 find "${root_dir}" -type f -name '*.html' -exec sed -i \
   -e "s/@VERSION@/${tag#v}/g" \
   -e "s/@PG_PARSER_VERSION@/${pg_parser_version}/g" {} +

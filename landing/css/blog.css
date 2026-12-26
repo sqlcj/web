@@ -1,0 +1,193 @@
+/* The blog. It adds to landing.css, and like it names no color of its own. */
+.article {
+  max-width: 36rem;
+  margin: 0 auto;
+  padding-top: 3.4rem;
+}
+
+.article h1 {
+  margin: 0.5rem 0 0.8rem;
+  font-size: 2.1rem;
+}
+
+.meta {
+  font-size: var(--doc-nav);
+  color: var(--ink-2);
+}
+
+.intro {
+  color: var(--ink-2);
+}
+
+.draft {
+  padding: 0.05rem 0.4rem;
+  border-radius: var(--r-mark);
+  background-color: var(--warn-bg);
+  color: var(--warn);
+}
+
+/* The text of an article */
+.text {
+  margin-top: 2rem;
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.text > * + * {
+  margin-top: 1.15rem;
+}
+
+.text h2 {
+  margin-top: 2.6rem;
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+.text h2 + * {
+  margin-top: 0.7rem;
+}
+
+.text :is(ul, ol) {
+  padding-left: 1.3rem;
+}
+
+.text li + li {
+  margin-top: 0.35rem;
+}
+
+.text pre {
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--r-panel);
+  background-color: var(--surface);
+  font-size: 0.655rem;
+}
+
+/* A message is one long line, so it wraps. Code scrolls. */
+.text .language-text pre {
+  padding-right: 2.4rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.text :is(td, li) code {
+  padding: 0.08em 0.32em;
+  border-radius: var(--r-mark);
+  background-color: var(--raised);
+  font-size: 0.86em;
+  color: var(--code-keyword);
+}
+
+.text table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: var(--doc-table);
+}
+
+.text :is(th, td) {
+  padding: 0.5rem 1.2rem 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+/* What Pygments marks beyond the names that landing.css knows */
+.text .highlight :is(.kt, .kc, .kr) {
+  font-weight: 600;
+  color: var(--code-keyword);
+}
+
+.text .highlight :is(.s2, .sb, .se, .mf, .m, .no) {
+  color: var(--code-string);
+}
+
+.text .highlight :is(.cm, .cp, .c) {
+  color: var(--code-comment);
+}
+
+.text .highlight :is(.nd, .nf) {
+  color: var(--code-type);
+}
+
+/* The next articles */
+.others {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 3.4rem;
+}
+
+.others a {
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--r-panel);
+  line-height: 1.4;
+}
+
+.others a:hover {
+  border-color: var(--edge);
+  text-decoration: none;
+}
+
+.others span {
+  display: block;
+  font-size: var(--doc-small);
+  color: var(--ink-2);
+}
+
+/* The list of articles */
+.posts {
+  margin: 1.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.posts li {
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.posts h2 {
+  margin: 0.25rem 0 0.35rem;
+  font-size: 1.2rem;
+  line-height: 1.3;
+}
+
+.posts h2 a {
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.posts h2 a:hover {
+  text-decoration: underline;
+}
+
+.posts li > p:last-child {
+  font-size: 0.85rem;
+  color: var(--ink-2);
+}
+
+@media (max-width: 47.9em) {
+  .article {
+    padding-top: 1.8rem;
+  }
+
+  .article h1 {
+    font-size: var(--h1);
+  }
+
+  .text pre {
+    padding: 0.8rem 0.9rem;
+    font-size: 0.6rem;
+  }
+
+  .others {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .others {
+    display: none;
+  }
+}
