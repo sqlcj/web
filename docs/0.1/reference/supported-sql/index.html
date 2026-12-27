@@ -1,0 +1,2079 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Check whether sqlcj supports a PostgreSQL query, and which type and nullness each result has.">
+      
+      
+      
+        <link rel="canonical" href="https://sqlcj.org/docs/latest/reference/supported-sql/">
+      
+      
+      
+      
+        <link rel="prev" href="../generated-code/">
+      
+      
+        <link rel="next" href="../postgresql-types/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/icon.svg">
+      
+    
+      <link rel="icon" type="image/png" sizes="192x192" href="../../assets/images/icon.png">
+  
+      <meta property="og:type" content="website">
+      <meta property="og:site_name" content="sqlcj">
+      <meta property="og:title" content="Supported SQL - sqlcj documentation">
+      <meta property="og:description" content="Check whether sqlcj supports a PostgreSQL query, and which type and nullness each result has.">
+      <meta property="og:url" content="https://sqlcj.org/docs/latest/reference/supported-sql/">
+      <meta property="og:image" content="https://sqlcj.org/preview.png">
+      <meta property="og:image:width" content="1200">
+      <meta property="og:image:height" content="630">
+      <meta property="og:image:alt" content="A PostgreSQL query beside the Java code that calls it, with lines between the parts that belong together">
+      <meta name="twitter:card" content="summary_large_image">
+  
+
+    
+      <title>Supported SQL - sqlcj documentation</title>
+
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+  
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+  
+  <style>:root{--md-admonition-icon--note:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-info%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22/%3E%3Cpath%20d%3D%22M12%2016v-4M12%208h.01%22/%3E%3C/svg%3E');--md-admonition-icon--tip:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-lightbulb%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M15%2014c.2-1%20.7-1.7%201.5-2.5%201-.9%201.5-2.2%201.5-3.5A6%206%200%200%200%206%208c0%201%20.2%202.2%201.5%203.5.7.7%201.3%201.5%201.5%202.5M9%2018h6M10%2022h4%22/%3E%3C/svg%3E');--md-admonition-icon--warning:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-triangle-alert%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22m21.73%2018-8-14a2%202%200%200%200-3.48%200l-8%2014A2%202%200%200%200%204%2021h16a2%202%200%200%200%201.73-3M12%209v4M12%2017h.01%22/%3E%3C/svg%3E');}</style>
+
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/tokens.css">
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/sqlcj.css">
+    
+    <script>__md_scope=new URL("/",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+          <aside class="md-banner md-banner--warning">
+            <div class="md-banner__inner md-grid md-typeset">
+              
+  You are reading the documentation of an older version of sqlcj.
+  <a href="../../../latest/">
+    <strong>Go to the latest version.</strong>
+  </a>
+
+            </div>
+            <script>var el=document.querySelector("[data-md-component=outdated]"),base=new URL("../..",location),outdated=__md_get("__outdated",sessionStorage,base);!0===outdated&&el&&(el.hidden=!1)</script>
+          </aside>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="/" title="sqlcj" class="md-header__button md-logo" aria-label="sqlcj" data-md-component="logo">
+      <span class="wordmark">sqlcj</span>
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            sqlcj
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Supported SQL
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <nav class="site-links" aria-label="Site">
+  <a href="/pg-parser/">Parser</a>
+  <a href="/blog/">Blog</a>
+  <a class="github" href="https://github.com/sqlcj/sqlcj">GitHub<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8z"/></svg><span class="stars"></span></a>
+</nav>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="/" title="sqlcj" class="md-nav__button md-logo" aria-label="sqlcj" data-md-component="logo">
+      <span class="wordmark">sqlcj</span>
+    </a>
+    sqlcj
+  </label>
+  
+    <div class="md-nav__source">
+      <nav class="site-links" aria-label="Site">
+  <a href="/pg-parser/">Parser</a>
+  <a href="/blog/">Blog</a>
+  <a class="github" href="https://github.com/sqlcj/sqlcj">GitHub<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8z"/></svg><span class="stars"></span></a>
+</nav>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Get started
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Get started
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Installation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Quickstart
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guides
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Guides
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/reading-rows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reading rows
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/inserting-rows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Inserting rows
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/updating-and-deleting-rows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Updating and deleting rows
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/joining-tables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Joining tables
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/dynamic-queries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dynamic queries
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/writing-many-rows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Writing many rows
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/transactions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Transactions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/spring-boot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Spring Boot
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/type-overrides/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Type overrides
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Testing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/checking-in-ci/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Checking in CI
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/application-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Application architecture
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Configuration
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../queries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Queries
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../generated-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Generated code
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Supported SQL
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Supported SQL
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Sources
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sources">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#function-sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Function sources
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#projections" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Projections
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Projections">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#aggregates" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Aggregates
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Functions
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#other-expressions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Other expressions
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#predicates" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Predicates
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Predicates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#which-names-sqlcj-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Which names sqlcj checks
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sorting-limits-and-grouping" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Sorting, limits, and grouping
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#set-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Set operations
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#writes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Writes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-is-unsupported" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What is unsupported
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../postgresql-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  PostgreSQL types
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schema-input/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Schema input
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Commands
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../runtime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Runtime
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Sources
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sources">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#function-sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Function sources
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#projections" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Projections
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Projections">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#aggregates" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Aggregates
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Functions
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#other-expressions" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Other expressions
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#predicates" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Predicates
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Predicates">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#which-names-sqlcj-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Which names sqlcj checks
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sorting-limits-and-grouping" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Sorting, limits, and grouping
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#set-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Set operations
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#writes" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Writes
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-is-unsupported" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        What is unsupported
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="supported-sql">Supported SQL<a class="headerlink" href="#supported-sql" title="Permanent link">&para;</a></h1>
+<p>Use this page to look up whether sqlcj supports a query, and which type and
+nullness each result has.</p>
+<p>sqlcj supports <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, and <code>DELETE</code>. It takes the types of
+the results and the parameters from your <a href="../schema-input/">schema files</a>. If it
+rejects a query, the message says why. You can always run <a href="../runtime/#your-own-sql">your own
+SQL</a> next to the generated code.</p>
+<p>sqlcj reads SQL with the grammar of PostgreSQL 18, whatever version your server
+has. It rejects syntax that is new in PostgreSQL 19. It accepts syntax that is
+newer than your server, and the server then rejects the query.</p>
+<h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
+<p>You can read from:</p>
+<ul>
+<li>tables of the entry's PostgreSQL schema</li>
+<li>views and materialized views</li>
+<li><code>WITH</code> queries, also <code>WITH RECURSIVE</code></li>
+<li>subqueries with an alias, also <code>LATERAL</code></li>
+<li>the functions <code>unnest</code>, <code>generate_series</code>, <code>jsonb_array_elements</code>, and
+  <code>jsonb_array_elements_text</code>, with an alias</li>
+</ul>
+<p>A <code>SELECT</code> can also have no <code>FROM</code>. Join sources with <code>INNER</code>, <code>LEFT</code>, <code>RIGHT</code>,
+<code>FULL</code>, or <code>CROSS JOIN</code>, or with a comma. The condition can be <code>ON</code>, <code>USING</code>, or
+<code>NATURAL</code>.</p>
+<ul>
+<li>Every source in a query needs its own name. Use aliases to join a table with
+  itself.</li>
+<li>A view must be one that sqlcj could analyze as a query. A recursive view is
+  rejected.</li>
+<li>In <code>WITH RECURSIVE</code>, only the last branch of the <code>UNION</code> can refer to the
+  query itself. The first branch sets the types, so cast the others to them.</li>
+<li>The columns that <code>USING</code> or <code>NATURAL</code> joins must have types that
+  <a href="#set-operations">set operations</a> can combine.</li>
+</ul>
+<h3 id="function-sources">Function sources<a class="headerlink" href="#function-sources" title="Permanent link">&para;</a></h3>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1">-- name: ListDays :many</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="k">day</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">generate_series</span><span class="p">(:</span><span class="k">first</span><span class="p">::</span><span class="n">timestamptz</span><span class="p">,</span><span class="w"> </span><span class="p">:</span><span class="k">last</span><span class="p">::</span><span class="n">timestamptz</span><span class="p">,</span><span class="w"> </span><span class="s1">'1 day'</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">s</span><span class="p">(</span><span class="k">day</span><span class="p">);</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>unnest(array, ...) AS t(a, b)</code></td>
+<td>One nullable column for each array, with the type of its elements</td>
+</tr>
+<tr>
+<td><code>generate_series(first, last, step) AS s(n)</code></td>
+<td>One column that is never null</td>
+</tr>
+<tr>
+<td><code>jsonb_array_elements(value) AS t(item)</code></td>
+<td>One <code>jsonb</code> column that is never null</td>
+</tr>
+<tr>
+<td><code>jsonb_array_elements_text(value) AS t(item)</code></td>
+<td>One nullable <code>text</code> column</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>generate_series</code> takes <code>integer</code>, <code>bigint</code>, or <code>numeric</code> values, or
+  <code>timestamp</code> or <code>timestamptz</code> values with an <code>interval</code> step. Cast a <code>date</code> or
+  a <code>smallint</code> first. The form with a time zone argument is not supported.</li>
+<li>The column of <code>generate_series</code> has the widest type of its arguments. With
+  timestamp bounds, it is <code>timestamptz</code> if either bound is, else <code>timestamp</code>.</li>
+<li>The two JSON functions take <code>jsonb</code>. Cast a <code>json</code> value first.</li>
+<li>A JSON <code>null</code> in the array is the text <code>null</code> with <code>jsonb_array_elements</code>, and
+  a Java <code>null</code> with <code>jsonb_array_elements_text</code>.</li>
+<li>Without a column list, a JSON element is <code>t.value</code>. For the other functions,
+  the alias is also the name of the column.</li>
+</ul>
+<h2 id="projections">Projections<a class="headerlink" href="#projections" title="Permanent link">&para;</a></h2>
+<p>A projection is one item of the <code>SELECT</code> list. A column always works, with its
+own type and <a href="../postgresql-types/#column-nullness">nullness</a>. <code>*</code> and <code>u.*</code> also
+work; see <a href="../generated-code/#result-types">Result types</a>.</p>
+<p>For other expressions, sqlcj knows the type of the ones in the tables below. For
+any other, state the type with a cast and give it a name:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1">-- name: ListUserEmails :many</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">string_agg</span><span class="p">(</span><span class="n">email</span><span class="p">,</span><span class="w"> </span><span class="s1">', '</span><span class="p">)::</span><span class="nb">text</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">emails</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">users</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
+</span></code></pre></div>
+<p>A cast result can be null, with two exceptions: a cast of <code>count(...)</code>, and a
+cast of a column that is never null.</p>
+<h3 id="aggregates">Aggregates<a class="headerlink" href="#aggregates" title="Permanent link">&para;</a></h3>
+<p>These need no cast. An alias is needed only if two results would have the same
+name.</p>
+<table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Type</th>
+<th>Nullable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>count(*)</code>, <code>count(x)</code>, <code>count(DISTINCT x)</code>, also with <code>FILTER</code></td>
+<td><code>bigint</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>sum(column)</code></td>
+<td><code>bigint</code> for <code>smallint</code> and <code>integer</code>, <code>numeric</code> for <code>bigint</code> and <code>numeric</code>, else the type of the column</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>avg(column)</code></td>
+<td><code>numeric</code> for whole numbers and <code>numeric</code>, <code>double precision</code> for <code>real</code> and <code>double precision</code>, <code>interval</code> for <code>interval</code></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>min(column)</code>, <code>max(column)</code></td>
+<td>The type of the column, <code>inet</code> for <code>cidr</code></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>array_agg(column)</code>, also with <code>DISTINCT</code> or <code>ORDER BY</code></td>
+<td>An array of the type of the column</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Except for <code>count</code>, the argument must be a column. <code>sum(total * 2)</code> needs a
+  cast.</li>
+<li>Only <code>count</code> works with <code>FILTER</code>. The others need a cast then.</li>
+<li><code>min</code> and <code>max</code> do not work for <code>boolean</code>, <code>uuid</code>, <code>bytea</code>, <code>json</code>, <code>jsonb</code>,
+  <code>macaddr</code>, and <code>macaddr8</code>.</li>
+<li><code>array_agg</code> does not work for arrays, <code>bytea</code>, <code>json</code>, and <code>jsonb</code>.</li>
+<li>An aggregate with <code>OVER</code>, such as <code>count(*) OVER ()</code>, needs a cast.</li>
+</ul>
+<h3 id="functions">Functions<a class="headerlink" href="#functions" title="Permanent link">&para;</a></h3>
+<p>These need no cast either, and an alias only if two results would have the same
+name.</p>
+<table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Type</th>
+<th>Nullable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>now()</code></td>
+<td><code>timestamptz</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>current_date</code></td>
+<td><code>date</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>gen_random_uuid()</code></td>
+<td><code>uuid</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>concat</code></td>
+<td><code>text</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>jsonb_build_object</code></td>
+<td><code>jsonb</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>row_number</code>, <code>rank</code>, <code>dense_rank</code>, with <code>OVER</code></td>
+<td><code>bigint</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>EXISTS (...)</code></td>
+<td><code>boolean</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>lower</code>, <code>upper</code>, <code>trim</code>, <code>md5</code>, <code>split_part</code>, <code>regexp_replace</code>, <code>to_char</code></td>
+<td><code>text</code></td>
+<td>if an argument is</td>
+</tr>
+<tr>
+<td><code>length</code>, <code>cardinality</code></td>
+<td><code>integer</code></td>
+<td>if an argument is</td>
+</tr>
+<tr>
+<td><code>abs</code></td>
+<td>The type of the argument</td>
+<td>if an argument is</td>
+</tr>
+<tr>
+<td><code>round</code></td>
+<td><code>numeric</code> for <code>numeric</code>, <code>double precision</code> for every other numeric type, whole numbers included</td>
+<td>if an argument is</td>
+</tr>
+<tr>
+<td><code>extract</code></td>
+<td><code>numeric</code></td>
+<td>if an argument is</td>
+</tr>
+<tr>
+<td><code>date_trunc</code></td>
+<td><code>timestamp</code>, <code>timestamptz</code>, or <code>interval</code>; a <code>date</code> gives <code>timestamptz</code></td>
+<td>if an argument is</td>
+</tr>
+<tr>
+<td><code>to_jsonb</code></td>
+<td><code>jsonb</code></td>
+<td>if an argument is</td>
+</tr>
+<tr>
+<td><code>nextval</code></td>
+<td><code>bigint</code></td>
+<td>if an argument is</td>
+</tr>
+<tr>
+<td><code>pg_try_advisory_xact_lock</code></td>
+<td><code>boolean</code></td>
+<td>if an argument is</td>
+</tr>
+<tr>
+<td><code>coalesce</code>, <code>greatest</code>, <code>least</code></td>
+<td>The common type of the arguments</td>
+<td>if all arguments are</td>
+</tr>
+<tr>
+<td><code>nullif</code></td>
+<td>The type of the first argument</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>jsonb_agg</code></td>
+<td><code>jsonb</code></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>array_length</code></td>
+<td><code>integer</code></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>lag</code>, <code>lead</code>, <code>first_value</code>, <code>last_value</code>, with <code>OVER</code></td>
+<td>The type of the first argument</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The arguments must be of types that PostgreSQL 16 accepts for the function.</li>
+<li>Without an alias, the result has the column name that PostgreSQL gives it, so
+  <code>trim(name)</code> gives <code>btrim</code>.</li>
+<li>A name with a schema, such as <code>pg_catalog.lower(name)</code>, needs a cast.</li>
+<li><code>current_timestamp</code> and arithmetic such as <code>total + 1</code> need a cast.</li>
+<li>A function that returns <code>void</code>, such as <code>pg_notify</code>, needs a cast to <code>text</code>
+  and an alias, in a <code>:one</code> query.</li>
+</ul>
+<h3 id="other-expressions">Other expressions<a class="headerlink" href="#other-expressions" title="Permanent link">&para;</a></h3>
+<p>These need an alias but no cast.</p>
+<table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Type</th>
+<th>Nullable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>'text'</code>, <code>1</code>, <code>1.5</code>, <code>true</code></td>
+<td><code>text</code>, <code>integer</code>, <code>numeric</code>, <code>boolean</code>; a large whole number is <code>bigint</code> or <code>numeric</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>IS NULL</code>, <code>IS DISTINCT FROM</code>, <code>NOT EXISTS</code></td>
+<td><code>boolean</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>=</code>, <code>&lt;&gt;</code>, <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>, <code>BETWEEN</code>, <code>IN (1, 2)</code>, <code>LIKE</code>, <code>ILIKE</code>, <code>~</code>, <code>~*</code>, <code>AND</code>, <code>OR</code>, <code>NOT</code></td>
+<td><code>boolean</code></td>
+<td>if an operand is</td>
+</tr>
+<tr>
+<td><code>@&gt;</code>, <code>&lt;@</code>, <code>&amp;&amp;</code>, and the <code>JSONB</code> operators <code>?</code>, <code>?&#124;</code>, <code>?&amp;</code></td>
+<td><code>boolean</code></td>
+<td>if an operand is, and always with an <code>ARRAY[...]</code> operand</td>
+</tr>
+<tr>
+<td><code>= ANY</code>, <code>&lt;&gt; ALL</code>, <code>IN (SELECT ...)</code></td>
+<td><code>boolean</code></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>a &#124;&#124; b</code> for text</td>
+<td><code>text</code></td>
+<td>if an operand is</td>
+</tr>
+<tr>
+<td><code>CASE</code></td>
+<td>The common type of its results</td>
+<td>if a result is, or without <code>ELSE</code></td>
+</tr>
+<tr>
+<td><code>(SELECT ...)</code> with one column</td>
+<td>The type of that column</td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>-&gt;&gt;</code>, <code>#&gt;&gt;</code></td>
+<td><code>text</code></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>-&gt;</code>, <code>#&gt;</code> on <code>jsonb</code></td>
+<td><code>jsonb</code></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><code>unnest(array_column)</code></td>
+<td>The type of the array's elements</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<p><code>NULL</code>, <code>SIMILAR TO</code>, <code>IS TRUE</code>, and <code>-&gt;</code> on <code>json</code> need a cast.</p>
+<h2 id="predicates">Predicates<a class="headerlink" href="#predicates" title="Permanent link">&para;</a></h2>
+<p>In <code>WHERE</code> and <code>ON</code>, sqlcj gives your
+<a href="../queries/#parameter-types">parameters their types</a>. It supports:</p>
+<ul>
+<li><code>=</code>, <code>&lt;&gt;</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>BETWEEN</code>, <code>IN</code>, <code>LIKE</code>, <code>ILIKE</code>, <code>~</code>, <code>~*</code>,
+  <code>!~</code>, <code>!~*</code>, <code>IS NULL</code>, and <code>IS DISTINCT FROM</code></li>
+<li><code>= ANY</code> with a list, and <code>= ANY</code> or <code>&lt;&gt; ALL</code> of an array column</li>
+<li>the array and <code>JSONB</code> operators of the table above</li>
+<li><code>EXISTS</code> and <code>IN</code> with a subquery</li>
+<li><code>AND</code>, <code>OR</code>, <code>NOT</code>, and parentheses</li>
+</ul>
+<h3 id="which-names-sqlcj-checks">Which names sqlcj checks<a class="headerlink" href="#which-names-sqlcj-checks" title="Permanent link">&para;</a></h3>
+<p>sqlcj checks every table, alias, and column in your query, in every clause and
+every subquery. A wrong name stops the build. For this query:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1">-- name: ListUsers :many</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">users</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">nmae</span><span class="p">;</span>
+</span></code></pre></div>
+<p>the message is:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>sqlcj: /app/sql/users.sql:1: Invalid query 'ListUsers': Column not found in sources users: nmae. Did you mean 'name'?
+</span></code></pre></div>
+<p>A name that two tables of the query share is rejected too, if PostgreSQL cannot
+tell which one you mean.</p>
+<p>Letter case counts as in PostgreSQL. A name without double quotes is read in
+lower case, so <code>User</code> does not name a table that you created as <code>"User"</code>. Write
+the quotes in the query too.</p>
+<p>sqlcj accepts a wrong name in the places below. In most of them, your schema
+files do not tell it which names exist:</p>
+<ul>
+<li>the columns of a sequence, of a table that <code>SELECT INTO</code> creates, and of a view
+  that you rename or whose column you rename</li>
+<li>a sequence named like the one of a serial column, such as <code>users_name_seq</code>, if
+  <code>users</code> has a column <code>name</code> that is not serial</li>
+<li>a table of another PostgreSQL schema, a table whose name starts with <code>pg_</code>,
+  and their columns</li>
+<li>the columns of a function in <code>FROM</code>, such as <code>jsonb_each</code>, if it is not in the
+  <a href="#function-sources">list of sources</a>, and of <code>unnest</code> if its array may hold
+  rows</li>
+<li>the columns of a <code>WITH</code> query with <code>SEARCH</code> or <code>CYCLE</code>, inside a subquery</li>
+<li>the columns of a view that takes all columns of one of these</li>
+<li>a function that you write like a column, such as <code>u.initials</code>, and any name
+  after the alias of a function in <code>FROM</code> that returns single values, such as
+  <code>n.total</code> for <code>generate_series(1, 3) n</code></li>
+<li>a field of a column or a row, such as <code>(u).nmae</code>, or <code>address.ctiy</code> in <code>SET</code></li>
+<li>a name in <code>ORDER BY</code> that two results have, if sqlcj cannot tell whether they
+  are the same value</li>
+<li>the letter case of a PostgreSQL schema, such as <code>"PUBLIC".users</code></li>
+<li>the names <code>old</code> and <code>new</code> in <code>RETURNING</code>, as in <code>(old.name)::text AS n</code>.
+  PostgreSQL 18 has them, and earlier versions reject them. sqlcj does check the
+  column after them</li>
+<li>the name of a window, a constraint, or a cursor</li>
+</ul>
+<p>sqlcj checks names, not everything about a query. It does not check:</p>
+<ul>
+<li>function names, as in <code>WHERE lowr(name) = 'ada'</code></li>
+<li>the types in an expression or a comparison, as in <code>WHERE name = 1</code></li>
+<li>the rules of <code>GROUP BY</code>, as in <code>SELECT id, name FROM users GROUP BY name</code></li>
+</ul>
+<p>PostgreSQL rejects these when the query runs.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>To find them earlier, run
+<a href="../../guides/checking-in-ci/#check-the-queries-against-postgresql"><code>verify</code></a>,
+or run each query once in a <a href="../../guides/testing/">test</a>.</p>
+</div>
+<h2 id="sorting-limits-and-grouping">Sorting, limits, and grouping<a class="headerlink" href="#sorting-limits-and-grouping" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>ORDER BY</code>, <code>LIMIT</code>, and <code>OFFSET</code> are supported.</li>
+<li><code>GROUP BY</code>, <code>HAVING</code>, <code>DISTINCT</code>, <code>WINDOW</code>, and <code>FOR UPDATE</code> run as you wrote
+  them. sqlcj checks <a href="#which-names-sqlcj-checks">the names</a> in them. PostgreSQL
+  checks the rest when the query runs, or when you run
+  <a href="../../guides/checking-in-ci/#check-the-queries-against-postgresql"><code>verify</code></a>.</li>
+</ul>
+<h2 id="set-operations">Set operations<a class="headerlink" href="#set-operations" title="Permanent link">&para;</a></h2>
+<p><code>UNION</code>, <code>INTERSECT</code>, and <code>EXCEPT</code> work, also with <code>ALL</code>. The first branch names
+the result columns.</p>
+<ul>
+<li>Every branch has the same number of columns.</li>
+<li>The types of a column must be equal, or both numeric, both text, or both
+  <code>date</code>, <code>timestamp</code>, or <code>timestamptz</code>. sqlcj uses the wider type. Otherwise,
+  add a cast.</li>
+<li>A column of a <code>UNION</code> can be null if it can be null in one branch. For
+  <code>INTERSECT</code> it must be nullable in both, and for <code>EXCEPT</code> the first branch
+  decides.</li>
+</ul>
+<h2 id="writes">Writes<a class="headerlink" href="#writes" title="Permanent link">&para;</a></h2>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1">-- name: SaveUser :one</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">users</span><span class="w"> </span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">email</span><span class="p">)</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">VALUES</span><span class="w"> </span><span class="p">(:</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="p">:</span><span class="n">email</span><span class="p">)</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">ON</span><span class="w"> </span><span class="n">CONFLICT</span><span class="w"> </span><span class="p">(</span><span class="n">email</span><span class="p">)</span><span class="w"> </span><span class="k">DO</span><span class="w"> </span><span class="k">UPDATE</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">EXCLUDED</span><span class="p">.</span><span class="n">name</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="n">RETURNING</span><span class="w"> </span><span class="o">*</span><span class="p">;</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Supported</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>INSERT</code></td>
+<td>A list of columns, then one or more <code>VALUES</code> rows or a <code>SELECT</code>. <code>ON CONFLICT</code> with column names or <code>ON CONSTRAINT</code>, and <code>DO NOTHING</code> or <code>DO UPDATE</code></td>
+</tr>
+<tr>
+<td><code>UPDATE</code></td>
+<td><code>SET</code> with one column in each assignment, <code>FROM</code>, <code>WHERE</code></td>
+</tr>
+<tr>
+<td><code>DELETE</code></td>
+<td><code>USING</code>, <code>WHERE</code></td>
+</tr>
+<tr>
+<td><code>RETURNING</code></td>
+<td><code>*</code>, <code>u.*</code> for the table you write to, columns, and casts with an alias</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>A write can start with <code>WITH</code>, if the <code>WITH</code> queries only read.</li>
+<li>In <code>RETURNING</code>, a function or a literal needs a cast and an alias.</li>
+<li>With <code>FROM</code> or <code>USING</code>, write <code>RETURNING u.*</code> instead of <code>RETURNING *</code>.
+  Columns of the other tables can follow by name.</li>
+</ul>
+<h2 id="what-is-unsupported">What is unsupported<a class="headerlink" href="#what-is-unsupported" title="Permanent link">&para;</a></h2>
+<p>sqlcj rejects these. The message says what to write instead, if there is a way:</p>
+<ul>
+<li>every other statement, such as <code>MERGE</code>, <code>TRUNCATE</code>, <code>VALUES</code>, <code>TABLE</code>,
+  <code>EXPLAIN</code>, and DDL</li>
+<li>a table of another PostgreSQL schema than the entry's
+  <a href="../configuration/#fields"><code>namespace</code></a>, system tables included</li>
+<li>other functions in <code>FROM</code>, <code>ROWS FROM</code>, <code>WITH ORDINALITY</code>, and <code>TABLESAMPLE</code></li>
+<li>a column list on the alias of a subquery, as in <code>(SELECT ...) AS t(a)</code></li>
+<li>a write inside <code>WITH</code>, and the <code>SEARCH</code> and <code>CYCLE</code> clauses</li>
+<li><code>INSERT</code> without a list of columns, <code>DEFAULT VALUES</code>, and a <code>UNION</code> directly
+  as the source of an <code>INSERT</code>; put the <code>UNION</code> in a subquery</li>
+<li><code>ON CONFLICT</code> with an expression</li>
+<li><code>SET (a, b) = (1, 2)</code></li>
+<li>a write to a view</li>
+<li>a <a href="../queries/#parameter-types">parameter</a> or a <a href="#projections">projection</a>
+  whose type sqlcj does not know and you did not cast</li>
+<li>a query that uses a column of a
+  <a href="../postgresql-types/#types-without-a-java-type">type without a Java type</a></li>
+</ul>
+<p>Some SQL is neither checked nor rejected, such as an unusual clause in a
+supported statement. It reaches the database as you wrote it, but sqlcj does not
+promise that it keeps working.</p>
+<p>sqlcj also has no macros and no way to build SQL at run time. For optional
+filters, use a <a href="../queries/#parameter-nullness">nullable parameter</a>.</p>
+<p>Limits of the schema files are in
+<a href="../schema-input/#rejected-statements">Rejected statements</a>.</p>
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../generated-code/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Generated code">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Generated code
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../postgresql-types/" class="md-footer__link md-footer__link--next" aria-label="Next: PostgreSQL types">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                PostgreSQL types
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <a class="wordmark" href="/">sqlcj</a>
+<nav class="site-links" aria-label="Project">
+  <a href="/docs/latest/">Docs</a>
+  <a href="/pg-parser/">Parser</a>
+  <a href="/blog/">Blog</a>
+  <a href="https://github.com/sqlcj/sqlcj">GitHub</a>
+  <a href="https://github.com/sqlcj/sqlcj/blob/master/LICENSE">Apache License 2.0</a>
+</nav>
+<div class="md-copyright">© 2026 <a href="https://github.com/sqlcj">sqlcj</a></div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.copy","navigation.footer","navigation.sections","navigation.top","search.highlight"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"alias":true,"default":"latest","provider":"mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+        <script src="../../assets/javascripts/search.js"></script>
+      
+        <script src="../../assets/javascripts/copy.js"></script>
+      
+        <script src="../../assets/javascripts/site.js"></script>
+      
+    
+  </body>
+</html>
