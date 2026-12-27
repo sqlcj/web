@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>What Is sqlcj? - sqlcj</title>
+    <meta name="description" content="sqlcj is a SQL compiler for Java. It reads PostgreSQL queries and generates type-safe Java code from them.">
+    <link rel="canonical" href="https://sqlcj.org/blog/what-is-sqlcj/">
+    <link rel="icon" href="/icon.svg">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon.png">
+    <link rel="alternate" type="application/rss+xml" title="sqlcj blog" href="/blog/feed.xml">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="sqlcj">
+    <meta property="og:title" content="What Is sqlcj?">
+    <meta property="og:description" content="sqlcj is a SQL compiler for Java. It reads PostgreSQL queries and generates type-safe Java code from them.">
+    <meta property="og:url" content="https://sqlcj.org/blog/what-is-sqlcj/">
+    <meta property="og:image" content="https://sqlcj.org/preview.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="A PostgreSQL query beside the Java code that calls it, with lines between the parts that belong together">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta property="article:published_time" content="2026-12-27">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What Is sqlcj?", "description": "sqlcj is a SQL compiler for Java. It reads PostgreSQL queries and generates type-safe Java code from them.", "url": "https://sqlcj.org/blog/what-is-sqlcj/", "datePublished": "2026-12-27"}</script>
+    <link rel="stylesheet" href="/css/tokens.css">
+    <link rel="stylesheet" href="/css/landing.css">
+    <link rel="stylesheet" href="/css/blog.css">
+    <script src="/landing.js" defer></script>
+    <script src="/site.js" defer></script>
+  </head>
+  <body data-md-color-scheme="slate">
+    <script>
+      // Runs before the first paint, so that a stored light mode does not flash dark.
+      document.body.classList.add("scripted");
+      try {
+        if (JSON.parse(localStorage.getItem("/.__palette")).color.scheme === "default") {
+          document.body.setAttribute("data-md-color-scheme", "default");
+        }
+      } catch {
+        // Nothing usable is stored, so the page stays dark.
+      }
+    </script>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap">
+        <a class="wordmark" href="/">sqlcj</a>
+        <a class="version" href="/docs/latest/">0.1.0<span class="vh"> documentation</span></a>
+        <nav aria-label="Main">
+          <a href="/docs/latest/">Docs</a>
+          <a href="/pg-parser/">Parser</a>
+          <a href="/blog/" aria-current="page">Blog</a>
+          <a class="github" href="https://github.com/sqlcj/sqlcj">GitHub<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8z"/></svg><span class="stars"></span></a>
+        </nav>
+        <button class="mode" type="button" aria-label="Switch between dark and light">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+        </button>
+      </div>
+    </header>
+    <main class="wrap" id="main">
+      <article class="article">
+        <header>
+          <p class="meta"><a href="/blog/">Blog</a></p>
+          <h1>What Is sqlcj?</h1>
+          <p class="meta"><time datetime="2026-12-27">27 December 2026</time> · 4 min read</p>
+        </header>
+        <div class="text">
+<p>sqlcj is a SQL compiler for Java. It reads the SQL queries of a project, checks them against the database schema, and generates the Java code that runs them. The queries are written in plain PostgreSQL, and the application calls them as normal Java methods. sqlcj is open source and free to use.</p>
+<p>Most Java applications with a database need the same kind of code around every query. Something has to set the parameters, run the statement, read each column with the right type, and build an object from the result. Written by hand, this code is long and repetitive. With an ORM it disappears, but so does the SQL, because the framework decides which statements run. sqlcj keeps the SQL in the hands of the developer and generates only the repetitive part.</p>
+<h2 id="a-small-example">A small example</h2>
+<p>A project with sqlcj has two kinds of SQL files. The first describes the tables. If the project uses a migration tool, such as Flyway, sqlcj can read its SQL migration files.</p>
+<div class="language-sql highlight"><pre tabindex="0" role="region" aria-label="Code"><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">users</span>
+<span class="p">(</span>
+<span class="w">    </span><span class="n">id</span><span class="w">         </span><span class="n">BIGSERIAL</span><span class="w">   </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+<span class="w">    </span><span class="n">name</span><span class="w">       </span><span class="nb">TEXT</span><span class="w">        </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">email</span><span class="w">      </span><span class="nb">TEXT</span><span class="w">        </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">UNIQUE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">created_at</span><span class="w"> </span><span class="n">TIMESTAMPTZ</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="n">now</span><span class="p">()</span>
+<span class="p">);</span>
+</code></pre></div>
+<p>The second kind holds the queries. Each query has a name, and a short word that says how many rows it returns.</p>
+<div class="language-sql highlight"><pre tabindex="0" role="region" aria-label="Code"><span></span><code><span class="c1">-- name: FindUserByEmail :optional</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="o">*</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">users</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">email</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">:</span><span class="n">email</span><span class="p">;</span>
+
+<span class="c1">-- name: ListUsers :many</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="o">*</span>
+<span class="k">FROM</span><span class="w"> </span><span class="n">users</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">name</span><span class="p">;</span>
+</code></pre></div>
+<p>From these files, sqlcj generates a class named <code>UserRepository</code> with one method for each query. The application uses it like any other class:</p>
+<div class="language-java highlight"><pre tabindex="0" role="region" aria-label="Code"><span></span><code><span class="n">Optional</span><span class="o">&lt;</span><span class="n">UsersRow</span><span class="o">&gt;</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">userRepository</span><span class="p">.</span><span class="na">findUserByEmail</span><span class="p">(</span><span class="s">"ada@example.com"</span><span class="p">);</span>
+<span class="n">List</span><span class="o">&lt;</span><span class="n">UsersRow</span><span class="o">&gt;</span><span class="w"> </span><span class="n">users</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">userRepository</span><span class="p">.</span><span class="na">listUsers</span><span class="p">();</span>
+</code></pre></div>
+<p><code>UsersRow</code> is generated too. It is a Java record with one field for each column of the table:</p>
+<div class="language-java highlight"><pre tabindex="0" role="region" aria-label="Code"><span></span><code><span class="kd">public</span><span class="w"> </span><span class="kd">record</span> <span class="nc">UsersRow</span><span class="p">(</span>
+<span class="w">    </span><span class="n">Long</span><span class="w"> </span><span class="n">id</span><span class="p">,</span>
+<span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="n">name</span><span class="p">,</span>
+<span class="w">    </span><span class="n">String</span><span class="w"> </span><span class="n">email</span><span class="p">,</span>
+<span class="w">    </span><span class="n">OffsetDateTime</span><span class="w"> </span><span class="n">createdAt</span>
+<span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Nobody had to write down that <code>email</code> is a <code>String</code> or that <code>created_at</code> becomes an <code>OffsetDateTime</code>. sqlcj takes the types from the <code>CREATE TABLE</code> statement. If a column can be null, its field is marked with <code>@Nullable</code>, and the IDE can warn about a missing check.</p>
+<h2 id="how-it-works">How it works</h2>
+<p>sqlcj runs as a part of the Maven or Gradle build. There is also a command line version for projects without a build tool.</p>
+<p>First it reads the schema files and works out what the tables look like. It applies every <code>CREATE TABLE</code> and <code>ALTER TABLE</code> in order, the way a migration tool would, but it does not need a running database for this. Then it reads the queries and compares them with those tables. A table or a column that does not exist stops the build, so a typo is found before the application starts. After that it writes the Java files, and the Java compiler continues with them as usual.</p>
+<p>To read SQL, sqlcj uses the parser of PostgreSQL itself. There is no special query language to learn. Simple and complex queries are written as in any other PostgreSQL project.</p>
+<p>A second command, <code>verify</code>, goes one step further. It connects to a PostgreSQL database and lets the database check every query without running it. The build checks the names of tables and columns, and <code>verify</code> also finds mistakes that only the database can see. Many projects have a database in their CI pipeline already, and <code>verify</code> fits there.</p>
+<h2 id="what-the-generated-code-does">What the generated code does</h2>
+<p>The generated code is plain Java. A method passes the SQL and its parameters to a small runtime library, which runs them through JDBC, and then turns each row into a record. There is no reflection and no proxy object. The code can be opened in the IDE, read from top to bottom, and stopped with a breakpoint.</p>
+<p>Every query that the application runs can be found in a <code>.sql</code> file. Nothing is loaded in the background when a getter is called, and no <code>UPDATE</code> is sent because an object has changed. When a user should be renamed, there is a query that renames the user:</p>
+<div class="language-sql highlight"><pre tabindex="0" role="region" aria-label="Code"><span></span><code><span class="c1">-- name: RenameUser :exec</span>
+<span class="k">UPDATE</span><span class="w"> </span><span class="n">users</span>
+<span class="k">SET</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">:</span><span class="n">name</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">:</span><span class="n">id</span><span class="p">;</span>
+</code></pre></div>
+<div class="language-java highlight"><pre tabindex="0" role="region" aria-label="Code"><span></span><code><span class="kt">int</span><span class="w"> </span><span class="n">renamed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">userRepository</span><span class="p">.</span><span class="na">renameUser</span><span class="p">(</span><span class="s">"Ada Lovelace"</span><span class="p">,</span><span class="w"> </span><span class="mi">1L</span><span class="p">);</span>
+</code></pre></div>
+<p>The method returns the number of changed rows.</p>
+<h2 id="how-it-differs-from-other-tools">How it differs from other tools</h2>
+<p>An ORM such as Hibernate starts with Java classes and creates SQL from them. sqlcj goes in the other direction. It starts with SQL and creates the Java classes.</p>
+<p>A query builder such as jOOQ also checks queries early, but the queries are written in Java. With sqlcj they stay in SQL files, where they can be read, reviewed and tested by anyone who knows SQL.</p>
+<p><code>JdbcTemplate</code> and MyBatis keep the SQL as well. They connect it with Java classes while the program runs. sqlcj makes this connection during the build, and the result is code that the compiler can check.</p>
+<h2 id="what-it-works-with">What it works with</h2>
+<p>sqlcj is made for Java and PostgreSQL. It has plugins for Maven and Gradle, and a Spring Boot starter that makes the generated repositories available as beans and includes them in <code>@Transactional</code>. It also works without any framework. In that case a repository only needs a <code>DataSource</code>.</p>
+<p>sqlcj is developed in the open on <a href="https://github.com/sqlcj/sqlcj">GitHub</a>. The <a href="/docs/latest/quickstart/">Quickstart</a> shows how to set up a project and run a first query.</p>
+        </div>
+      </article>
+    </main>
+    <footer class="foot">
+      <div class="wrap">
+        <a class="wordmark" href="/">sqlcj</a>
+        <nav aria-label="Footer">
+          <a href="/docs/latest/">Docs</a>
+          <a href="/pg-parser/">Parser</a>
+          <a href="/blog/">Blog</a>
+          <a href="https://github.com/sqlcj/sqlcj">GitHub</a>
+          <a href="https://github.com/sqlcj/sqlcj/blob/master/LICENSE">Apache License 2.0</a>
+        </nav>
+        <p>© 2026 <a href="https://github.com/sqlcj">sqlcj</a></p>
+      </div>
+    </footer>
+  </body>
+</html>
