@@ -1,8 +1,8 @@
 # sqlcj website
 
-This repository is the source of `sqlcj.org`: the versioned documentation of sqlcj
-under `/docs/`, the landing page at the root, a page about `pg-parser`, and a blog. The
-site is published with sqlcj 0.1.0.
+This repository is the source of [sqlcj.org](https://sqlcj.org): the versioned
+documentation of sqlcj under `/docs/`, the landing page at the root, a page about
+`pg-parser`, and a blog.
 
 The text of the documentation is not here. It comes from the `docs/` directory of
 [sqlcj/sqlcj](https://github.com/sqlcj/sqlcj).
@@ -67,7 +67,7 @@ Open `http://localhost:8000/docs/latest/`. The links to the landing page and to
 into `sqlcj/`. A deployment always reads them from a release tag, such as `v0.1.0`,
 so the published documentation describes a release and never the development
 branch. To build exactly what a deployment would, clone that tag with
-`--branch v0.1.0` once it exists.
+`--branch v0.1.0`.
 
 - `zensical.toml` — the site configuration, including the version selector and
   the light and dark palettes. It holds the navigation, which lists every page.
@@ -297,8 +297,7 @@ which the deployment maintains.
 
 Serving `gh-pages` is a repository setting: GitHub Pages and the custom domain
 are enabled for this repository in its settings, not by anything in this
-repository. Until that is done, a deployment writes `gh-pages` and publishes
-nothing.
+repository.
 
 ## License
 
