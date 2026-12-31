@@ -78,6 +78,8 @@ if [[ ! "${tag}" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
   exit 1
 fi
 
+# The address has no patch number, so a patch release keeps every link. The version
+# menu shows the tag.
 version="${tag#v}"
 version="${version%.*}"
 
@@ -114,13 +116,14 @@ index_file="${work_dir}/index"
 root_dir="${work_dir}/root"
 
 cp -RL landing "${root_dir}"
-scripts/build-blog.py "${root_dir}"
+scripts/build-blog.py --changelog sqlcj/CHANGELOG.md "${root_dir}"
 
 mike deploy \
   --deploy-prefix "${deploy_prefix}" \
   --update-aliases \
   --push \
   --prop-set-string "tag=${tag}" \
+  --title "${tag}" \
   "${version}" latest
 
 mike set-default \
@@ -161,7 +164,16 @@ def git(*arguments):
 
 
 files = set(git("ls-tree", "-r", "-z", "--name-only", f"{branch}:{prefix}").decode().split("\0"))
-versions = [entry["version"] for entry in json.loads(git("show", f"{branch}:{prefix}/versions.json"))]
+entries = json.loads(git("show", f"{branch}:{prefix}/versions.json"))
+versions = [entry["version"] for entry in entries]
+
+# The menu shows the release tag of every version. The first release was deployed with
+# the title 0.1.
+for entry in entries:
+    entry["title"] = (entry.get("properties") or {}).get("tag", entry["title"])
+target = Path(root_dir, prefix, "versions.json")
+target.parent.mkdir(parents=True, exist_ok=True)
+target.write_text(json.dumps(entries, indent=2), "utf-8")
 
 for file in sorted(files):
     version, _, page = file.partition("/")

@@ -1,4 +1,4 @@
-/* The blog. It adds to landing.css, and like it names no color of its own. */
+/* The blog and /privacy/. It adds to landing.css, and like it names no color of its own. */
 .article {
   max-width: 36rem;
   margin: 0 auto;
@@ -75,6 +75,11 @@
   background-color: var(--raised);
   font-size: 0.86em;
   color: var(--code-keyword);
+}
+
+/* A long name breaks in a narrow window instead of widening the page. */
+.text :not(pre) > code {
+  overflow-wrap: anywhere;
 }
 
 .text table {

@@ -39,11 +39,19 @@
     <header class="top">
       <div class="wrap">
         <a class="wordmark" href="/">sqlcj</a>
-        <a class="version" href="/docs/latest/">@VERSION@<span class="vh"> documentation</span></a>
         <nav aria-label="Main">
           <a href="/docs/latest/">Docs</a>
           <a href="/pg-parser/" aria-current="page">Parser</a>
+          <details class="menu">
+            <summary>Plugins<svg viewBox="4.75 7.75 14.5 8.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <ul>
+              <li><a href="https://plugins.jetbrains.com/plugin/37854-sqlcj">IntelliJ IDEA</a></li>
+              <li><a href="https://marketplace.visualstudio.com/items?itemName=sqlcj.sqlcj">VS Code</a></li>
+              <li><a href="https://open-vsx.org/extension/sqlcj/sqlcj">Other Editors</a></li>
+            </ul>
+          </details>
           <a href="/blog/">Blog</a>
+          <a class="wide" href="/changelog/">Changelog</a>
           <a class="github" href="https://github.com/sqlcj/sqlcj">GitHub<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8z"/></svg><span class="stars"></span></a>
         </nav>
         <button class="mode" type="button" aria-label="Switch between dark and light">
@@ -158,11 +166,19 @@
         <nav aria-label="Footer">
           <a href="/docs/latest/">Docs</a>
           <a href="/pg-parser/">Parser</a>
+          <a href="/#plugins">Plugins</a>
           <a href="/blog/">Blog</a>
+          <a href="/changelog/">Changelog</a>
           <a href="https://github.com/sqlcj/sqlcj">GitHub</a>
-          <a href="https://github.com/sqlcj/sqlcj/blob/master/LICENSE">Apache License 2.0</a>
         </nav>
-        <p>© 2026 <a href="https://github.com/sqlcj">sqlcj</a></p>
+        <div class="end">
+          <nav aria-label="Legal and contact">
+            <a href="https://github.com/sqlcj/sqlcj/blob/master/LICENSE">License</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="mailto:contact@sqlcj.org">Contact</a>
+          </nav>
+          <p>© 2026 <a href="https://github.com/sqlcj">sqlcj</a></p>
+        </div>
       </div>
     </footer>
   </body>
