@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Changelog - sqlcj</title>
+    <meta name="description" content="What changed in each release of sqlcj.">
+    <link rel="canonical" href="https://sqlcj.org/changelog/">
+    <link rel="icon" href="/icon.svg">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon.png">
+    <link rel="alternate" type="application/rss+xml" title="sqlcj blog" href="/blog/feed.xml">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="sqlcj">
+    <meta property="og:title" content="Changelog">
+    <meta property="og:description" content="What changed in each release of sqlcj.">
+    <meta property="og:url" content="https://sqlcj.org/changelog/">
+    <meta property="og:image" content="https://sqlcj.org/preview.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="A PostgreSQL query beside the Java code that calls it, with lines between the parts that belong together">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="/css/tokens.css">
+    <link rel="stylesheet" href="/css/landing.css">
+    <link rel="stylesheet" href="/css/blog.css">
+    <script src="/landing.js" defer></script>
+    <script src="/site.js" defer></script>
+  </head>
+  <body data-md-color-scheme="slate">
+    <script>
+      // Runs before the first paint, so that a stored light mode does not flash dark.
+      document.body.classList.add("scripted");
+      try {
+        if (JSON.parse(localStorage.getItem("/.__palette")).color.scheme === "default") {
+          document.body.setAttribute("data-md-color-scheme", "default");
+        }
+      } catch {
+        // Nothing usable is stored, so the page stays dark.
+      }
+    </script>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap">
+        <a class="wordmark" href="/">sqlcj</a>
+        <nav aria-label="Main">
+          <a href="/docs/latest/">Docs</a>
+          <a href="/pg-parser/">Parser</a>
+          <details class="menu">
+            <summary>Plugins<svg viewBox="4.75 7.75 14.5 8.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <ul>
+              <li><a href="https://plugins.jetbrains.com/plugin/37854-sqlcj">IntelliJ IDEA</a></li>
+              <li><a href="https://marketplace.visualstudio.com/items?itemName=sqlcj.sqlcj">VS Code</a></li>
+              <li><a href="https://open-vsx.org/extension/sqlcj/sqlcj">Other Editors</a></li>
+            </ul>
+          </details>
+          <a href="/blog/">Blog</a>
+          <a class="wide" href="/changelog/" aria-current="page">Changelog</a>
+          <a class="github" href="https://github.com/sqlcj/sqlcj">GitHub<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8z"/></svg><span class="stars"></span></a>
+        </nav>
+        <button class="mode" type="button" aria-label="Switch between dark and light">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+        </button>
+      </div>
+    </header>
+    <main class="wrap" id="main">
+      <article class="article">
+        <header>
+          <h1>Changelog</h1>
+        </header>
+        <div class="text">
+<p>Every notable change to sqlcj is recorded here. The format follows
+<a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog 1.1.0</a>, and the version
+numbers follow <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning 2.0.0</a>.</p>
+<h2 id="020-2026-12-31">0.2.0 - 2026-12-31</h2>
+<h3 id="added">Added</h3>
+<ul>
+<li>Find out which constraint failed, such as a duplicate email or a duplicate
+  username: <code>ConstraintViolationException.constraintName()</code>, with a
+  <code>ConstraintNameReader</code> in <code>JdbcQueryExecutor</code>. With the Spring Boot starter,
+  use <code>ConstraintViolations.constraintName(e)</code>. (<a href="https://github.com/sqlcj/sqlcj/pull/280">#280</a>)</li>
+<li>Run a transaction at an isolation level or in read-only mode, with
+  <code>JdbcTransactions.withIsolation</code> and <code>JdbcTransactions.readOnly</code>. (<a href="https://github.com/sqlcj/sqlcj/pull/286">#286</a>)</li>
+<li>Calculate without a cast, as in <code>total - discount AS price</code> or
+  <code>now() - created_at AS age</code>, for numbers, dates, times, and intervals. (<a href="https://github.com/sqlcj/sqlcj/pull/290">#290</a>)</li>
+<li>Use <code>count</code>, <code>sum</code>, <code>avg</code>, <code>min</code>, and <code>max</code> with <code>OVER</code> without a cast, as in
+  <code>count(*) OVER ()</code>. (<a href="https://github.com/sqlcj/sqlcj/pull/290">#290</a>)</li>
+<li>Use <code>string_agg</code>, <code>current_timestamp</code>, and an aggregate or a function of an
+  expression without a cast, as in <code>sum(price * quantity)</code> or
+  <code>round(total * 1.19, 2)</code>. (<a href="https://github.com/sqlcj/sqlcj/pull/293">#293</a>)</li>
+<li>One run reports the missing casts of a query together, not only the first one.
+  (<a href="https://github.com/sqlcj/sqlcj/pull/293">#293</a>, <a href="https://github.com/sqlcj/sqlcj/pull/294">#294</a>)</li>
+<li>Guides for Quarkus, Micronaut, and Jakarta EE. (<a href="https://github.com/sqlcj/sqlcj/pull/281">#281</a>)</li>
+<li>Every PostgreSQL version from 15 to 19 is tested now, 17 and 18 too. (<a href="https://github.com/sqlcj/sqlcj/pull/288">#288</a>)</li>
+</ul>
+<h3 id="changed">Changed</h3>
+<ul>
+<li><strong>breaking:</strong> A query with more than one statement is an error. Before, sqlcj
+  checked only the first statement, but the generated method ran all of them.
+  Write each statement as a query of its own. (<a href="https://github.com/sqlcj/sqlcj/pull/282">#282</a>)</li>
+<li><strong>breaking:</strong> A line that is almost a header, such as
+  <code>--name: FindUserByEmail :optional</code>, is an error. Before, the query below it
+  became part of the query above it. Begin the line with <code>-- name:</code>. (<a href="https://github.com/sqlcj/sqlcj/pull/282">#282</a>)</li>
+<li><strong>breaking:</strong> With <code>ROLLUP</code>, <code>CUBE</code>, and <code>GROUPING SETS</code>, a grouped column can
+  be null in the generated code, because PostgreSQL returns <code>NULL</code> for it in a
+  total row. Before, the method failed on such a row. (<a href="https://github.com/sqlcj/sqlcj/pull/283">#283</a>)</li>
+<li><strong>breaking:</strong> <code>lower</code> and <code>upper</code> of a range return the type of its bounds, such
+  as <code>date</code> for a <code>daterange</code>. Before, the method returned a <code>String</code> and failed
+  when it read a row. For a range type of your own, or an expression such as
+  <code>lower(nullif(stay, 'empty'))</code>, add a cast.
+  (<a href="https://github.com/sqlcj/sqlcj/pull/284">#284</a>, <a href="https://github.com/sqlcj/sqlcj/pull/293">#293</a>,
+  <a href="https://github.com/sqlcj/sqlcj/pull/294">#294</a>)</li>
+<li><strong>breaking:</strong> A cast of a <code>jsonb</code> column to a number or a <code>boolean</code> can be null in
+  the generated code, because PostgreSQL 18 casts a JSON <code>null</code> to <code>NULL</code>. Before,
+  the method failed on such a row. (<a href="https://github.com/sqlcj/sqlcj/pull/292">#292</a>)</li>
+<li><strong>breaking:</strong> A text that you compare with a parameter must be a value of its
+  type. Before, <code>:status = '' OR status = :status</code> with an enum compiled, but the
+  method failed on every call. Pass <code>null</code> and write <code>:status IS NULL</code> instead.
+  (<a href="https://github.com/sqlcj/sqlcj/pull/295">#295</a>)</li>
+<li>More errors name their line: errors in a schema statement, and an unknown field
+  or a wrong type in <code>sqlcj.yaml</code>. (<a href="https://github.com/sqlcj/sqlcj/pull/285">#285</a>)</li>
+<li>The messages for <code>@?</code>, <code>VALUES</code> in <code>FROM</code>, <code>NOT LIKE</code> with a parameter, and a
+  parameter with two types say what to write instead. (<a href="https://github.com/sqlcj/sqlcj/pull/285">#285</a>)</li>
+<li>The messages for the name of a source used as a column, such as <code>elem-&gt;&gt;'id'</code>,
+  and for a system column, such as <code>ctid</code>, say what to write instead.
+  (<a href="https://github.com/sqlcj/sqlcj/pull/297">#297</a>)</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li><strong>breaking:</strong> The alias of a calculated result is always its Java name. Before,
+  <code>created_at &lt; now() AS past</code> gave the name <code>now</code>, and an item that ends with
+  <code>current_timestamp(3)</code> or <code>COLLATE</code> had the same problem. (<a href="https://github.com/sqlcj/sqlcj/pull/290">#290</a>)</li>
+<li>A migration with <code>CREATE TEMP TABLE ... AS SELECT</code> no longer stops the whole
+  schema. (<a href="https://github.com/sqlcj/sqlcj/pull/296">#296</a>)</li>
+<li>A query with an enum type whose name needs quotes, such as <code>"Kind"</code>, no longer
+  fails when it is called. Generate the code again to get the fix.
+  (<a href="https://github.com/sqlcj/sqlcj/pull/298">#298</a>)</li>
+<li>A comment after the <code>;</code> of a query no longer makes the generated method fail.
+  Generate the code again to get the fix. (<a href="https://github.com/sqlcj/sqlcj/pull/289">#289</a>)</li>
+<li>After a failed commit, <code>JdbcTransactions</code> and batches turn auto-commit on again.
+  Before, a pool that does not reset it could hand out a connection on which a
+  later write was lost. (<a href="https://github.com/sqlcj/sqlcj/pull/287">#287</a>)</li>
+<li>SQL that is nested very deeply, a NUL character, an impossible path, and a file
+  that is not UTF-8 give a clear message instead of a crash. (<a href="https://github.com/sqlcj/sqlcj/pull/285">#285</a>)</li>
+<li>Entries with the same schema files read them only once, so a configuration with
+  many entries is checked faster. (<a href="https://github.com/sqlcj/sqlcj/pull/291">#291</a>)</li>
+<li>Views that read other views several times are checked much faster. (<a href="https://github.com/sqlcj/sqlcj/pull/285">#285</a>)</li>
+</ul>
+<h2 id="010-2026-12-27">0.1.0 - 2026-12-27</h2>
+<h3 id="added_1">Added</h3>
+<ul>
+<li><code>org.sqlcj:sqlcj-compiler</code>, the compiler and the <code>sqlcj</code> command line, which
+  reads <code>sqlcj.yaml</code>, a PostgreSQL schema from migrations or a <code>pg_dump</code> file,
+  and named queries, and generates one Java repository per query group with
+  typed parameters and typed result records. A query with an unknown table,
+  alias, or column is rejected with its path and line. <code>sqlcj check</code> reports the
+  diagnostics without writing files, <code>sqlcj diff</code> lists the generated files that
+  are stale and exits with <code>3</code>, and <code>sqlcj verify</code> compares every query with a
+  migrated PostgreSQL database without changing it.</li>
+<li><code>org.sqlcj:sqlcj-runtime</code>, the JDBC runtime the generated code calls:
+  <code>QueryExecutor</code> and its JDBC implementation, the transaction helper, the
+  batches, the row mapping, the database-neutral exceptions, and the supporting
+  types.</li>
+<li><code>org.sqlcj:sqlcj-maven-plugin</code>, whose <code>generate</code> goal runs in the
+  <code>generate-sources</code> phase and registers its output as a source root, and whose
+  <code>check</code>, <code>diff</code>, and <code>verify</code> goals do what the commands do.</li>
+<li>The <code>org.sqlcj</code> Gradle plugin, which registers the <code>generateSqlcj</code> task and
+  adds its output to the main source set, and the <code>checkSqlcj</code>, <code>diffSqlcj</code>, and
+  <code>verifySqlcj</code> tasks, which do what the commands do.</li>
+<li><code>org.sqlcj:sqlcj-spring-boot-starter</code>, which configures one executor over the
+  application's <code>DataSource</code>, registers the generated repositories as beans, and
+  translates the runtime's exceptions into Spring's.</li>
+<li><code>org.sqlcj:sqlcj-bom</code>, the bill of materials that sets one version for
+  dependencies on the runtime, the starter, the compiler, and the Maven plugin.
+  It does not set the version of a plugin declared in a build.</li>
+</ul>
+<h2 id="how-a-0x-release-reports-a-change">How a 0.x release reports a change</h2>
+<p>Before <code>1.0</code>:</p>
+<ul>
+<li>a patch release changes no public surface incompatibly;</li>
+<li>a minor release may;</li>
+<li>every incompatible change is listed in the section of the release that carries
+  it and marked <strong>breaking</strong>.</li>
+</ul>
+<p>The public surfaces are:</p>
+<ul>
+<li>the <a href="/docs/latest/reference/configuration/">configuration file</a>;</li>
+<li>the <a href="/docs/latest/reference/queries/#annotations">query annotations</a> and the
+  <a href="/docs/latest/reference/queries/#placeholders">placeholder forms</a>;</li>
+<li>the documented <a href="/docs/latest/reference/supported-sql/">SQL</a> and
+  <a href="/docs/latest/reference/schema-input/">schema statements</a>;</li>
+<li>the <a href="/docs/latest/reference/generated-code/">generated Java API</a>, including the
+  <a href="/docs/latest/reference/postgresql-types/">Java type of each PostgreSQL type</a>;</li>
+<li>the <a href="/docs/latest/reference/runtime/">runtime API</a>, including the transaction helper,
+  the batches, and <code>QueryExecutor</code>;</li>
+<li>the behavior of the <a href="/docs/latest/reference/commands/">command line, the Maven plugin, and the Gradle
+  plugin</a>;</li>
+<li>the behavior of the
+  <a href="/docs/latest/reference/runtime/#spring-boot-starter">Spring Boot starter</a>;</li>
+<li>the <a href="/docs/latest/reference/commands/#artifacts">artifact coordinates</a>;</li>
+<li>the <a href="/docs/latest/#requirements">supported versions</a> of Java, Maven, Gradle,
+  Spring Boot, and PostgreSQL.</li>
+</ul>
+        </div>
+      </article>
+    </main>
+    <footer class="foot">
+      <div class="wrap">
+        <a class="wordmark" href="/">sqlcj</a>
+        <nav aria-label="Footer">
+          <a href="/docs/latest/">Docs</a>
+          <a href="/pg-parser/">Parser</a>
+          <a href="/#plugins">Plugins</a>
+          <a href="/blog/">Blog</a>
+          <a href="/changelog/">Changelog</a>
+          <a href="https://github.com/sqlcj/sqlcj">GitHub</a>
+        </nav>
+        <div class="end">
+          <nav aria-label="Legal and contact">
+            <a href="https://github.com/sqlcj/sqlcj/blob/master/LICENSE">License</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="mailto:contact@sqlcj.org">Contact</a>
+          </nav>
+          <p>© 2026 <a href="https://github.com/sqlcj">sqlcj</a></p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -139,7 +139,7 @@
   --pair-3-bg: #D5E7FB;
   --pair-4: #96204F;
   --pair-4-bg: #FBDDE8;
-  --logo: #7756E6; /* Also the ground of the icon, icon.svg. */
+  --logo: #7756E6;
   --code-keyword: #5A3FB5;
   --code-string: #8A4A12;
   --code-name: #1F2E44;
@@ -173,8 +173,8 @@
     --ink-2: #AEBCD2;
     --link: #8CC4FF;
     --focus: #FFFFFF;
-    --action: var(--logo);
-    --action-hover: #6344CE;
+    --action: #6B4BD8; /* Darker than --logo, because a large area looks brighter. */
+    --action-hover: #5C3DC4;
     --action-ink: #FFFFFF;
     --pair-1: #FFD27A;
     --pair-1-bg: #3B3526;
@@ -184,7 +184,7 @@
     --pair-3-bg: #213A5A;
     --pair-4: #FFA9C6;
     --pair-4-bg: #402C3F;
-    --logo: #7756E6;
+    --logo: #8769EC;
     --code-keyword: #C3B8FF;
     --code-string: #F0C9A0;
     --code-name: #DCE5F3;
