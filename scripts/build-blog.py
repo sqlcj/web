@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Write the blog into a copy of landing/.
+"""Write the blog and the changelog into a copy of landing/.
 
-Usage: scripts/build-blog.py [--drafts] ROOT
+Usage: scripts/build-blog.py [--drafts] [--changelog FILE] ROOT
 
 ROOT is a copy of landing/. The blog is written to ROOT/blog/, with one page for
 each article, the list of articles, and a feed, and its pages are added to
@@ -11,6 +11,9 @@ An article is a file blog/<name>.md, and its address is /blog/<name>/. It starts
 the fields title, description, tags, and date, and optionally author. An article
 without a date, or with a date in the future, is a draft: it is left out unless
 --drafts is given.
+
+FILE is the CHANGELOG.md of a sqlcj/sqlcj checkout. It becomes /changelog/, with its
+links to docs/ leading to the latest documentation, and without unreleased changes.
 
 Needs the packages that Zensical brings: Markdown, pymdown-extensions, and PyYAML.
 """
@@ -31,6 +34,8 @@ SITE = "https://sqlcj.org"
 BLOG_TITLE = "Blog"
 BLOG_DESCRIPTION = "Articles about sqlcj and type-safe SQL in Java."
 WORDS_PER_MINUTE = 220
+CHANGELOG_TITLE = "Changelog"
+CHANGELOG_DESCRIPTION = "What changed in each release of sqlcj."
 REQUIRED = {"title", "description", "tags"}
 KNOWN = REQUIRED | {"date", "author"}
 
@@ -92,28 +97,32 @@ class Post:
             return f"]({target.address}{match[2] or ''})"
 
         text = re.sub(r"\]\(([a-z0-9-]+)\.md(#[^)]*)?\)", link, self.source)
-        result = markdown.markdown(
-            text,
-            extensions=["pymdownx.superfences", "pymdownx.highlight", "tables", "toc"],
-            extension_configs={"pymdownx.highlight": {"pygments_lang_class": True}},
-        )
-        # A long line scrolls, also with the keyboard.
-        return result.replace("<pre>", '<pre tabindex="0" role="region" aria-label="Code">')
+        return to_html(text)
 
 
-def frame():
+def to_html(text):
+    result = markdown.markdown(
+        text,
+        extensions=["pymdownx.superfences", "pymdownx.highlight", "tables", "toc"],
+        extension_configs={"pymdownx.highlight": {"pygments_lang_class": True}},
+    )
+    # A long line scrolls, also with the keyboard.
+    return result.replace("<pre>", '<pre tabindex="0" role="region" aria-label="Code">')
+
+
+def frame(current):
     """The parts that the blog shares with the landing page, so that they stay the same."""
     page = (repository / "landing/index.html").read_text("utf-8")
     parts = re.search(r"(<body.*?</header>).*?(<footer.*</html>\n?)", page, re.S)
     header = parts[1]
-    link = '<a href="/blog/">'
+    link = f'href="{current}">'
     if header.count(link) != 1:
-        sys.exit("build-blog: the header of landing/index.html needs one link to /blog/")
-    return header.replace(link, '<a href="/blog/" aria-current="page">'), parts[2]
+        sys.exit(f"build-blog: the header of landing/index.html needs one link to {current}")
+    return header.replace(link, f'href="{current}" aria-current="page">'), parts[2]
 
 
 def page(title, description, address, kind, main, extra=""):
-    header, footer = frame()
+    header, footer = frame("/changelog/" if address == "/changelog/" else "/blog/")
     title, description, url = escape(title), escape(description), SITE + address
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -214,6 +223,32 @@ def list_page(posts):
     return page(BLOG_TITLE, BLOG_DESCRIPTION, "/blog/", "website", main)
 
 
+def changelog_page(path):
+    """The changelog as a page. Its links to files lead to the latest documentation."""
+    text = path.read_text("utf-8")
+    text = re.sub(r"^# .*\n", "", text, count=1)
+    text = re.sub(r"^## Unreleased\n.*?(?=^## )", "", text, flags=re.S | re.M)
+    if not re.search(r"^## [0-9]", text, re.M):
+        fail(path, "no released version")
+
+    def link(match):
+        name = "" if match[1] == "index" else f"{match[1]}/"
+        return f"](/docs/latest/{name}{match[2] or ''})"
+
+    text = re.sub(r"\]\(docs/([a-z0-9/-]+)\.md(#[^)]*)?\)", link, text)
+    if left := re.search(r"\]\((?!https://|/docs/latest/|#)[^)]*\)", text):
+        fail(path, f"a link that the website does not have: {left[0]}")
+    main = f"""      <article class="article">
+        <header>
+          <h1>{CHANGELOG_TITLE}</h1>
+        </header>
+        <div class="text">
+{to_html(text)}
+        </div>
+      </article>"""
+    return page(CHANGELOG_TITLE, CHANGELOG_DESCRIPTION, "/changelog/", "website", main)
+
+
 def feed(posts):
     def moment(date):
         midnight = datetime.datetime.combine(date, datetime.time(), datetime.timezone.utc)
@@ -244,10 +279,12 @@ def feed(posts):
 """
 
 
-def add_to_sitemap(root, posts):
+def add_to_sitemap(root, posts, changelog):
     sitemap = root / "sitemap-pages.xml"
     text = sitemap.read_text("utf-8")
     entries = f"  <url>\n    <loc>{SITE}/blog/</loc>\n  </url>\n" if posts else ""
+    if changelog:
+        entries += f"  <url>\n    <loc>{SITE}/changelog/</loc>\n  </url>\n"
     for post in posts:
         day = f"\n    <lastmod>{post.date.isoformat()}</lastmod>" if post.date else ""
         entries += f"  <url>\n    <loc>{SITE}{post.address}</loc>{day}\n  </url>\n"
@@ -261,8 +298,9 @@ def write(root, address, text):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Write the blog into a copy of landing/.")
+    parser = argparse.ArgumentParser(description="Write the blog and the changelog into a copy of landing/.")
     parser.add_argument("--drafts", action="store_true", help="also write the drafts")
+    parser.add_argument("--changelog", type=Path, metavar="FILE", help="the CHANGELOG.md to write as a page")
     parser.add_argument("root", type=Path, help="the copy of landing/")
     options = parser.parse_args()
     root = options.root.resolve()
@@ -283,7 +321,9 @@ def main():
         write(root, post.address, post_page(post, by_slug, newer, older))
     write(root, "/blog/", list_page(shown))
     (root / "blog/feed.xml").write_text(feed(shown), "utf-8")
-    add_to_sitemap(root, shown)
+    if options.changelog:
+        write(root, "/changelog/", changelog_page(options.changelog))
+    add_to_sitemap(root, shown, options.changelog)
     print(f"build-blog: wrote {len(shown)} articles, left out {len(every) - len(shown)} drafts")
 
 

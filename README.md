@@ -2,7 +2,7 @@
 
 This repository is the source of [sqlcj.org](https://sqlcj.org): the versioned
 documentation of sqlcj under `/docs/`, the landing page at the root, a page about
-`pg-parser`, and a blog.
+`pg-parser`, a blog, and the changelog.
 
 The text of the documentation is not here. It comes from the `docs/` directory of
 [sqlcj/sqlcj](https://github.com/sqlcj/sqlcj).
@@ -53,8 +53,8 @@ for version in 0.1 0.2; do
   cp -R site "$preview/docs/$version"
 done
 ln -s 0.2 "$preview/docs/latest"
-echo '[{"version": "0.2", "title": "0.2", "aliases": ["latest"]},
-  {"version": "0.1", "title": "0.1", "aliases": []}]' > "$preview/docs/versions.json"
+echo '[{"version": "0.2", "title": "v0.2.0", "aliases": ["latest"]},
+  {"version": "0.1", "title": "v0.1.0", "aliases": []}]' > "$preview/docs/versions.json"
 python3 -m http.server --directory "$preview"
 ```
 
@@ -75,8 +75,8 @@ branch. To build exactly what a deployment would, clone that tag with
   - `main.html` — the title, the tags for search engines and shared links, and the
     banner shown on an older version.
   - `partials/logo.html` — the wordmark.
-  - `partials/source.html` — the header's links to `pg-parser` and GitHub, which a
-    narrow window shows in the drawer.
+  - `partials/source.html` — the header's links and its menu of the editor plugins, which
+    a narrow window shows in the drawer. The landing pages repeat them.
   - `partials/copyright.html` — the footer's links and copyright line.
   - `assets/stylesheets/tokens.css` — the design's values.
   - `assets/stylesheets/sqlcj.css` — the rules that use them.
@@ -84,13 +84,16 @@ branch. To build exactly what a deployment would, clone that tag with
     button for filters.
   - `assets/javascripts/copy.js` — the check mark and "Copied" beside a copy button.
   - `assets/javascripts/site.js` — new tabs for links to other hosts, the feed, and
-    the documentation from an article, and the number of GitHub stars. The landing pages use it too.
+    the documentation from an article, the two menus of the header, and the number of
+    GitHub stars. The landing pages use it too.
   - `assets/images/icon.svg` and `icon.png` — the icon, and a picture of it for
     search engines, which do not all read an SVG.
   - `assets/fonts/` — the fonts and their licenses.
 - `landing/` — the landing page and `/pg-parser/`, described
   [below](#landing-page) and written to the root of `gh-pages`:
   - `index.html` and `pg-parser/index.html` — the two pages.
+  - `privacy/index.html` — what the website stores and sends. Change it whenever the
+    website stores something else in the browser, or asks another host for something.
   - `css/landing.css` — their style sheet.
   - `landing.js` — the switch of the mode, the copy buttons, and the lines between
     connected code.
@@ -101,7 +104,7 @@ branch. To build exactly what a deployment would, clone that tag with
   - `css/tokens.css`, `fonts`, `icon.svg`, and `icon.png` — links to the theme's files.
 - `blog/` — the articles, described [below](#blog).
 - `preview/index.html` — the source of `preview.png`. It is not published.
-- `scripts/` — the page check, the blog, and the deployment.
+- `scripts/` — the page check, the blog and the changelog, and the deployment.
 - `requirements.txt` — the pinned Zensical and `mike` versions.
 
 ## Theme
@@ -159,8 +162,8 @@ pyftsubset jetbrains.ttf --layout-features='*' \
 
 `landing/` holds the page at the root of the site and the page at `/pg-parser/`. They
 are plain HTML, edited by hand, and share one style sheet and one script. Their
-header and footer are the same, so change both pages together. The blog takes them from
-`index.html`.
+header and footer are the same as on `/privacy/`, so change the three pages together.
+The blog takes them from `index.html`.
 
 - **Links to the theme.** `css/tokens.css`, `fonts`, `icon.svg`, and `icon.png` are
   symbolic links to the files under `overrides/assets/`, so the repository holds one
@@ -223,6 +226,15 @@ python3 -m http.server --directory "$root"
 
 Open `http://localhost:8000/blog/`.
 
+## Changelog
+
+`/changelog/` is the `CHANGELOG.md` of the deployed release tag, so its text is changed
+in [sqlcj/sqlcj](https://github.com/sqlcj/sqlcj). `scripts/build-blog.py` writes it with
+the look of an article. It leaves out the section `Unreleased`, and its links to `docs/`
+lead to `/docs/latest/`. A link to any other file stops the deployment.
+
+To preview it, add `--changelog sqlcj/CHANGELOG.md` to the command above.
+
 ## Search engines and shared links
 
 Every page has its own title and description, one canonical address, and the tags
@@ -263,8 +275,8 @@ and script, so it follows the design.
 `.github/workflows/ci.yml` runs on every push and pull request against
 `master`: it checks out `sqlcj/sqlcj`, checks the pages, and builds the site. It
 publishes nothing. Run it from the Actions tab with a `ref` input to build the
-pages of another branch, tag, or commit of `sqlcj/sqlcj`. It also builds the blog with its
-drafts.
+pages of another branch, tag, or commit of `sqlcj/sqlcj`. It also builds the changelog, and
+the blog with its drafts.
 
 ## Deploying
 
@@ -273,10 +285,10 @@ a release is tagged:
 
 - With a `tag` input such as `v0.1.0`, it deploys that tag's pages to
   `/docs/0.1/`, moves the `latest` alias to it, points `/docs/` at `latest`, and
-  rewrites the landing pages and the blog. A patch release redeploys its minor
+  rewrites the landing pages, the blog, and the changelog. A patch release redeploys its minor
   version's path.
 - With the input left empty, it rebuilds the version `latest` names, from the
-  tag recorded for that version, the landing pages, and the blog.
+  tag recorded for that version, the landing pages, the blog, and the changelog.
 
 Older versions stay as published, except for the
 [addresses](#search-engines-and-shared-links) that they give to search engines. Every
@@ -288,12 +300,13 @@ The deployment stops before it publishes anything if `pg-parser.version` in the 
 
 The deployment commits to the `gh-pages` branch with the workflow's own token.
 At the root it writes the files of `landing/`, such as `index.html`,
-`pg-parser/index.html`, `css/`, `fonts/`, `landing.js`, `icon.svg`, `icon.png`,
-`preview.png`, `robots.txt`, `sitemap.xml`, and `sitemap-pages.xml`. It removes
+`pg-parser/index.html`, `privacy/index.html`, `css/`, `fonts/`, `landing.js`,
+`icon.svg`, `icon.png`, `preview.png`, `robots.txt`, `sitemap.xml`, and `sitemap-pages.xml`. It removes
 nothing, so a `CNAME` file there survives. A file that leaves `landing/` stays
 published until it is deleted from the root of `gh-pages` by hand. The version
 selector and the banner on an older version are driven by `docs/versions.json`,
-which the deployment maintains.
+which the deployment maintains. The selector shows the release tag, such as `v0.1.0`,
+and the address keeps only `0.1`, so a patch release replaces the pages of the one before.
 
 Serving `gh-pages` is a repository setting: GitHub Pages and the custom domain
 are enabled for this repository in its settings, not by anything in this

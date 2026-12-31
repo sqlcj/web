@@ -11,6 +11,44 @@ for (const link of document.querySelectorAll(
   }
 }
 
+// The menu in the header closes on a click anywhere but its own button, on Escape, and
+// when the Tab key leaves it.
+for (const menu of document.querySelectorAll(".menu")) {
+  const button = menu.querySelector("summary");
+  document.addEventListener("click", (event) => {
+    if (!button.contains(event.target)) menu.open = false;
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !menu.open) return;
+    menu.open = false;
+    button.focus();
+  });
+  menu.addEventListener("focusout", (event) => {
+    if (event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
+  });
+}
+
+// The version menu of the documentation opens and closes in the same way. The theme writes
+// it into the page later, so the document listens in its place.
+{
+  const version = (open) => document.querySelector(`.md-version__current${open}`);
+  const close = () => version('[aria-expanded="true"]')?.setAttribute("aria-expanded", "false");
+  document.addEventListener("click", (event) => {
+    const button = event.target.closest(".md-version__current");
+    const opens = button && button.getAttribute("aria-expanded") !== "true";
+    close();
+    if (opens) button.setAttribute("aria-expanded", "true");
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !version('[aria-expanded="true"]')) return;
+    close();
+    version("").focus();
+  });
+  document.addEventListener("focusin", (event) => {
+    if (!event.target.closest(".md-version")) close();
+  });
+}
+
 // Shows "Copied" at a copy button. Every call starts the time and the effect again.
 const copiedTimers = new WeakMap();
 

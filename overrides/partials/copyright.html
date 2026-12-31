@@ -1,11 +1,19 @@
 {#- Replaces the partial of Zensical 0.1.6, which has the copyright line alone, to
-    make the footer the landing page's: the wordmark, the site's links, and that line. -#}
+    make the footer the landing page's: the wordmark, the two groups of links, and that line. -#}
 <a class="wordmark" href="/">sqlcj</a>
 <nav class="site-links" aria-label="Project">
   <a href="/docs/latest/">Docs</a>
   <a href="/pg-parser/">Parser</a>
+  <a href="/#plugins">Plugins</a>
   <a href="/blog/">Blog</a>
+  <a href="/changelog/">Changelog</a>
   <a href="{{ config.repo_url }}">GitHub</a>
-  <a href="{{ config.repo_url }}/blob/master/LICENSE">Apache License 2.0</a>
 </nav>
-<div class="md-copyright">{{ config.copyright }}</div>
+<div class="end">
+  <nav class="site-links" aria-label="Legal and contact">
+    <a href="{{ config.repo_url }}/blob/master/LICENSE">License</a>
+    <a href="/privacy/">Privacy</a>
+    <a href="mailto:contact@sqlcj.org">Contact</a>
+  </nav>
+  <div class="md-copyright">{{ config.copyright }}</div>
+</div>

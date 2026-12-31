@@ -198,7 +198,7 @@ pre {
   display: flex;
   align-items: center;
   gap: 0.7rem;
-  min-height: 2.45rem;
+  min-height: 2.4rem;
 }
 
 .wordmark {
@@ -207,19 +207,6 @@ pre {
   letter-spacing: -0.02em;
   text-decoration: none;
   color: var(--logo);
-}
-
-.version {
-  padding: 0.08rem 0.4rem;
-  border: 1px solid var(--edge);
-  border-radius: var(--r-control);
-  font-size: var(--doc-small);
-  text-decoration: none;
-  color: var(--ink-2);
-}
-
-.version:hover {
-  color: var(--ink);
 }
 
 nav {
@@ -239,6 +226,63 @@ nav a:hover {
   text-decoration: underline;
 }
 
+/* The menu of the plugins, as the documentation's version menu looks. site.js closes
+   it. */
+.menu {
+  position: relative;
+}
+
+.menu summary {
+  font-size: var(--doc-bar);
+  list-style: none;
+  cursor: pointer;
+}
+
+.menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.menu summary:hover {
+  text-decoration: underline;
+}
+
+/* The arrow has no empty edge, so the space after it is as wide as between the links. */
+.menu svg {
+  width: 0.48em;
+  height: 0.28em;
+  margin-left: 0.4em;
+  vertical-align: 0.18em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.menu[open] svg {
+  transform: rotate(180deg);
+}
+
+.menu ul {
+  position: absolute;
+  top: calc(100% + 0.3rem);
+  left: -0.7rem;
+  z-index: 3;
+  margin: 0;
+  padding: 0.3rem 0;
+  border: 1px solid var(--edge);
+  border-radius: var(--r-control);
+  background-color: var(--raised);
+  list-style: none;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.menu li a {
+  display: block;
+  padding: 0.25rem 0.7rem;
+}
+
 /* The number of stars beside GitHub. The icon waits until site.js fills it in. */
 .star {
   width: 0.8em;
@@ -250,7 +294,9 @@ nav a:hover {
   stroke-linejoin: round;
 }
 
+/* A block of its own, so the underline of the link ends before it. */
 .stars {
+  display: inline-block;
   font-size: 0.88em;
   color: var(--ink-2);
 }
@@ -261,6 +307,12 @@ nav a:hover {
 
 .top nav {
   margin-left: auto;
+  line-height: 1.25;
+}
+
+.top nav > a,
+.menu summary {
+  padding: 0.35rem 0;
 }
 
 /* The switch needs a script, so only a page that runs scripts shows it. */
@@ -588,10 +640,26 @@ mark::after {
   color: var(--ink-2);
 }
 
+/* The plugins for editors, side by side where there is room */
+@media screen and (min-width: 48em) {
+  .editors {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+kbd {
+  padding: 0.05em 0.35em;
+  border: 1px solid var(--edge);
+  border-radius: var(--r-mark);
+  font: 0.86em var(--mono), monospace;
+  color: var(--ink);
+}
+
 /* Install */
 .panel {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  align-content: start;
   align-items: start;
   gap: 1.5rem 2rem;
 }
@@ -696,7 +764,7 @@ mark::after {
   color: var(--ink-2);
 }
 
-.install .panel > h3 {
+.install .panel > :is(h3, p) {
   grid-column: 1 / -1;
   margin-bottom: 0;
 }
@@ -729,7 +797,7 @@ mark::after {
 
 .tabs input:checked + label {
   padding-bottom: 0.45rem;
-  border-bottom: 3px solid var(--action);
+  border-bottom: 3px solid var(--logo);
   color: var(--ink);
 }
 
@@ -800,8 +868,16 @@ mark::after {
   padding-bottom: 1.6rem;
 }
 
-.foot p {
+/* The project on the left, and on the right its terms, its address, and the copyright */
+.foot .end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem var(--doc-links-gap);
   margin-left: auto;
+}
+
+.foot p {
   font-size: 0.75rem;
   color: var(--ink-2);
 }
@@ -830,6 +906,7 @@ mark::after {
 
   .top nav {
     order: 1;
+    gap: 0.2rem 0.65rem;
     width: 100%;
     margin: 0;
   }
@@ -883,13 +960,27 @@ mark::after {
     margin-top: 2rem;
   }
 
-  .foot p {
-    width: 100%;
-    margin: 0;
+  .editors {
+    margin-top: 0;
+  }
+
+  .foot .end {
+    margin-left: 0;
   }
 }
 
 @media screen and (max-width: 47.9em) {
+  /* The footer has this link too, and the header has no room for it. */
+  .top .wide {
+    display: none;
+  }
+
+  /* To the left, because the list is wider than the space to the right of its button. */
+  .menu ul {
+    right: -0.7rem;
+    left: auto;
+  }
+
   .pair.search pre {
     font-size: 0.58rem;
   }

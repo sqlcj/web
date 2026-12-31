@@ -46,7 +46,7 @@ jobs:
       - name: Build the site
         run: zensical build --clean
 
-      - name: Build the blog with its drafts
+      - name: Build the changelog, and the blog with its drafts
         run: |
           cp -RL landing "$RUNNER_TEMP/root"
-          scripts/build-blog.py --drafts "$RUNNER_TEMP/root"
+          scripts/build-blog.py --drafts --changelog sqlcj/CHANGELOG.md "$RUNNER_TEMP/root"

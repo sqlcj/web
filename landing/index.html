@@ -47,11 +47,19 @@
     <header class="top">
       <div class="wrap">
         <a class="wordmark" href="/">sqlcj</a>
-        <a class="version" href="/docs/latest/">@VERSION@<span class="vh"> documentation</span></a>
         <nav aria-label="Main">
           <a href="/docs/latest/">Docs</a>
           <a href="/pg-parser/">Parser</a>
+          <details class="menu">
+            <summary>Plugins<svg viewBox="4.75 7.75 14.5 8.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <ul>
+              <li><a href="https://plugins.jetbrains.com/plugin/37854-sqlcj">IntelliJ IDEA</a></li>
+              <li><a href="https://marketplace.visualstudio.com/items?itemName=sqlcj.sqlcj">VS Code</a></li>
+              <li><a href="https://open-vsx.org/extension/sqlcj/sqlcj">Other Editors</a></li>
+            </ul>
+          </details>
           <a href="/blog/">Blog</a>
+          <a class="wide" href="/changelog/">Changelog</a>
           <a class="github" href="https://github.com/sqlcj/sqlcj">GitHub<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8z"/></svg><span class="stars"></span></a>
         </nav>
         <button class="mode" type="button" aria-label="Switch between dark and light">
@@ -216,7 +224,7 @@
         <div class="panel" id="p-gradle">
           <h3>Gradle</h3>
           <div>
-            <p>Add the plugin to <code>build.gradle.kts</code>:</p>
+            <p>Add the plugin from the <a href="https://plugins.gradle.org/plugin/org.sqlcj">Gradle Plugin Portal</a> to <code>build.gradle.kts</code>:</p>
             <pre class="language-kotlin highlight" tabindex="0" role="region" aria-label="The plugin for Gradle"><code><span class="n">plugins</span> <span class="p">{</span>
     <span class="n">application</span>
     <span class="n">id</span><span class="p">(</span><span class="s">"org.sqlcj"</span><span class="p">)</span> <span class="n">version</span> <span class="s">"@VERSION@"</span>
@@ -264,6 +272,29 @@
           </div>
         </div>
       </section>
+      <section class="block" id="plugins">
+        <div class="lead">
+          <h2>In your editor</h2>
+          <p>The sqlcj plugins underline errors in your SQL while you type. A link above each generated method leads back to its query.</p>
+        </div>
+        <ul class="rest editors">
+          <li id="intellij-idea">
+            <h3>IntelliJ IDEA</h3>
+            <p>Press <kbd>Ctrl</kbd>+<kbd>B</kbd> on the name of a query to open its Java method.</p>
+            <p><a href="https://plugins.jetbrains.com/plugin/37854-sqlcj">Install<span class="vh"> the plugin for IntelliJ IDEA</span></a> · <a href="https://github.com/sqlcj/intellij-plugin">Source code<span class="vh"> of the plugin for IntelliJ IDEA</span></a></p>
+          </li>
+          <li id="vs-code">
+            <h3>VS Code</h3>
+            <p>Press <kbd>F12</kbd> on the name of a query to open its Java method.</p>
+            <p><a href="https://marketplace.visualstudio.com/items?itemName=sqlcj.sqlcj">Install<span class="vh"> the plugin for VS Code</span></a> · <a href="https://github.com/sqlcj/vscode-plugin">Source code<span class="vh"> of the plugin for VS Code</span></a></p>
+          </li>
+          <li id="other-editors">
+            <h3>Other Editors</h3>
+            <p>Works in Cursor, VSCodium, Windsurf, and others.</p>
+            <p><a href="https://open-vsx.org/extension/sqlcj/sqlcj">Install<span class="vh"> the plugin for other editors from Open VSX</span></a> · <a href="https://github.com/sqlcj/vscode-plugin">Source code<span class="vh"> of the plugin for other editors</span></a></p>
+          </li>
+        </ul>
+      </section>
       <section class="block split">
         <div>
           <h2>pg-parser</h2>
@@ -279,11 +310,19 @@
         <nav aria-label="Footer">
           <a href="/docs/latest/">Docs</a>
           <a href="/pg-parser/">Parser</a>
+          <a href="/#plugins">Plugins</a>
           <a href="/blog/">Blog</a>
+          <a href="/changelog/">Changelog</a>
           <a href="https://github.com/sqlcj/sqlcj">GitHub</a>
-          <a href="https://github.com/sqlcj/sqlcj/blob/master/LICENSE">Apache License 2.0</a>
         </nav>
-        <p>© 2026 <a href="https://github.com/sqlcj">sqlcj</a></p>
+        <div class="end">
+          <nav aria-label="Legal and contact">
+            <a href="https://github.com/sqlcj/sqlcj/blob/master/LICENSE">License</a>
+            <a href="/privacy/">Privacy</a>
+            <a href="mailto:contact@sqlcj.org">Contact</a>
+          </nav>
+          <p>© 2026 <a href="https://github.com/sqlcj">sqlcj</a></p>
+        </div>
       </div>
     </footer>
   </body>
