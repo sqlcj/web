@@ -1,0 +1,1981 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Write SQL query files for sqlcj, and see which Java parameters your placeholders become.">
+      
+      
+      
+        <link rel="canonical" href="https://sqlcj.org/docs/latest/reference/queries/">
+      
+      
+      
+      
+        <link rel="prev" href="../configuration/">
+      
+      
+        <link rel="next" href="../generated-code/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/icon.svg">
+      
+    
+      <link rel="icon" type="image/png" sizes="192x192" href="../../assets/images/icon.png">
+  
+      <meta property="og:type" content="website">
+      <meta property="og:site_name" content="sqlcj">
+      <meta property="og:title" content="Queries - sqlcj documentation">
+      <meta property="og:description" content="Write SQL query files for sqlcj, and see which Java parameters your placeholders become.">
+      <meta property="og:url" content="https://sqlcj.org/docs/latest/reference/queries/">
+      <meta property="og:image" content="https://sqlcj.org/preview.png">
+      <meta property="og:image:width" content="1200">
+      <meta property="og:image:height" content="630">
+      <meta property="og:image:alt" content="A PostgreSQL query beside the Java code that calls it, with lines between the parts that belong together">
+      <meta name="twitter:card" content="summary_large_image">
+  
+
+    
+      <title>Queries - sqlcj documentation</title>
+
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+  
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+  
+  <style>:root{--md-admonition-icon--note:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-info%22%20viewBox%3D%220%200%2024%2024%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22/%3E%3Cpath%20d%3D%22M12%2016v-4M12%208h.01%22/%3E%3C/svg%3E');--md-admonition-icon--tip:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-lightbulb%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M15%2014c.2-1%20.7-1.7%201.5-2.5%201-.9%201.5-2.2%201.5-3.5A6%206%200%200%200%206%208c0%201%20.2%202.2%201.5%203.5.7.7%201.3%201.5%201.5%202.5M9%2018h6M10%2022h4%22/%3E%3C/svg%3E');--md-admonition-icon--warning:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20fill%3D%22none%22%20stroke%3D%22currentColor%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222%22%20class%3D%22lucide%20lucide-triangle-alert%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22m21.73%2018-8-14a2%202%200%200%200-3.48%200l-8%2014A2%202%200%200%200%204%2021h16a2%202%200%200%200%201.73-3M12%209v4M12%2017h.01%22/%3E%3C/svg%3E');}</style>
+
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/tokens.css">
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/sqlcj.css">
+    
+    <script>__md_scope=new URL("/",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+          <aside class="md-banner md-banner--warning">
+            <div class="md-banner__inner md-grid md-typeset">
+              
+  You are reading the documentation of an older version of sqlcj.
+  <a href="../../../latest/">
+    <strong>Go to the latest version.</strong>
+  </a>
+
+            </div>
+            <script>var el=document.querySelector("[data-md-component=outdated]"),base=new URL("../..",location),outdated=__md_get("__outdated",sessionStorage,base);!0===outdated&&el&&(el.hidden=!1)</script>
+          </aside>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="/" title="sqlcj" class="md-header__button md-logo" aria-label="sqlcj" data-md-component="logo">
+      <span class="wordmark">sqlcj</span>
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            sqlcj
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Queries
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <nav class="site-links" aria-label="Site">
+  <a href="/docs/latest/">Docs</a>
+  <a href="/pg-parser/">Parser</a>
+  <details class="menu">
+    <summary>Plugins<svg viewBox="4.75 7.75 14.5 8.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <ul>
+      <li><a href="https://plugins.jetbrains.com/plugin/37854-sqlcj">IntelliJ IDEA</a></li>
+      <li><a href="https://marketplace.visualstudio.com/items?itemName=sqlcj.sqlcj">VS Code</a></li>
+      <li><a href="https://open-vsx.org/extension/sqlcj/sqlcj">Other Editors</a></li>
+    </ul>
+  </details>
+  <a href="/blog/">Blog</a>
+  <a href="/changelog/">Changelog</a>
+  <a class="github" href="https://github.com/sqlcj/sqlcj">GitHub<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8z"/></svg><span class="stars"></span></a>
+</nav>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="/" title="sqlcj" class="md-nav__button md-logo" aria-label="sqlcj" data-md-component="logo">
+      <span class="wordmark">sqlcj</span>
+    </a>
+    sqlcj
+  </label>
+  
+    <div class="md-nav__source">
+      <nav class="site-links" aria-label="Site">
+  <a href="/docs/latest/">Docs</a>
+  <a href="/pg-parser/">Parser</a>
+  <details class="menu">
+    <summary>Plugins<svg viewBox="4.75 7.75 14.5 8.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <ul>
+      <li><a href="https://plugins.jetbrains.com/plugin/37854-sqlcj">IntelliJ IDEA</a></li>
+      <li><a href="https://marketplace.visualstudio.com/items?itemName=sqlcj.sqlcj">VS Code</a></li>
+      <li><a href="https://open-vsx.org/extension/sqlcj/sqlcj">Other Editors</a></li>
+    </ul>
+  </details>
+  <a href="/blog/">Blog</a>
+  <a href="/changelog/">Changelog</a>
+  <a class="github" href="https://github.com/sqlcj/sqlcj">GitHub<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8z"/></svg><span class="stars"></span></a>
+</nav>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Get started
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Get started
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Installation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Quickstart
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guides
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Guides
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/reading-rows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reading rows
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/inserting-rows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Inserting rows
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/updating-and-deleting-rows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Updating and deleting rows
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/joining-tables/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Joining tables
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/dynamic-queries/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dynamic queries
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/writing-many-rows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Writing many rows
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/transactions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Transactions
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/spring-boot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Spring Boot
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/quarkus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Quarkus
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/micronaut/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Micronaut
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/jakarta-ee/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Jakarta EE
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/type-overrides/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Type overrides
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Testing
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/checking-in-ci/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Checking in CI
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/application-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Application architecture
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Reference
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Reference
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Configuration
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Queries
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Queries
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#header" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Header
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#annotations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Annotations
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comments" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Comments
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#placeholders" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Placeholders
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Placeholders">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parameter-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Parameter order
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parameter-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Parameter types
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parameter-nullness" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Parameter nullness
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#one-record-for-all-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        One record for all parameters
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parameter-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Parameter groups
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#batches" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Batches
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Batches">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#many-rows-in-one-statement" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Many rows in one statement
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../generated-code/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Generated code
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../supported-sql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Supported SQL
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../postgresql-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  PostgreSQL types
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schema-input/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Schema input
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Commands
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../runtime/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Runtime
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#header" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Header
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#annotations" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Annotations
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#comments" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Comments
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#placeholders" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Placeholders
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Placeholders">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#parameter-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Parameter order
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parameter-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Parameter types
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parameter-nullness" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Parameter nullness
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#one-record-for-all-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        One record for all parameters
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parameter-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Parameter groups
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#batches" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Batches
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Batches">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#many-rows-in-one-statement" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Many rows in one statement
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="queries">Queries<a class="headerlink" href="#queries" title="Permanent link">&para;</a></h1>
+<p>Use this page to look up how to write a query file and which Java parameters
+your placeholders become.</p>
+<p>A query file is SQL in which each query starts with a header:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1">-- name: FindUserByEmail :optional</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="c1">-- Finds the user with this email address.</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="k">FROM</span><span class="w"> </span><span class="n">users</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">email</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">:</span><span class="n">email</span><span class="p">;</span>
+</span></code></pre></div>
+<p>This gives the method <code>Optional&lt;UsersRow&gt; findUserByEmail(String email)</code>.</p>
+<h2 id="header">Header<a class="headerlink" href="#header" title="Permanent link">&para;</a></h2>
+<p>The header is <code>-- name:</code>, the query name, and an annotation. It must start at
+the beginning of the line. One option,
+<a href="#one-record-for-all-parameters"><code>params</code></a>, may follow the annotation.</p>
+<ul>
+<li>A query ends where the next header starts. Text before the first header is
+  ignored.</li>
+<li>A line that is almost a header, such as <code>--name: FindUserByEmail :optional</code>
+  or one with a space before <code>--</code>, is an error.</li>
+<li>A query name is unique in its file. Two queries must not give the same method
+  name, as <code>GetUser</code> and <code>getUser</code> would.</li>
+<li>The methods have the order of the queries in the file.</li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>One query is one statement. sqlcj rejects a query with a second one, because
+the method would run both.</p>
+</div>
+<h2 id="annotations">Annotations<a class="headerlink" href="#annotations" title="Permanent link">&para;</a></h2>
+<p>The annotation says what the method returns:</p>
+<table>
+<thead>
+<tr>
+<th>Annotation</th>
+<th>Use it for</th>
+<th>The method returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>:one</code></td>
+<td><code>SELECT</code>, or a write with <code>RETURNING</code></td>
+<td>One result. No row, or more than one, throws <code>QueryCardinalityException</code>.</td>
+</tr>
+<tr>
+<td><code>:optional</code></td>
+<td><code>SELECT</code>, or a write with <code>RETURNING</code></td>
+<td>An <code>Optional</code>. More than one row throws <code>QueryCardinalityException</code>.</td>
+</tr>
+<tr>
+<td><code>:many</code></td>
+<td><code>SELECT</code>, or a write with <code>RETURNING</code></td>
+<td>A <code>List</code>, which is empty if there is no row.</td>
+</tr>
+<tr>
+<td><code>:exec</code></td>
+<td>A write without <code>RETURNING</code></td>
+<td>The number of affected rows, as an <code>int</code>.</td>
+</tr>
+<tr>
+<td><code>:batchexec</code></td>
+<td>A write without <code>RETURNING</code></td>
+<td>One number for each element of the batch, as an <code>int[]</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>In a query with <a href="../supported-sql/#writes-inside-with">writes inside <code>WITH</code></a>, the
+main statement after the <code>WITH</code> decides the annotation and the number of affected
+rows.</p>
+<p><a href="../generated-code/#result-types">Result types</a> says which type a row becomes.</p>
+<h2 id="comments">Comments<a class="headerlink" href="#comments" title="Permanent link">&para;</a></h2>
+<p>The lines that start with <code>--</code> directly under the header are the query's
+comment. They become the Javadoc of the method, and they stay in the SQL that
+runs.</p>
+<p>The SQL that runs ends at the query's last <code>;</code>, so a comment after it does not
+run.</p>
+<h2 id="placeholders">Placeholders<a class="headerlink" href="#placeholders" title="Permanent link">&para;</a></h2>
+<p>Write a parameter as <code>:name</code>:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1">-- name: RenameUser :exec</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">UPDATE</span><span class="w"> </span><span class="n">users</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">SET</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">:</span><span class="n">name</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">:</span><span class="n">id</span><span class="p">;</span>
+</span></code></pre></div>
+<p>This gives <code>int renameUser(String name, Long id)</code>.</p>
+<ul>
+<li>A name has ASCII letters, digits, and underscores, and does not start with a
+  digit. <code>:term</code> and <code>:Term</code> are two parameters.</li>
+<li>The same name can occur more than once. It is one parameter.</li>
+<li>PostgreSQL's <code>$1</code>, <code>$2</code> also work. The numbers start at 1 and have no gaps.
+  The Java parameter takes the name of its column, <code>limit</code>, <code>offset</code>, or else
+  <code>param1</code>.</li>
+<li>One query uses either <code>:name</code> or <code>$1</code>, not both. A plain <code>?</code> is rejected.</li>
+<li>In an array slice such as <code>tags[1:n]</code>, the colon is part of the slice. For a
+  parameter in a subscript, write <code>tags[(:n::integer)]</code>.</li>
+</ul>
+<h3 id="parameter-order">Parameter order<a class="headerlink" href="#parameter-order" title="Permanent link">&para;</a></h3>
+<p>The Java parameters have the order in which their names first occur in the
+query. With <code>$1</code>, they have the order of the numbers.</p>
+<p><code>renameUser</code> above takes the name first, because <code>:name</code> comes before <code>:id</code>. If
+you write <code>SET name = $2 WHERE id = $1</code>, the ID comes first.</p>
+<h2 id="parameter-types">Parameter types<a class="headerlink" href="#parameter-types" title="Permanent link">&para;</a></h2>
+<p>A parameter gets its type from the place where you use it:</p>
+<table>
+<thead>
+<tr>
+<th>Place</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compared with a column: <code>=</code>, <code>&lt;&gt;</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>IS DISTINCT FROM</code>, <code>BETWEEN</code>, <code>IN (:a, :b)</code></td>
+<td>The type of the column</td>
+</tr>
+<tr>
+<td>Written to a column by <code>INSERT</code> or <code>UPDATE</code></td>
+<td>The type of the column</td>
+</tr>
+<tr>
+<td><code>column = ANY(:list)</code></td>
+<td>A <code>List</code> of the type of the column</td>
+</tr>
+<tr>
+<td><code>:value = ANY(array_column)</code>, <code>:value &lt;&gt; ALL(array_column)</code></td>
+<td>The type of the array's elements</td>
+</tr>
+<tr>
+<td>Compared with an array or <code>JSONB</code> column by <code>@&gt;</code>, <code>&lt;@</code>, <code>&amp;&amp;</code></td>
+<td>The type of the column</td>
+</tr>
+<tr>
+<td>Pattern of <code>LIKE</code>, <code>ILIKE</code>, <code>~</code>, <code>~*</code>, <code>!~</code>, or <code>!~*</code> on a text column</td>
+<td><code>String</code></td>
+</tr>
+<tr>
+<td>Right side of the <code>JSONB</code> operator <code>?</code></td>
+<td><code>String</code></td>
+</tr>
+<tr>
+<td>Right side of the <code>JSONB</code> operators <code>?&#124;</code> and <code>?&amp;</code></td>
+<td><code>List&lt;String&gt;</code></td>
+</tr>
+<tr>
+<td>Compared with a <code>-&gt;&gt;</code> or <code>#&gt;&gt;</code> JSON value</td>
+<td><code>String</code></td>
+</tr>
+<tr>
+<td>Added to, subtracted from, multiplied with, or divided by a numeric column, in a comparison such as <code>total * :factor &gt; 100</code>, or in <code>SET</code></td>
+<td>The type of the column</td>
+</tr>
+<tr>
+<td>Compared with an aggregate of a column in <code>HAVING</code></td>
+<td>The type of the aggregate</td>
+</tr>
+<tr>
+<td><code>LIMIT</code>, <code>OFFSET</code></td>
+<td><code>Integer</code></td>
+</tr>
+<tr>
+<td>Argument of a function such as <code>lower(:text)</code> or <code>pg_try_advisory_xact_lock(:key)</code></td>
+<td>The type of the argument</td>
+</tr>
+</tbody>
+</table>
+<p>Everywhere else, add a cast:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1">-- name: SearchUsers :many</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">users</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="k">ILIKE</span><span class="w"> </span><span class="s1">'%'</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">:</span><span class="n">term</span><span class="p">::</span><span class="nb">text</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s1">'%'</span><span class="p">;</span>
+</span></code></pre></div>
+<ul>
+<li>A cast wins over the place, so <code>LIMIT :size::bigint</code> gives a <code>Long</code>.</li>
+<li>One typed place is enough. Every other use of the same parameter gets that
+  type too, and sqlcj writes the cast there for you.</li>
+<li>Two places that give one parameter different types are an error. Write the same
+  cast at both places, or use two parameters.</li>
+<li>A text that you compare with a parameter must be a value of its type. In
+  <code>:status = '' OR status = :status</code>, the <code>''</code> is an error if <code>status</code> is an enum
+  or a number. Pass <code>null</code> and write <code>:status IS NULL</code> instead.</li>
+<li>A parameter without a type is an error. The message shows the cast to add, and
+  one run reports the missing casts of a query together.</li>
+<li><code>NOT LIKE</code> and <code>NOT ILIKE</code> need the cast, as in <code>name NOT LIKE :term::text</code>.</li>
+<li>Arithmetic with a column needs the cast in every other place, such as the list
+  of <code>SELECT</code>, <code>ORDER BY</code>, a function call, <code>BETWEEN</code>, and <code>IN</code>, as in
+  <code>ORDER BY total * :factor::numeric</code>.</li>
+<li>A comparison with a function call or a subquery needs a cast, as in
+  <code>lower(name) = :name::text</code>.</li>
+</ul>
+<p>For a list of values, use <code>= ANY</code>:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1">-- name: ListUsersByIds :many</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">users</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="k">WHERE</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">ANY</span><span class="p">(:</span><span class="n">ids</span><span class="p">);</span>
+</span></code></pre></div>
+<p>This gives <code>List&lt;UsersRow&gt; listUsersByIds(List&lt;@Nullable Long&gt; ids)</code>.
+For the opposite, write the cast: <code>id &lt;&gt; ALL(:ids::bigint[])</code>.</p>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><code>IN (:ids)</code> is a list with one value.</p>
+</div>
+<h2 id="parameter-nullness">Parameter nullness<a class="headerlink" href="#parameter-nullness" title="Permanent link">&para;</a></h2>
+<p>A parameter accepts <code>null</code> only where <code>null</code> has a meaning. That is so if at
+least one use of the parameter is:</p>
+<ul>
+<li>tested with <code>IS NULL</code> or <code>IS NOT NULL</code></li>
+<li>a side of <code>IS DISTINCT FROM</code> or <code>IS NOT DISTINCT FROM</code></li>
+<li>an argument of <code>COALESCE</code> or <code>NULLIF</code></li>
+<li>the whole value written to a nullable column by <code>INSERT ... VALUES</code>,
+  <code>UPDATE ... SET</code>, or <code>ON CONFLICT ... DO UPDATE SET</code></li>
+</ul>
+<p>Such a parameter has the annotation <code>@Nullable</code>. This query uses the first case
+to make a filter optional:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1">-- name: FilterUsers :many</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">users</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="k">WHERE</span><span class="w"> </span><span class="p">(:</span><span class="n">name</span><span class="p">::</span><span class="nb">text</span><span class="w"> </span><span class="k">IS</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">:</span><span class="n">name</span><span class="p">)</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
+</span></code></pre></div>
+<ul>
+<li>Every other parameter rejects <code>null</code> before the SQL runs. It throws a
+  <code>NullPointerException</code> with the message
+  <code>Parameter 'email' of query 'FindUserByEmail' in UserRepository must not be null</code>.</li>
+<li>A <code>NOT NULL</code> column with a default still needs a value if you list it in the
+  <code>INSERT</code>. Leave the column out to use the default.</li>
+<li>A value in the <code>SELECT</code> of an <code>INSERT ... SELECT</code> does not accept <code>null</code>.</li>
+<li>A list itself does not accept <code>null</code>, unless a case above applies. Its
+  elements can be <code>null</code>, because a PostgreSQL array can hold <code>NULL</code>.</li>
+</ul>
+<h2 id="one-record-for-all-parameters">One record for all parameters<a class="headerlink" href="#one-record-for-all-parameters" title="Permanent link">&para;</a></h2>
+<p>Add the option <code>params</code> to pass all parameters as one record:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="c1">-- name: CreateUser :one params</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">users</span><span class="w"> </span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">email</span><span class="p">)</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="k">VALUES</span><span class="w"> </span><span class="p">(:</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="p">:</span><span class="n">email</span><span class="p">)</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="n">RETURNING</span><span class="w"> </span><span class="o">*</span><span class="p">;</span>
+</span></code></pre></div>
+<p>The method takes a record, which is nested in the repository and has a builder:</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">UsersRow</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">userRepository</span><span class="p">.</span><span class="na">createUser</span><span class="p">(</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="n">UserRepository</span><span class="p">.</span><span class="na">CreateUserParams</span><span class="p">.</span><span class="na">builder</span><span class="p">()</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">        </span><span class="p">.</span><span class="na">name</span><span class="p">(</span><span class="s">"Ada Lovelace"</span><span class="p">)</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">        </span><span class="p">.</span><span class="na">email</span><span class="p">(</span><span class="s">"ada@example.com"</span><span class="p">)</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">        </span><span class="p">.</span><span class="na">build</span><span class="p">());</span>
+</span></code></pre></div>
+<ul>
+<li>The record has the same names, types, nullness, and order as the parameters
+  would have. You can also call its constructor.</li>
+<li>The constructor and <code>build()</code> reject a missing value with the message above.</li>
+<li><code>params</code> is an error on a <code>:batchexec</code> query, on a query without parameters,
+  and on a query with a parameter group.</li>
+</ul>
+<h2 id="parameter-groups">Parameter groups<a class="headerlink" href="#parameter-groups" title="Permanent link">&para;</a></h2>
+<p>A group puts some parameters into a record that several queries share. Write
+<code>:group.field</code>:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="c1">-- name: ListUsers :many</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="k">FROM</span><span class="w"> </span><span class="n">users</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">id</span>
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="k">LIMIT</span><span class="w"> </span><span class="p">:</span><span class="n">page</span><span class="p">.</span><span class="k">size</span>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="k">OFFSET</span><span class="w"> </span><span class="p">:</span><span class="n">page</span><span class="p">.</span><span class="k">offset</span><span class="p">;</span>
+</span></code></pre></div>
+<p>The record is named after the group:</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">List</span><span class="o">&lt;</span><span class="n">UsersRow</span><span class="o">&gt;</span><span class="w"> </span><span class="n">users</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">userRepository</span><span class="p">.</span><span class="na">listUsers</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">UserRepository</span><span class="p">.</span><span class="na">Page</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">));</span>
+</span></code></pre></div>
+<ul>
+<li>Every query of the entry that uses the group must use the same fields, with
+  the same types and nullness. The order can differ.</li>
+<li>A query can have several groups, and plain <code>:name</code> parameters beside them.</li>
+<li>The record has a builder too. A missing field throws a <code>NullPointerException</code>
+  with the message <code>Field 'size' of UserRepository.Page must not be null</code>.</li>
+<li>A group has one level: <code>:a.b.c</code> is an error.</li>
+<li>A group is an error in a <code>:batchexec</code> query.</li>
+</ul>
+<h2 id="batches">Batches<a class="headerlink" href="#batches" title="Permanent link">&para;</a></h2>
+<p>A <code>:batchexec</code> query runs once for each element of a list, as one JDBC batch:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1">-- name: InsertUsers :batchexec</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">users</span><span class="w"> </span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">email</span><span class="p">)</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="k">VALUES</span><span class="w"> </span><span class="p">(:</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="p">:</span><span class="n">email</span><span class="p">);</span>
+</span></code></pre></div>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kt">int</span><span class="o">[]</span><span class="w"> </span><span class="n">counts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">userRepository</span><span class="p">.</span><span class="na">insertUsers</span><span class="p">(</span><span class="n">List</span><span class="p">.</span><span class="na">of</span><span class="p">(</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="k">new</span><span class="w"> </span><span class="n">InsertUsersParams</span><span class="p">(</span><span class="s">"Alan Turing"</span><span class="p">,</span><span class="w"> </span><span class="s">"alan@example.com"</span><span class="p">),</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="k">new</span><span class="w"> </span><span class="n">InsertUsersParams</span><span class="p">(</span><span class="s">"Edsger Dijkstra"</span><span class="p">,</span><span class="w"> </span><span class="s">"edsger@example.com"</span><span class="p">)</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="p">));</span>
+</span></code></pre></div>
+<ul>
+<li>The result has one number for each element, in the order of the list. It is
+  the number the driver reports, which can be <code>Statement.SUCCESS_NO_INFO</code>.</li>
+<li>An empty list runs nothing and returns an empty array.</li>
+<li>A <code>null</code> list or element throws a <code>NullPointerException</code> before the SQL runs.</li>
+<li>Outside a transaction, the batch is a transaction of its own. If one element
+  fails, none is stored.</li>
+</ul>
+<h3 id="many-rows-in-one-statement">Many rows in one statement<a class="headerlink" href="#many-rows-in-one-statement" title="Permanent link">&para;</a></h3>
+<p>An <code>INSERT</code> over <code>unnest</code> writes many rows in one statement. It takes one list
+for each column:</p>
+<div class="language-sql highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1">-- name: ImportUsers :exec</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">users</span><span class="w"> </span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">email</span><span class="p">)</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="k">FROM</span><span class="w"> </span><span class="k">unnest</span><span class="p">(:</span><span class="k">names</span><span class="p">::</span><span class="nb">text</span><span class="p">[],</span><span class="w"> </span><span class="p">:</span><span class="n">emails</span><span class="p">::</span><span class="nb">text</span><span class="p">[])</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">t</span><span class="p">(</span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="n">email</span><span class="p">);</span>
+</span></code></pre></div>
+<p>This gives
+<code>int importUsers(List&lt;@Nullable String&gt; names, List&lt;@Nullable String&gt; emails)</code>.
+The first elements of the lists are one row, the second ones the next.</p>
+<ul>
+<li>The lists must have the same length. PostgreSQL fills a shorter one with
+  <code>NULL</code>.</li>
+<li>With <code>:many</code> and <code>RETURNING</code>, the query returns the new rows. A <code>:batchexec</code>
+  query cannot do that.</li>
+<li>The database, not sqlcj, rejects a <code>null</code> element for a <code>NOT NULL</code> column.</li>
+<li>A column that is itself an array does not work this way, because <code>unnest</code> also
+  expands the inner arrays.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../configuration/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Configuration">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Configuration
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../generated-code/" class="md-footer__link md-footer__link--next" aria-label="Next: Generated code">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Generated code
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <a class="wordmark" href="/">sqlcj</a>
+<nav class="site-links" aria-label="Project">
+  <a href="/docs/latest/">Docs</a>
+  <a href="/pg-parser/">Parser</a>
+  <a href="/#plugins">Plugins</a>
+  <a href="/blog/">Blog</a>
+  <a href="/changelog/">Changelog</a>
+  <a href="https://github.com/sqlcj/sqlcj">GitHub</a>
+</nav>
+<div class="end">
+  <nav class="site-links" aria-label="Legal and contact">
+    <a href="https://github.com/sqlcj/sqlcj/blob/master/LICENSE">License</a>
+    <a href="/privacy/">Privacy</a>
+    <a href="mailto:contact@sqlcj.org">Contact</a>
+  </nav>
+  <div class="md-copyright">© 2026–2027 <a href="https://github.com/sqlcj">sqlcj</a></div>
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["content.code.copy","navigation.footer","navigation.sections","navigation.top","search.highlight"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"alias":true,"default":"latest","provider":"mike"}}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+        <script src="../../assets/javascripts/search.js"></script>
+      
+        <script src="../../assets/javascripts/copy.js"></script>
+      
+        <script src="../../assets/javascripts/site.js"></script>
+      
+    
+  </body>
+</html>

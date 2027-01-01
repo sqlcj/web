@@ -1,10 +1,18 @@
 [
   {
-    "version": "0.2",
-    "title": "v0.2.0",
+    "version": "0.3",
+    "title": "v0.3.0",
     "aliases": [
       "latest"
     ],
+    "properties": {
+      "tag": "v0.3.0"
+    }
+  },
+  {
+    "version": "0.2",
+    "title": "v0.2.0",
+    "aliases": [],
     "properties": {
       "tag": "v0.2.0"
     }

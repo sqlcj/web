@@ -1,0 +1,838 @@
+/* The documentation's theme. It joins Zensical's custom properties and classes to
+   the values in tokens.css and names no color of its own. */
+:root,
+[data-md-color-scheme="default"],
+[data-md-color-scheme="slate"] {
+  --md-text-font: var(--font);
+  --md-code-font: var(--mono);
+  --md-default-bg-color: var(--ground);
+  --md-default-bg-color--light: var(--ground);
+  --md-default-fg-color: var(--ink);
+  --md-default-fg-color--light: var(--ink-2);
+  --md-default-fg-color--lighter: var(--edge);
+  --md-default-fg-color--lightest: var(--line);
+  --md-primary-fg-color: var(--bar);
+  --md-primary-fg-color--dark: var(--bar);
+  --md-primary-bg-color: var(--ink);
+  --md-primary-bg-color--light: var(--ink-2);
+  --md-accent-fg-color: var(--link);
+  --md-accent-fg-color--transparent: var(--raised);
+  --md-accent-bg-color: var(--ground);
+  --md-typeset-color: var(--ink);
+  --md-typeset-a-color: var(--link);
+  --md-typeset-mark-color: var(--raised);
+  --md-typeset-table-color: var(--line);
+  --md-typeset-table-color--light: var(--surface);
+  --md-warning-fg-color: var(--ink);
+  --md-warning-bg-color: var(--warn-bg);
+  --md-footer-bg-color: var(--ground);
+  --md-footer-bg-color--dark: var(--ground);
+  --md-footer-fg-color: var(--ink);
+  --md-footer-fg-color--light: var(--ink-2);
+  --md-footer-fg-color--lighter: var(--ink-2);
+  --md-code-bg-color: var(--surface);
+  --md-code-fg-color: var(--code-name);
+  --md-code-hl-color: var(--link);
+  --md-code-hl-color--light: var(--raised);
+  --md-code-hl-keyword-color: var(--code-keyword);
+  --md-code-hl-string-color: var(--code-string);
+  --md-code-hl-number-color: var(--code-string);
+  --md-code-hl-constant-color: var(--code-keyword);
+  --md-code-hl-function-color: var(--code-type);
+  --md-code-hl-name-color: var(--code-name);
+  --md-code-hl-special-color: var(--code-string);
+  --md-code-hl-variable-color: var(--code-name);
+  --md-code-hl-operator-color: var(--code-punct);
+  --md-code-hl-punctuation-color: var(--code-punct);
+  --md-code-hl-comment-color: var(--code-comment);
+  --md-code-hl-generic-color: var(--code-comment);
+}
+
+html {
+  /* A page without a scrollbar keeps its room, so that nothing moves between pages. */
+  scrollbar-gutter: stable;
+}
+
+/* Header. The wordmark stands in it at every width. */
+.md-header {
+  background-color: var(--bar);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: 0 1px 0 var(--line);
+}
+
+.md-header__button.md-logo {
+  display: block;
+  margin: 0.2rem 0.3rem 0.2rem var(--header-inset);
+  padding: 0.3rem 0;
+}
+
+/* The wordmark comes first, as on the landing page, then the version, and the button of
+   the drawer after them. */
+.md-header__button.md-logo,
+.md-header__title {
+  order: -1;
+}
+
+.wordmark {
+  display: block;
+  font-size: var(--doc-wordmark);
+  font-weight: var(--head-weight);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--logo);
+}
+
+.md-header__title {
+  margin-left: 0;
+}
+
+/* The wordmark already says the site's name. Only the name is hidden, because the
+   version menu stands beside it. */
+.md-header__topic:first-child > .md-ellipsis {
+  display: none;
+}
+
+/* After scrolling, Zensical puts the page's title in the place of the version
+   menu. The menu stays instead. */
+.md-header__title--active .md-header__topic:first-child {
+  z-index: 0;
+  pointer-events: auto;
+  opacity: 1;
+  transform: none;
+}
+
+.md-header__title .md-header__topic + .md-header__topic {
+  display: none;
+}
+
+[dir] .md-version__current {
+  top: -0.05rem;
+  margin: 0 0 0 0.4rem;
+  padding: 0.05rem 0.4rem;
+  border: 1px solid var(--edge);
+  border-radius: var(--r-control);
+  font-size: var(--doc-small);
+  color: var(--ink-2);
+}
+
+.md-version__alias {
+  opacity: 1;
+}
+
+/* The button names the version alone. The list says which one is the latest. */
+.md-version__current .md-version__alias {
+  display: none;
+}
+
+/* The list opens below the button, as a menu does. */
+.md-version {
+  position: relative;
+}
+
+[dir] .md-version__list {
+  top: 1.95rem;
+  left: 0.4rem;
+  min-width: 6.5rem;
+  margin: 0;
+  border: 1px solid var(--edge);
+  border-radius: var(--r-control);
+  background-color: var(--raised);
+  font-weight: 400;
+}
+
+/* It opens on a click, as the menu of the plugins does, and not under the pointer.
+   site.js sets the attribute. */
+[dir] .md-version:is(:hover, :focus-within) .md-version__list,
+[dir] .md-version__list {
+  visibility: hidden;
+  max-height: 0;
+  opacity: 0;
+  transition: none;
+  animation: none;
+}
+
+[dir] .md-version .md-version__current[aria-expanded="true"] + .md-version__list {
+  visibility: visible;
+  max-height: 10rem;
+  opacity: 1;
+}
+
+.md-version__item {
+  line-height: 1.5rem;
+}
+
+.md-search__button {
+  border: 1px solid var(--edge);
+  border-radius: var(--r-control);
+  background-color: var(--surface);
+  color: var(--ink-2);
+}
+
+.md-search__button:is(:focus, :hover) {
+  background-color: var(--raised);
+  color: var(--ink);
+}
+
+.md-header__source {
+  width: auto;
+  max-width: none;
+}
+
+/* The switch of the mode stands last at every width, and looks as on the landing
+   page. Neither it nor the wordmark moves between the two: that page has a wider
+   gutter, which the header adds in a window that is too narrow to center it. */
+:root {
+  --header-inset: max(
+    0px,
+    var(--gutter) - 0.4rem - max(0px, (100vw - 61rem) / 2)
+  );
+}
+
+.md-header__option {
+  order: 1;
+  margin-right: var(--header-inset);
+  margin-left: 0.7rem;
+}
+
+.md-header__option > .md-header__button:not([hidden]) {
+  width: 1.7rem;
+  height: 1.7rem;
+  margin: 0;
+  padding: calc((1.7rem - 2px - 0.9rem) / 2);
+  border: 1px solid var(--edge);
+  border-radius: var(--r-control);
+}
+
+.md-header__option > .md-header__button:hover {
+  background-color: var(--raised);
+  opacity: 1;
+}
+
+/* The padding centers the icon. Zensical sets the button's display on a click, so a
+   grid or a flex box would not last. */
+.md-header__option > .md-header__button svg {
+  display: block;
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+/* The search stands on the left, so that the links and the switch are at the same
+   places as on the landing page. */
+@media screen and (min-width: 60em) {
+  .md-header__title {
+    flex: none;
+    width: 5.5rem;
+  }
+
+  [dir] .md-header__source {
+    flex: none;
+    width: auto;
+    margin-left: auto;
+  }
+}
+
+/* Beside the navigation, the search starts where the text starts. */
+@media screen and (min-width: 76.25em) {
+  .md-header__title {
+    width: calc(9.1rem - var(--header-inset));
+  }
+}
+
+.star {
+  width: 0.8em;
+  height: 0.8em;
+  margin: 0 0.2em 0 0.4em;
+  vertical-align: -0.05em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+/* A block of its own, so the underline of the link ends before it. */
+.stars {
+  display: inline-block;
+  font-size: 0.88em;
+  color: var(--ink-2);
+}
+
+.star:has(+ .stars:empty) {
+  display: none;
+}
+
+.site-links {
+  display: flex;
+  gap: var(--doc-links-gap);
+  font-size: var(--doc-bar);
+  white-space: nowrap;
+}
+
+.site-links a:hover {
+  text-decoration: underline;
+}
+
+/* The menu of the plugins, as the documentation's version menu looks. site.js closes
+   it. */
+.menu {
+  position: relative;
+}
+
+.menu summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.menu summary:hover {
+  text-decoration: underline;
+}
+
+/* The arrow has no empty edge, so the space after it is as wide as between the links. */
+.menu svg {
+  width: 0.48em;
+  height: 0.28em;
+  margin-left: 0.4em;
+  vertical-align: 0.18em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.menu[open] svg {
+  transform: rotate(180deg);
+}
+
+.menu ul {
+  position: absolute;
+  top: calc(100% + 0.65rem);
+  left: -0.7rem;
+  z-index: 3;
+  margin: 0;
+  padding: 0.3rem 0;
+  border: 1px solid var(--edge);
+  border-radius: var(--r-control);
+  background-color: var(--raised);
+  list-style: none;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.menu li a {
+  display: block;
+  padding: 0.25rem 0.7rem;
+}
+
+/* The same links in the drawer, where the header has no room for them */
+.md-nav__source .site-links {
+  flex-wrap: wrap;
+  row-gap: 0.4rem;
+  padding: 0.4rem 0.6rem;
+}
+
+/* Text */
+.md-typeset {
+  font-size: var(--doc-text);
+  line-height: var(--doc-leading);
+}
+
+.md-typeset :is(h1, h2, h3) {
+  font-weight: var(--head-weight);
+  line-height: var(--doc-head-leading);
+  letter-spacing: var(--head-track);
+  color: var(--ink);
+}
+
+.md-typeset h1 {
+  margin: 0 0 var(--doc-h1-after);
+  font-size: var(--doc-h1);
+}
+
+.md-typeset h2 {
+  margin: var(--doc-h2-before) 0 var(--doc-h2-after);
+  font-size: var(--doc-h2);
+}
+
+.md-typeset h3 {
+  margin-top: var(--doc-h3-before);
+  font-size: var(--doc-h3);
+  letter-spacing: 0;
+}
+
+/* The first paragraph says what the page is for. */
+.md-typeset h1 + p {
+  margin-top: 0;
+  font-size: var(--doc-lead);
+  line-height: var(--doc-lead-leading);
+  color: var(--ink-2);
+}
+
+.md-typeset a:not(.headerlink) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.md-typeset a:not(.headerlink):hover {
+  text-decoration-thickness: 2px;
+}
+
+/* An ordered list is a series of steps, so each number stands in a mark. The
+   built-in counter keeps a list's own first number. A list inside a step keeps
+   its plain letters or numbers. */
+[dir] .md-typeset ol:not(li > ol) {
+  margin-left: 0;
+  list-style: none;
+}
+
+[dir] .md-typeset ol:not(li > ol) > li {
+  position: relative;
+  margin-left: 0;
+  padding-left: calc(var(--doc-step) + 0.6rem);
+}
+
+.md-typeset ol:not(li > ol) > li + li {
+  margin-top: 0.8rem;
+}
+
+.md-typeset ol:not(li > ol) > li::before {
+  position: absolute;
+  top: -0.05rem;
+  left: 0;
+  width: var(--doc-step);
+  border-radius: 50%;
+  background-color: var(--raised);
+  font-size: var(--doc-small);
+  font-weight: var(--head-weight);
+  line-height: var(--doc-step);
+  text-align: center;
+  color: var(--ink);
+  content: counter(list-item);
+}
+
+.md-typeset table:not([class]) {
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+  font-size: var(--doc-table);
+}
+
+/* A name in code stays whole. */
+.md-typeset td code {
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
+.md-typeset table:not([class]) th {
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+/* Code */
+.md-typeset pre > code {
+  padding: var(--doc-code-inside);
+  border-radius: var(--r-panel);
+  font-size: var(--doc-code);
+  line-height: var(--doc-leading);
+}
+
+.md-typeset :not(pre) > code {
+  padding: 0.08em 0.32em;
+  border-radius: var(--r-mark);
+  background-color: var(--raised);
+  font-size: var(--doc-inline-code);
+  color: var(--code-keyword);
+}
+
+.md-typeset a > code {
+  color: inherit;
+}
+
+/* A long message or command breaks instead of scrolling. In a narrow window it does not, because
+   a tree of directories would lose its shape. */
+@media screen and (min-width: 45em) {
+  :is(.language-text, .language-bash, .language-properties) pre > code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Keywords are bold, so that color is not the only difference. */
+.highlight :is(.k, .kd, .kn, .kt, .nt) {
+  font-weight: 600;
+}
+
+/* Pygments takes the second name in `:page.size` and `:page.offset` for a keyword.
+   Here it follows a colon, a name, and a dot without a space, which has an element
+   of its own. */
+.language-sql .p + .n + .p + .k {
+  font-weight: inherit;
+  color: var(--md-code-hl-name-color);
+}
+
+/* Every code line starts with an empty link, which the Tab key would stop at with
+   nothing to see. Hidden this way it stays a target for a line's address. */
+.highlight a[id^="__codelineno"] {
+  visibility: hidden;
+}
+
+.md-code__nav {
+  background-color: var(--surface);
+}
+
+.md-code__button {
+  height: 1rem;
+  color: var(--ink-2);
+}
+
+/* copy.js sets the class after a copy. */
+.md-typeset .md-code__button.copied {
+  color: var(--tip);
+}
+
+.md-code__button.copied::after {
+  -webkit-mask-image: var(--icon-check);
+  mask-image: var(--icon-check);
+}
+
+.md-code__button.copied::before {
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  padding: 0 0.3rem;
+  background-color: var(--surface);
+  font: 600 var(--doc-small)/1.5 var(--font), sans-serif;
+  transform: translateY(-50%);
+  content: "Copied";
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .md-code__button.copied::before {
+    animation: copied 0.18s ease-out;
+  }
+}
+
+@keyframes copied {
+  from {
+    opacity: 0;
+    transform: translate(0.4rem, -50%);
+  }
+}
+
+/* Zensical's own message is large and far from the button, so it is left to screen
+   readers. */
+.md-dialog {
+  width: 1px;
+  min-width: 0;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.md-code__button:active,
+.md-header__option > .md-header__button:active {
+  transform: translateY(1px);
+}
+
+/* Callouts: a fill, an icon, and the word in the title. The attribute gives the rule
+   the weight of Zensical's own rule for each kind, which sets another fill. */
+.md-typeset .admonition[class] {
+  --tone: var(--note);
+  --fill: var(--note-bg);
+  margin: var(--doc-callout-around) 0;
+  padding: var(--doc-callout-inside);
+  border: 0;
+  border-radius: var(--r-panel);
+  background-color: var(--fill);
+  box-shadow: none;
+  font-size: var(--doc-callout);
+}
+
+.md-typeset .admonition.tip {
+  --tone: var(--tip);
+  --fill: var(--tip-bg);
+}
+
+.md-typeset .admonition.warning {
+  --tone: var(--warn);
+  --fill: var(--warn-bg);
+}
+
+.md-typeset .admonition > :not(.highlight) {
+  margin-left: 1.35rem;
+}
+
+.md-typeset .admonition > .admonition-title {
+  position: relative;
+  margin: 0 0 0.1rem;
+  padding: 0 0 0 1.35rem;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  color: var(--tone);
+}
+
+.md-typeset .admonition > .admonition-title::before {
+  top: 0.12rem;
+  left: 0;
+  width: 0.95rem;
+  height: 0.95rem;
+  background-color: var(--tone);
+}
+
+.md-typeset .admonition > .admonition-title + p {
+  margin-top: 0;
+}
+
+/* The callout's own padding is the space below its last part. The attribute gives
+   this more weight than Zensical's rule, which adds a margin. */
+.md-typeset .admonition[class] > :last-child,
+.md-typeset .admonition[class] > .highlight:last-child > pre {
+  margin-bottom: 0;
+}
+
+/* The fill of inline code would hide the callout's own. */
+.md-typeset .admonition :not(pre) > code {
+  padding: 0;
+  background: none;
+}
+
+/* Navigation. The current page has weight and a fill. */
+.md-nav {
+  font-size: var(--doc-nav);
+}
+
+.md-nav__link {
+  color: var(--ink-2);
+}
+
+.md-nav__link:hover {
+  color: var(--ink);
+}
+
+.md-nav__link--active:not([for]) {
+  font-weight: 600;
+  color: var(--ink) !important;
+}
+
+.md-nav--secondary .md-nav__title {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--primary .md-nav__item--section {
+    margin: 0 0 var(--doc-part-after);
+  }
+
+  .md-sidebar--primary .md-nav__item--section > .md-nav__link {
+    font-size: var(--doc-part);
+    font-weight: var(--head-weight);
+    color: var(--ink) !important;
+  }
+
+  .md-sidebar--primary .md-nav__item--section .md-nav__link {
+    margin: 0.05rem 0;
+    padding: 0.18rem 0.55rem;
+    border-radius: var(--r-control);
+  }
+
+  .md-sidebar--primary .md-nav__item--section .md-nav__link--active:not([for]) {
+    background-color: var(--raised);
+  }
+}
+
+/* The drawer's own title repeats the site name beside the wordmark. */
+.md-sidebar--primary .md-nav--primary > .md-nav__title[for="__drawer"] {
+  font-size: 0;
+}
+
+/* "Back to top" stands below the page's contents, where it covers no text, and ends
+   where the switch ends. A narrow window keeps it in the center, because the button for
+   the page's contents is on the right there. */
+@media screen and (min-width: 60em) {
+  [dir="ltr"] .md-top {
+    right: calc(max(0px, (100vw - 61rem) / 2) + 0.4rem + var(--header-inset));
+    left: auto;
+    margin: 0;
+    translate: 50%; /* Takes back the shift with which Zensical centers it. */
+  }
+}
+
+/* Footer: the previous and next page, then a band with the site's links. */
+.md-footer {
+  border-top: 1px solid var(--line);
+}
+
+.md-footer__link {
+  align-items: center;
+  margin: 0.5rem 0;
+}
+
+.md-footer__title {
+  max-width: none;
+  margin: 0;
+  padding: 0 0.3rem;
+  font-size: var(--doc-nav);
+  line-height: 1.35;
+}
+
+.md-footer__direction {
+  font-size: 0.62rem;
+  color: var(--ink-2);
+  opacity: 1;
+}
+
+.md-footer__button {
+  margin: 0;
+  padding: 0.2rem;
+}
+
+.md-footer__button svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.md-footer__link:is(:focus, :hover) {
+  opacity: 1;
+}
+
+.md-footer__link:hover .md-ellipsis {
+  text-decoration: underline;
+}
+
+.md-footer-meta {
+  border-top: 1px solid var(--line);
+  background-color: var(--ground);
+}
+
+/* The same band as the landing page's .foot, so change both together. */
+.md-footer-meta__inner {
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.6rem 2rem;
+  max-width: var(--page);
+  padding: 1.6rem var(--gutter);
+  font-size: var(--text);
+  font-feature-settings: normal;
+  letter-spacing: normal;
+  line-height: 1.6;
+}
+
+html .md-footer-meta.md-typeset a.wordmark {
+  line-height: inherit;
+  color: var(--logo);
+}
+
+.md-footer-meta .site-links a {
+  padding: 0.2rem 0;
+}
+
+.md-footer-meta .site-links {
+  flex-wrap: wrap;
+  gap: 0.2rem var(--doc-links-gap);
+}
+
+.md-footer-meta .end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem var(--doc-links-gap);
+  margin-left: auto;
+}
+
+html .md-footer-meta.md-typeset a {
+  text-decoration: none;
+  color: var(--ink);
+}
+
+html .md-footer-meta.md-typeset a:not(.wordmark):hover {
+  text-decoration: underline;
+}
+
+.md-copyright {
+  width: auto;
+  margin: 0;
+  padding: 0;
+  font-size: 0.75rem;
+  color: var(--ink-2);
+}
+
+@media screen and (max-width: 47.9em) {
+  .md-footer-meta .end {
+    margin-left: 0;
+  }
+}
+
+html .md-footer-meta.md-typeset .md-copyright a {
+  color: inherit;
+}
+
+/* Focus */
+body :is(a, button, input, label, code, [tabindex], .md-typeset__scrollwrap):focus-visible,
+.md-header__option:has(:focus-visible) > .md-header__button {
+  outline: 2px solid var(--focus) !important;
+  outline-offset: 2px !important;
+}
+
+/* See search.js. */
+body .md-search__button.no-ring:focus-visible {
+  outline: none !important;
+}
+
+/* A ring outside these would be cut off. A table that is wider than the page scrolls
+   in a box, which the Tab key stops at. */
+.md-typeset pre > code:focus-visible,
+body .md-typeset__scrollwrap:focus-visible,
+body .md-nav__link:focus-visible,
+body .md-version__link:focus-visible {
+  outline-offset: -2px !important;
+}
+
+/* The skip link is filled with the text color and lies over the banner, so its
+   ring is inside it, in the page's color. */
+body .md-skip:focus-visible {
+  outline-color: var(--ground) !important;
+  outline-offset: -4px !important;
+}
+
+/* In a narrow window the navigation and the page's contents are closed panels,
+   whose links the Tab key still reaches. They open while such a link has focus,
+   so that its ring is seen. */
+@media screen and (max-width: 76.234375em) {
+  .md-sidebar--primary:has(:focus-visible) {
+    box-shadow: var(--md-shadow-z3);
+    transform: translateX(12.1rem);
+  }
+}
+
+@media screen and (max-width: 59.984375em) {
+  .md-sidebar--secondary .md-sidebar__inner:has(:focus-visible) {
+    pointer-events: auto;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media screen and (max-width: 44.984375em) {
+  /* A code block goes from edge to edge, and the copy button would cover it. */
+  .md-typeset > .highlight > pre > code {
+    border-radius: 0;
+  }
+
+  .md-code__nav {
+    display: none;
+  }
+
+  /* The hidden link after a long title would take a line of its own. */
+  .md-typeset h1 .headerlink {
+    display: none;
+  }
+}
