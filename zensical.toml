@@ -8,7 +8,7 @@ repo_url = "https://github.com/sqlcj/sqlcj"
 docs_dir = "sqlcj/docs"
 site_dir = "site"
 strict = true
-copyright = '© 2026 <a href="https://github.com/sqlcj">sqlcj</a>'
+copyright = '© 2026–2027 <a href="https://github.com/sqlcj">sqlcj</a>'
 extra_css = ["assets/stylesheets/tokens.css", "assets/stylesheets/sqlcj.css"]
 extra_javascript = [
   "assets/javascripts/search.js",
