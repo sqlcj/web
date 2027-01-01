@@ -817,6 +817,9 @@ kbd {
   .install:has(#t-maven:checked) .panel:not(#p-maven),
   .install:has(#t-gradle:checked) .panel:not(#p-gradle),
   .install:has(#t-spring:checked) .panel:not(#p-spring),
+  .install:has(#t-quarkus:checked) .panel:not(#p-quarkus),
+  .install:has(#t-micronaut:checked) .panel:not(#p-micronaut),
+  .install:has(#t-jakarta:checked) .panel:not(#p-jakarta),
   .install:has(#t-java:checked) .panel:not(#p-java) {
     display: none;
   }
