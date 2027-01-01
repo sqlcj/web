@@ -187,6 +187,12 @@
           <label for="t-gradle">Gradle</label>
           <input type="radio" name="tool" id="t-spring">
           <label for="t-spring">Spring Boot</label>
+          <input type="radio" name="tool" id="t-quarkus">
+          <label for="t-quarkus">Quarkus</label>
+          <input type="radio" name="tool" id="t-micronaut">
+          <label for="t-micronaut">Micronaut</label>
+          <input type="radio" name="tool" id="t-jakarta">
+          <label for="t-jakarta">Jakarta EE</label>
           <input type="radio" name="tool" id="t-java">
           <label for="t-java">Plain Java</label>
         </div>
@@ -197,7 +203,7 @@
             <pre class="language-xml highlight" tabindex="0" role="region" aria-label="The dependencies for Maven"><code><span class="nt">&lt;dependency&gt;</span>
     <span class="nt">&lt;groupId&gt;</span>org.sqlcj<span class="nt">&lt;/groupId&gt;</span>
     <span class="nt">&lt;artifactId&gt;</span>sqlcj-runtime<span class="nt">&lt;/artifactId&gt;</span>
-    <span class="nt">&lt;version&gt;</span>0.2.0<span class="nt">&lt;/version&gt;</span>
+    <span class="nt">&lt;version&gt;</span>0.3.0<span class="nt">&lt;/version&gt;</span>
 <span class="nt">&lt;/dependency&gt;</span>
 <span class="nt">&lt;dependency&gt;</span>
     <span class="nt">&lt;groupId&gt;</span>org.postgresql<span class="nt">&lt;/groupId&gt;</span>
@@ -210,7 +216,7 @@
             <pre class="language-xml highlight" tabindex="0" role="region" aria-label="The plugin for Maven"><code><span class="nt">&lt;plugin&gt;</span>
     <span class="nt">&lt;groupId&gt;</span>org.sqlcj<span class="nt">&lt;/groupId&gt;</span>
     <span class="nt">&lt;artifactId&gt;</span>sqlcj-maven-plugin<span class="nt">&lt;/artifactId&gt;</span>
-    <span class="nt">&lt;version&gt;</span>0.2.0<span class="nt">&lt;/version&gt;</span>
+    <span class="nt">&lt;version&gt;</span>0.3.0<span class="nt">&lt;/version&gt;</span>
     <span class="nt">&lt;executions&gt;</span>
         <span class="nt">&lt;execution&gt;</span>
             <span class="nt">&lt;goals&gt;</span>
@@ -227,15 +233,16 @@
             <p>Add the plugin from the <a href="https://plugins.gradle.org/plugin/org.sqlcj">Gradle Plugin Portal</a> to <code>build.gradle.kts</code>:</p>
             <pre class="language-kotlin highlight" tabindex="0" role="region" aria-label="The plugin for Gradle"><code><span class="n">plugins</span> <span class="p">{</span>
     <span class="n">application</span>
-    <span class="n">id</span><span class="p">(</span><span class="s">"org.sqlcj"</span><span class="p">)</span> <span class="n">version</span> <span class="s">"0.2.0"</span>
+    <span class="n">id</span><span class="p">(</span><span class="s">"org.sqlcj"</span><span class="p">)</span> <span class="n">version</span> <span class="s">"0.3.0"</span>
 <span class="p">}</span></code></pre>
           </div>
           <div>
             <p>Add the sqlcj runtime and the PostgreSQL driver:</p>
             <pre class="language-kotlin highlight" tabindex="0" role="region" aria-label="The dependencies for Gradle"><code><span class="n">dependencies</span> <span class="p">{</span>
-    <span class="n">implementation</span><span class="p">(</span><span class="s">"org.sqlcj:sqlcj-runtime:0.2.0"</span><span class="p">)</span>
+    <span class="n">implementation</span><span class="p">(</span><span class="s">"org.sqlcj:sqlcj-runtime:0.3.0"</span><span class="p">)</span>
     <span class="n">implementation</span><span class="p">(</span><span class="s">"org.postgresql:postgresql:42.7.15"</span><span class="p">)</span>
 <span class="p">}</span></code></pre>
+            <p>A <code>build.gradle</code> in Groovy works too. <a href="/docs/latest/installation/#gradle">Installation</a> shows both.</p>
           </div>
         </div>
         <div class="panel" id="p-spring">
@@ -245,7 +252,7 @@
             <pre class="language-xml highlight" tabindex="0" role="region" aria-label="The versions of sqlcj for Spring Boot"><code><span class="nt">&lt;dependency&gt;</span>
     <span class="nt">&lt;groupId&gt;</span>org.sqlcj<span class="nt">&lt;/groupId&gt;</span>
     <span class="nt">&lt;artifactId&gt;</span>sqlcj-bom<span class="nt">&lt;/artifactId&gt;</span>
-    <span class="nt">&lt;version&gt;</span>0.2.0<span class="nt">&lt;/version&gt;</span>
+    <span class="nt">&lt;version&gt;</span>0.3.0<span class="nt">&lt;/version&gt;</span>
     <span class="nt">&lt;type&gt;</span>pom<span class="nt">&lt;/type&gt;</span>
     <span class="nt">&lt;scope&gt;</span>import<span class="nt">&lt;/scope&gt;</span>
 <span class="nt">&lt;/dependency&gt;</span></code></pre>
@@ -259,11 +266,94 @@
             <p>You still need the PostgreSQL driver and the build plugin.</p>
           </div>
         </div>
+        <div class="panel" id="p-quarkus">
+          <h3>Quarkus</h3>
+          <div>
+            <p>You need Quarkus 3.7 or later. Add <code>sqlcj-cdi</code> in place of <code>sqlcj-runtime</code>, and the extension in place of the PostgreSQL driver:</p>
+            <pre class="language-xml highlight" tabindex="0" role="region" aria-label="The dependencies for Quarkus"><code><span class="nt">&lt;dependency&gt;</span>
+    <span class="nt">&lt;groupId&gt;</span>org.sqlcj<span class="nt">&lt;/groupId&gt;</span>
+    <span class="nt">&lt;artifactId&gt;</span>sqlcj-cdi<span class="nt">&lt;/artifactId&gt;</span>
+    <span class="nt">&lt;version&gt;</span>0.3.0<span class="nt">&lt;/version&gt;</span>
+<span class="nt">&lt;/dependency&gt;</span>
+<span class="nt">&lt;dependency&gt;</span>
+    <span class="nt">&lt;groupId&gt;</span>io.quarkus<span class="nt">&lt;/groupId&gt;</span>
+    <span class="nt">&lt;artifactId&gt;</span>quarkus-jdbc-postgresql<span class="nt">&lt;/artifactId&gt;</span>
+<span class="nt">&lt;/dependency&gt;</span></code></pre>
+          </div>
+          <div>
+            <p>Then inject a repository. There is nothing to declare:</p>
+            <pre class="language-java highlight" tabindex="0" role="region" aria-label="A repository in Quarkus"><code><span class="nd">@ApplicationScoped</span>
+<span class="k">public</span> <span class="k">class</span> <span class="n">UserService</span> <span class="p">{</span>
+    <span class="k">private</span> <span class="k">final</span> <span class="n">UserRepository</span> <span class="n">userRepository</span><span class="p">;</span>
+
+    <span class="k">public</span> <span class="n">UserService</span><span class="p">(</span><span class="n">UserRepository</span> <span class="n">userRepository</span><span class="p">)</span> <span class="p">{</span>
+        <span class="k">this</span><span class="p">.</span><span class="n">userRepository</span> <span class="o">=</span> <span class="n">userRepository</span><span class="p">;</span>
+    <span class="p">}</span>
+<span class="p">}</span></code></pre>
+            <p>You still need the build plugin. The <a href="/docs/latest/guides/quarkus/">Quarkus guide</a> shows the database and transactions.</p>
+          </div>
+        </div>
+        <div class="panel" id="p-micronaut">
+          <h3>Micronaut</h3>
+          <div>
+            <p>You need Micronaut 4.0 or later. Add <code>sqlcj-micronaut</code> in place of <code>sqlcj-runtime</code>, a connection pool, and the transactions:</p>
+            <pre class="language-xml highlight" tabindex="0" role="region" aria-label="The dependencies for Micronaut"><code><span class="nt">&lt;dependency&gt;</span>
+    <span class="nt">&lt;groupId&gt;</span>org.sqlcj<span class="nt">&lt;/groupId&gt;</span>
+    <span class="nt">&lt;artifactId&gt;</span>sqlcj-micronaut<span class="nt">&lt;/artifactId&gt;</span>
+    <span class="nt">&lt;version&gt;</span>0.3.0<span class="nt">&lt;/version&gt;</span>
+<span class="nt">&lt;/dependency&gt;</span>
+<span class="nt">&lt;dependency&gt;</span>
+    <span class="nt">&lt;groupId&gt;</span>io.micronaut.sql<span class="nt">&lt;/groupId&gt;</span>
+    <span class="nt">&lt;artifactId&gt;</span>micronaut-jdbc-hikari<span class="nt">&lt;/artifactId&gt;</span>
+<span class="nt">&lt;/dependency&gt;</span>
+<span class="nt">&lt;dependency&gt;</span>
+    <span class="nt">&lt;groupId&gt;</span>io.micronaut.data<span class="nt">&lt;/groupId&gt;</span>
+    <span class="nt">&lt;artifactId&gt;</span>micronaut-data-tx-jdbc<span class="nt">&lt;/artifactId&gt;</span>
+<span class="nt">&lt;/dependency&gt;</span></code></pre>
+          </div>
+          <div>
+            <p>With the parent <code>micronaut-parent</code>, add both annotation processors to the <code>maven-compiler-plugin</code>:</p>
+            <pre class="language-xml highlight" tabindex="0" role="region" aria-label="The annotation processors for Micronaut"><code><span class="nt">&lt;annotationProcessorPaths</span> <span class="na">combine.children</span><span class="o">=</span><span class="s">"append"</span><span class="nt">&gt;</span>
+    <span class="nt">&lt;path&gt;</span>
+        <span class="nt">&lt;groupId&gt;</span>org.sqlcj<span class="nt">&lt;/groupId&gt;</span>
+        <span class="nt">&lt;artifactId&gt;</span>sqlcj-micronaut<span class="nt">&lt;/artifactId&gt;</span>
+        <span class="nt">&lt;version&gt;</span>0.3.0<span class="nt">&lt;/version&gt;</span>
+    <span class="nt">&lt;/path&gt;</span>
+    <span class="nt">&lt;path&gt;</span>
+        <span class="nt">&lt;groupId&gt;</span>io.micronaut.data<span class="nt">&lt;/groupId&gt;</span>
+        <span class="nt">&lt;artifactId&gt;</span>micronaut-data-processor<span class="nt">&lt;/artifactId&gt;</span>
+        <span class="nt">&lt;version&gt;</span>${micronaut.data.version}<span class="nt">&lt;/version&gt;</span>
+    <span class="nt">&lt;/path&gt;</span>
+<span class="nt">&lt;/annotationProcessorPaths&gt;</span></code></pre>
+            <p>You still need the PostgreSQL driver and the build plugin. The <a href="/docs/latest/guides/micronaut/">Micronaut guide</a> shows Gradle, the database, and how to inject a repository.</p>
+          </div>
+        </div>
+        <div class="panel" id="p-jakarta">
+          <h3>Jakarta EE</h3>
+          <div>
+            <p>You need Jakarta EE 10 or later, on WildFly or Open Liberty. Add <code>sqlcj-cdi</code> in place of <code>sqlcj-runtime</code>. The server brings the PostgreSQL driver:</p>
+            <pre class="language-xml highlight" tabindex="0" role="region" aria-label="The dependency for Jakarta EE"><code><span class="nt">&lt;dependency&gt;</span>
+    <span class="nt">&lt;groupId&gt;</span>org.sqlcj<span class="nt">&lt;/groupId&gt;</span>
+    <span class="nt">&lt;artifactId&gt;</span>sqlcj-cdi<span class="nt">&lt;/artifactId&gt;</span>
+    <span class="nt">&lt;version&gt;</span>0.3.0<span class="nt">&lt;/version&gt;</span>
+<span class="nt">&lt;/dependency&gt;</span></code></pre>
+          </div>
+          <div>
+            <p>Declare the data source of the server as a bean, once. Then inject the repositories:</p>
+            <pre class="language-java highlight" tabindex="0" role="region" aria-label="The data source in Jakarta EE"><code><span class="nd">@ApplicationScoped</span>
+<span class="k">public</span> <span class="k">class</span> <span class="n">Database</span> <span class="p">{</span>
+    <span class="nd">@Produces</span>
+    <span class="nd">@Resource</span><span class="p">(</span><span class="n">lookup</span> <span class="o">=</span> <span class="s">"java:comp/DefaultDataSource"</span><span class="p">)</span>
+    <span class="k">private</span> <span class="n">DataSource</span> <span class="n">dataSource</span><span class="p">;</span>
+<span class="p">}</span></code></pre>
+            <p>You still need the build plugin. The <a href="/docs/latest/guides/jakarta-ee/">Jakarta EE guide</a> shows how to create the data source on each server.</p>
+          </div>
+        </div>
         <div class="panel plain-java" id="p-java">
           <h3>Plain Java</h3>
           <div>
-            <p>You need no build tool to generate the code. Download <a href="https://repo1.maven.org/maven2/org/sqlcj/sqlcj-compiler/0.2.0/sqlcj-compiler-0.2.0.jar">sqlcj-compiler-0.2.0.jar</a> into the directory that holds your <code>sqlcj.yaml</code>, and run this there:</p>
-            <pre class="language-bash highlight" tabindex="0" role="region" aria-label="The command that generates the code"><code>java -jar sqlcj-compiler-0.2.0.jar generate</code></pre>
+            <p>You need no build tool to generate the code. Download <a href="https://repo1.maven.org/maven2/org/sqlcj/sqlcj-compiler/0.3.0/sqlcj-compiler-0.3.0.jar">sqlcj-compiler-0.3.0.jar</a> into the directory that holds your <code>sqlcj.yaml</code>, and run this there:</p>
+            <pre class="language-bash highlight" tabindex="0" role="region" aria-label="The command that generates the code"><code>java -jar sqlcj-compiler-0.3.0.jar generate</code></pre>
             <p>Your application needs <code>org.sqlcj:sqlcj-runtime</code>, <code>org.jspecify:jspecify</code>, and the PostgreSQL driver from Maven Central on its class path.</p>
           </div>
           <div>

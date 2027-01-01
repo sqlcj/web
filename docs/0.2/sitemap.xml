@@ -1,81 +1,81 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
       <url>
-        <loc>https://sqlcj.org/docs/latest/</loc>
+        <loc>https://sqlcj.org/docs/0.2/</loc>
       </url>
       <url>
-        <loc>https://sqlcj.org/docs/latest/guides/application-architecture/</loc>
+        <loc>https://sqlcj.org/docs/0.2/guides/application-architecture/</loc>
       </url>
       <url>
-        <loc>https://sqlcj.org/docs/latest/guides/checking-in-ci/</loc>
+        <loc>https://sqlcj.org/docs/0.2/guides/checking-in-ci/</loc>
       </url>
       <url>
-        <loc>https://sqlcj.org/docs/latest/guides/dynamic-queries/</loc>
+        <loc>https://sqlcj.org/docs/0.2/guides/dynamic-queries/</loc>
       </url>
       <url>
-        <loc>https://sqlcj.org/docs/latest/guides/inserting-rows/</loc>
+        <loc>https://sqlcj.org/docs/0.2/guides/inserting-rows/</loc>
       </url>
       <url>
-        <loc>https://sqlcj.org/docs/latest/guides/jakarta-ee/</loc>
+        <loc>https://sqlcj.org/docs/0.2/guides/jakarta-ee/</loc>
       </url>
       <url>
-        <loc>https://sqlcj.org/docs/latest/guides/joining-tables/</loc>
+        <loc>https://sqlcj.org/docs/0.2/guides/joining-tables/</loc>
       </url>
       <url>
-        <loc>https://sqlcj.org/docs/latest/guides/micronaut/</loc>
+        <loc>https://sqlcj.org/docs/0.2/guides/micronaut/</loc>
       </url>
       <url>
-        <loc>https://sqlcj.org/docs/latest/guides/quarkus/</loc>
+        <loc>https://sqlcj.org/docs/0.2/guides/quarkus/</loc>
       </url>
       <url>
-        <loc>https://sqlcj.org/docs/latest/guides/reading-rows/</loc>
+        <loc>https://sqlcj.org/docs/0.2/guides/reading-rows/</loc>
       </url>
       <url>
-        <loc>https://sqlcj.org/docs/latest/guides/spring-boot/</loc>
+        <loc>https://sqlcj.org/docs/0.2/guides/spring-boot/</loc>
       </url>
       <url>
-        <loc>https://sqlcj.org/docs/latest/guides/testing/</loc>
+        <loc>https://sqlcj.org/docs/0.2/guides/testing/</loc>
       </url>
       <url>
-        <loc>https://sqlcj.org/docs/latest/guides/transactions/</loc>
+        <loc>https://sqlcj.org/docs/0.2/guides/transactions/</loc>
       </url>
       <url>
-        <loc>https://sqlcj.org/docs/latest/guides/type-overrides/</loc>
+        <loc>https://sqlcj.org/docs/0.2/guides/type-overrides/</loc>
       </url>
       <url>
-        <loc>https://sqlcj.org/docs/latest/guides/updating-and-deleting-rows/</loc>
+        <loc>https://sqlcj.org/docs/0.2/guides/updating-and-deleting-rows/</loc>
       </url>
       <url>
-        <loc>https://sqlcj.org/docs/latest/guides/writing-many-rows/</loc>
+        <loc>https://sqlcj.org/docs/0.2/guides/writing-many-rows/</loc>
       </url>
       <url>
-        <loc>https://sqlcj.org/docs/latest/installation/</loc>
+        <loc>https://sqlcj.org/docs/0.2/installation/</loc>
       </url>
       <url>
-        <loc>https://sqlcj.org/docs/latest/quickstart/</loc>
+        <loc>https://sqlcj.org/docs/0.2/quickstart/</loc>
       </url>
       <url>
-        <loc>https://sqlcj.org/docs/latest/reference/commands/</loc>
+        <loc>https://sqlcj.org/docs/0.2/reference/commands/</loc>
       </url>
       <url>
-        <loc>https://sqlcj.org/docs/latest/reference/configuration/</loc>
+        <loc>https://sqlcj.org/docs/0.2/reference/configuration/</loc>
       </url>
       <url>
-        <loc>https://sqlcj.org/docs/latest/reference/generated-code/</loc>
+        <loc>https://sqlcj.org/docs/0.2/reference/generated-code/</loc>
       </url>
       <url>
-        <loc>https://sqlcj.org/docs/latest/reference/postgresql-types/</loc>
+        <loc>https://sqlcj.org/docs/0.2/reference/postgresql-types/</loc>
       </url>
       <url>
-        <loc>https://sqlcj.org/docs/latest/reference/queries/</loc>
+        <loc>https://sqlcj.org/docs/0.2/reference/queries/</loc>
       </url>
       <url>
-        <loc>https://sqlcj.org/docs/latest/reference/runtime/</loc>
+        <loc>https://sqlcj.org/docs/0.2/reference/runtime/</loc>
       </url>
       <url>
-        <loc>https://sqlcj.org/docs/latest/reference/schema-input/</loc>
+        <loc>https://sqlcj.org/docs/0.2/reference/schema-input/</loc>
       </url>
       <url>
-        <loc>https://sqlcj.org/docs/latest/reference/supported-sql/</loc>
+        <loc>https://sqlcj.org/docs/0.2/reference/supported-sql/</loc>
       </url>
 </urlset>

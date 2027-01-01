@@ -71,8 +71,52 @@
 <p>Every notable change to sqlcj is recorded here. The format follows
 <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog 1.1.0</a>, and the version
 numbers follow <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning 2.0.0</a>.</p>
-<h2 id="020-2026-12-31">0.2.0 - 2026-12-31</h2>
+<h2 id="030-2027-01-01">0.3.0 - 2027-01-01</h2>
 <h3 id="added">Added</h3>
+<ul>
+<li><code>org.sqlcj:sqlcj-cdi</code> for Quarkus and Jakarta EE. It registers each generated
+  repository that a bean injects, and one executor for them, so an application
+  declares neither. See <a href="/docs/latest/reference/runtime/#cdi-extension">CDI extension</a>.
+  (<a href="https://github.com/sqlcj/sqlcj/pull/304">#304</a>, <a href="https://github.com/sqlcj/sqlcj/pull/305">#305</a>)</li>
+<li><code>org.sqlcj:sqlcj-micronaut</code> for Micronaut. It makes each generated repository a
+  bean while the application is compiled, and defines one executor for them, so
+  an application declares neither. See
+  <a href="/docs/latest/reference/runtime/#micronaut-module">Micronaut module</a>.
+  (<a href="https://github.com/sqlcj/sqlcj/pull/306">#306</a>, <a href="https://github.com/sqlcj/sqlcj/pull/314">#314</a>)</li>
+<li>Write inside <code>WITH</code>, as in
+  <code>WITH archived AS (DELETE FROM users ... RETURNING id) INSERT INTO ...</code>, and
+  read what <code>RETURNING</code> gives. One method runs the whole statement. See
+  <a href="/docs/latest/reference/supported-sql/#writes-inside-with">Writes inside <code>WITH</code></a>.
+  (<a href="https://github.com/sqlcj/sqlcj/pull/307">#307</a>)</li>
+</ul>
+<h3 id="fixed">Fixed</h3>
+<ul>
+<li>A <code>:batchexec</code> query works in a transaction of Open Liberty, where it always
+  failed before. The server commits it with the rest of the transaction.
+  (<a href="https://github.com/sqlcj/sqlcj/pull/303">#303</a>)</li>
+<li>One parameter for a text column and a <code>jsonb</code>, <code>json</code>, or network address
+  column, as in <code>INSERT INTO docs (note, body) VALUES (:value, :value)</code>, works in
+  any order. Before, the method always failed if the text column came first. The
+  same holds for lists, as in <code>note = ANY(:values) OR address = ANY(:values)</code>.
+  (<a href="https://github.com/sqlcj/sqlcj/pull/308">#308</a>)</li>
+<li><code>verify</code> accepts a parameter with two casts, such as <code>:body::text</code> and
+  <code>:body::jsonb</code>, and a parameter compared with a <code>cidr</code> column. Before, it
+  reported a wrong type, although the query worked. (<a href="https://github.com/sqlcj/sqlcj/pull/308">#308</a>)</li>
+<li>The message for <code>count(u)</code>, where <code>u</code> is a table or a <code>WITH</code> query, no longer
+  suggests a column that changes the count. (<a href="https://github.com/sqlcj/sqlcj/pull/308">#308</a>)</li>
+<li>The messages for <code>VALUES</code> inside <code>WITH</code>, and for <code>old</code> and <code>new</code> in
+  <code>RETURNING</code>, say what to write instead. (<a href="https://github.com/sqlcj/sqlcj/pull/308">#308</a>)</li>
+<li><strong>breaking:</strong> With Gradle's <code>platform(...)</code>, the Spring Boot starter no longer
+  raises the application's Spring Boot version. Before, an application on 4.0 or
+  4.1 ran on 4.2.1. An application that states no Spring Boot version now gets
+  4.0.0 instead of 4.2.1, so state the version you want. (<a href="https://github.com/sqlcj/sqlcj/pull/309">#309</a>)</li>
+<li><strong>breaking:</strong> With Gradle, the Spring Boot starter no longer adds H2 and JUnit to
+  the application. Before, an application without <code>spring.datasource.url</code> started
+  on an empty H2 database instead of failing. If your application uses H2 or
+  JUnit, declare them yourself. (<a href="https://github.com/sqlcj/sqlcj/pull/313">#313</a>)</li>
+</ul>
+<h2 id="020-2026-12-31">0.2.0 - 2026-12-31</h2>
+<h3 id="added_1">Added</h3>
 <ul>
 <li>Find out which constraint failed, such as a duplicate email or a duplicate
   username: <code>ConstraintViolationException.constraintName()</code>, with a
@@ -124,7 +168,7 @@ numbers follow <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning
   and for a system column, such as <code>ctid</code>, say what to write instead.
   (<a href="https://github.com/sqlcj/sqlcj/pull/297">#297</a>)</li>
 </ul>
-<h3 id="fixed">Fixed</h3>
+<h3 id="fixed_1">Fixed</h3>
 <ul>
 <li><strong>breaking:</strong> The alias of a calculated result is always its Java name. Before,
   <code>created_at &lt; now() AS past</code> gave the name <code>now</code>, and an item that ends with
@@ -146,7 +190,7 @@ numbers follow <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning
 <li>Views that read other views several times are checked much faster. (<a href="https://github.com/sqlcj/sqlcj/pull/285">#285</a>)</li>
 </ul>
 <h2 id="010-2026-12-27">0.1.0 - 2026-12-27</h2>
-<h3 id="added_1">Added</h3>
+<h3 id="added_2">Added</h3>
 <ul>
 <li><code>org.sqlcj:sqlcj-compiler</code>, the compiler and the <code>sqlcj</code> command line, which
   reads <code>sqlcj.yaml</code>, a PostgreSQL schema from migrations or a <code>pg_dump</code> file,
@@ -195,7 +239,9 @@ numbers follow <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning
 <li>the behavior of the <a href="/docs/latest/reference/commands/">command line, the Maven plugin, and the Gradle
   plugin</a>;</li>
 <li>the behavior of the
-  <a href="/docs/latest/reference/runtime/#spring-boot-starter">Spring Boot starter</a>;</li>
+  <a href="/docs/latest/reference/runtime/#spring-boot-starter">Spring Boot starter</a>, the
+  <a href="/docs/latest/reference/runtime/#cdi-extension">CDI extension</a>, and the
+  <a href="/docs/latest/reference/runtime/#micronaut-module">Micronaut module</a>;</li>
 <li>the <a href="/docs/latest/reference/commands/#artifacts">artifact coordinates</a>;</li>
 <li>the <a href="/docs/latest/#requirements">supported versions</a> of Java, Maven, Gradle,
   Spring Boot, and PostgreSQL.</li>
