@@ -1,4 +1,4 @@
-/* The blog and /privacy/. It adds to landing.css, and like it names no color of its own. */
+/* The blog, /privacy/, and 404.html. It adds to landing.css, and like it names no color of its own. */
 .article {
   max-width: 36rem;
   margin: 0 auto;
@@ -184,6 +184,15 @@
   .text pre {
     padding: 0.8rem 0.9rem;
     font-size: 0.6rem;
+  }
+
+  /* As in the documentation, the button would cover the code. */
+  .text .copy {
+    display: none;
+  }
+
+  .text .language-text pre {
+    padding-right: 0.9rem;
   }
 
   .others {

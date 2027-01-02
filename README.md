@@ -94,6 +94,8 @@ branch. To build exactly what a deployment would, clone that tag with
   - `index.html` and `pg-parser/index.html` — the two pages.
   - `privacy/index.html` — what the website stores and sends. Change it whenever the
     website stores something else in the browser, or asks another host for something.
+  - `404.html` — what GitHub Pages shows for an address that does not exist. It is in
+    no sitemap.
   - `css/landing.css` — their style sheet.
   - `landing.js` — the switch of the mode, the copy buttons, and the lines between
     connected code.
@@ -162,8 +164,8 @@ pyftsubset jetbrains.ttf --layout-features='*' \
 
 `landing/` holds the page at the root of the site and the page at `/pg-parser/`. They
 are plain HTML, edited by hand, and share one style sheet and one script. Their
-header and footer are the same as on `/privacy/`, so change the three pages together.
-The blog takes them from `index.html`.
+header and footer are the same as on `/privacy/` and in `404.html`, so change the four
+pages together. The blog takes them from `index.html`.
 
 - **Links to the theme.** `css/tokens.css`, `fonts`, `icon.svg`, and `icon.png` are
   symbolic links to the files under `overrides/assets/`, so the repository holds one
@@ -300,7 +302,7 @@ The deployment stops before it publishes anything if `pg-parser.version` in the 
 
 The deployment commits to the `gh-pages` branch with the workflow's own token.
 At the root it writes the files of `landing/`, such as `index.html`,
-`pg-parser/index.html`, `privacy/index.html`, `css/`, `fonts/`, `landing.js`,
+`404.html`, `pg-parser/index.html`, `privacy/index.html`, `css/`, `fonts/`, `landing.js`,
 `icon.svg`, `icon.png`, `preview.png`, `robots.txt`, `sitemap.xml`, and `sitemap-pages.xml`. It removes
 nothing, so a `CNAME` file there survives. A file that leaves `landing/` stays
 published until it is deleted from the root of `gh-pages` by hand. The version
