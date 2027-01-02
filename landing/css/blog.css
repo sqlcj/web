@@ -186,6 +186,15 @@
     font-size: 0.6rem;
   }
 
+  /* As in the documentation, the button would cover the code. */
+  .text .copy {
+    display: none;
+  }
+
+  .text .language-text pre {
+    padding-right: 0.9rem;
+  }
+
   .others {
     grid-template-columns: 1fr;
   }
